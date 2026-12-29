@@ -1,0 +1,1397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Don't Know What to Do? Try Dan's Dirty Dozen — Novice Nook — Interactive Lesson</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #12161d;
+    --panel: #181e27;
+    --panel-border: #262f3b;
+    --cream: #ece7da;
+    --muted: #8b93a1;
+    --gold: #c9a24b;
+    --rust: #c1502f;
+    --blue: #5b8bb5;
+    --green: #6f9a63;
+    --mono: 'IBM Plex Mono', monospace;
+    --serif: 'Fraunces', serif;
+    --sans: 'Inter', sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg);
+    color: var(--cream);
+    font-family: var(--sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  body { padding: 0 0 64px; }
+
+  /* ---------- header ---------- */
+  header.page-head {
+    padding: 40px 20px 24px;
+    max-width: 1120px;
+    margin: 0 auto;
+    border-bottom: 1px solid var(--panel-border);
+  }
+  .crumb {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    margin-bottom: 18px;
+  }
+  .crumb a { color: var(--muted); text-decoration: none; border-bottom: 1px solid var(--panel-border); }
+  .crumb a:hover { color: var(--gold); border-bottom-color: var(--gold); }
+  .eyebrow-top {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 12px;
+  }
+  h1.title {
+    font-family: var(--serif);
+    font-optical-sizing: auto;
+    font-weight: 600;
+    font-size: 40px;
+    line-height: 1.05;
+    margin: 0 0 12px;
+    color: var(--cream);
+    letter-spacing: -0.01em;
+  }
+  h1.title em { font-style: italic; color: var(--rust); }
+  p.subtitle {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--muted);
+    margin: 0;
+    max-width: 70ch;
+  }
+
+  main { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+  /* ---------- step rail ---------- */
+  .rail {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    margin: 24px 0 4px;
+  }
+  .rail-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-right: 6px;
+  }
+  button.rail-pill {
+    font-family: var(--mono);
+    font-size: 12px;
+    min-width: 30px;
+    padding: 5px 8px;
+    border-radius: 6px;
+    border: 1px solid var(--panel-border);
+    background: var(--panel);
+    color: var(--muted);
+    cursor: pointer;
+    transition: border-color .15s, color .15s, background .15s;
+  }
+  button.rail-pill:hover { border-color: var(--gold); color: var(--cream); }
+  button.rail-pill.current {
+    border-color: var(--gold);
+    background: rgba(201,162,75,0.14);
+    color: var(--gold);
+    font-weight: 600;
+  }
+
+  /* ---------- two-column body ---------- */
+  .lesson {
+    display: grid;
+    grid-template-columns: minmax(320px, 440px) 1fr;
+    gap: 30px;
+    margin-top: 22px;
+    align-items: start;
+  }
+  @media (max-width: 940px) { .lesson { grid-template-columns: 1fr; } }
+
+  /* ---------- board column ---------- */
+  .board-col { position: sticky; top: 16px; display: flex; flex-direction: column; gap: 12px; }
+  @media (max-width: 940px) { .board-col { position: static; } }
+
+  .board-caption {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    color: var(--gold);
+    text-align: center;
+    min-height: 17px;
+  }
+  .board-wrap { position: relative; }
+  .board-svg { width: 100%; height: auto; border-radius: 6px; display: block; }
+
+  .board-tools { display: flex; gap: 8px; align-items: center; justify-content: space-between; }
+  .nav-group { display: flex; gap: 6px; }
+  button.ctl {
+    font-family: var(--mono);
+    font-size: 13px;
+    padding: 7px 12px;
+    border-radius: 7px;
+    border: 1px solid var(--panel-border);
+    background: var(--panel);
+    color: var(--cream);
+    cursor: pointer;
+    transition: border-color .15s, color .15s;
+  }
+  button.ctl:hover:not(:disabled) { border-color: var(--gold); color: var(--gold); }
+  button.ctl:disabled { opacity: 0.34; cursor: default; }
+  button.ctl.small { font-size: 11px; padding: 6px 9px; }
+
+  .line-strip {
+    border: 1px solid var(--panel-border);
+    background: var(--panel);
+    border-radius: 9px;
+    padding: 10px 12px;
+    min-height: 62px;
+  }
+  /* Holds the active line's label, which is SAN — never uppercase it, "Nxe4"
+     must not render as "NXE4". */
+  .line-strip .ls-head {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    letter-spacing: 0.02em;
+    color: var(--gold);
+    margin-bottom: 7px;
+  }
+  .line-strip .ls-moves {
+    font-family: var(--mono);
+    font-size: 13px;
+    line-height: 1.9;
+    color: var(--cream);
+    word-spacing: 1px;
+  }
+  .ls-moves .num { color: var(--muted); }
+  .ls-moves .mv {
+    cursor: pointer;
+    padding: 1px 3px;
+    border-radius: 4px;
+    border: 1px solid transparent;
+  }
+  .ls-moves .mv:hover { border-color: var(--panel-border); }
+  .ls-moves .mv.active { background: rgba(201,162,75,0.18); color: var(--gold); font-weight: 600; }
+  .ls-moves .mv.done { color: var(--cream); }
+  .ls-moves .mv.todo { color: var(--muted); }
+  .ls-empty { font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+
+  .lines-box { display: flex; flex-direction: column; gap: 7px; }
+  .lines-title {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  button.line-btn {
+    text-align: left;
+    font-family: var(--sans);
+    font-size: 13px;
+    line-height: 1.45;
+    padding: 9px 11px;
+    border-radius: 8px;
+    border: 1px solid var(--panel-border);
+    background: var(--panel);
+    color: var(--cream);
+    cursor: pointer;
+    transition: border-color .15s, background .15s;
+  }
+  button.line-btn:hover { border-color: var(--gold); }
+  button.line-btn.active { border-color: var(--gold); background: rgba(201,162,75,0.12); }
+  button.line-btn .lb-san { font-family: var(--mono); font-size: 13px; color: var(--gold); }
+  button.line-btn .lb-note { display: block; color: var(--muted); font-size: 12px; margin-top: 3px; }
+
+  .kbd-hint {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.6;
+    text-align: center;
+  }
+  .kbd-hint kbd {
+    background: var(--panel);
+    border: 1px solid var(--panel-border);
+    border-radius: 4px;
+    padding: 1px 5px;
+    font-family: var(--mono);
+    font-size: 10.5px;
+  }
+
+  /* ---------- text column ---------- */
+  .text-col { min-width: 0; }
+  .step-head {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--panel-border);
+    flex-wrap: wrap;
+  }
+  .step-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid rgba(201,162,75,0.4);
+    border-radius: 5px;
+    padding: 3px 8px;
+  }
+  h2.step-title {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 24px;
+    margin: 0;
+    color: var(--cream);
+    line-height: 1.2;
+  }
+
+  .article p { font-size: 15px; line-height: 1.72; color: var(--cream); margin: 0 0 16px; }
+  .article ul, .article ol { margin: 0 0 16px; padding-left: 24px; }
+  .article li { font-size: 15px; line-height: 1.72; margin-bottom: 8px; }
+  /* A cross-reference the original article hyperlinked. Blue with a dotted
+     underline whether or not we have the target lesson yet: the dotted state
+     tells the reader a link belongs here but the page does not exist. When
+     LESSON.xrefs names a lesson for it, the same run of text becomes a real
+     anchor and the underline goes solid. */
+  .article .xref {
+    color: var(--blue);
+    border-bottom: 1px dotted rgba(91,139,181,0.7);
+  }
+  .article a.xref {
+    text-decoration: none;
+    border-bottom: 1px solid rgba(91,139,181,0.85);
+  }
+  .article a.xref:hover { color: var(--gold); border-bottom-color: var(--gold); }
+  .article em.bookttl { font-style: italic; color: var(--cream); }
+  .article .quote-month {
+    border-left: 3px solid var(--gold);
+    padding: 4px 0 4px 16px;
+    margin: 0 0 20px;
+    font-family: var(--serif);
+    font-size: 17px;
+    line-height: 1.55;
+    font-style: italic;
+    color: var(--cream);
+  }
+  .article .quote-month b { font-style: normal; font-weight: 600; color: var(--gold); }
+  .article .author-box {
+    border: 1px solid var(--panel-border);
+    border-radius: 9px;
+    background: var(--panel);
+    padding: 14px 16px;
+    margin: 0 0 16px;
+  }
+  .article .author-box p { margin: 0; font-size: 14px; }
+
+  /* ---------- GFM-style alert / info panels ---------- */
+  .alert {
+    border: 1px solid var(--panel-border);
+    border-left: 4px solid var(--muted);
+    border-radius: 8px;
+    background: rgba(255,255,255,0.018);
+    padding: 12px 16px;
+    margin: 0 0 16px;
+  }
+  .alert-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin: 0 0 7px;
+  }
+  .alert p { margin: 0 0 10px; font-size: 14px; line-height: 1.68; color: var(--cream); }
+  .alert p:last-child { margin-bottom: 0; }
+  .alert code {
+    font-family: var(--mono);
+    font-size: 12.5px;
+    background: rgba(0,0,0,0.3);
+    border-radius: 4px;
+    padding: 1px 4px;
+  }
+  .alert-note { border-left-color: var(--blue); }
+  .alert-note .alert-title { color: var(--blue); }
+  .alert-tip { border-left-color: var(--green); }
+  .alert-tip .alert-title { color: var(--green); }
+  .alert-important { border-left-color: var(--gold); }
+  .alert-important .alert-title { color: var(--gold); }
+  .added-tag {
+    margin-left: auto;
+    font-size: 9.5px;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    font-weight: 400;
+    text-transform: none;
+    font-family: var(--mono);
+  }
+
+  /* ---------- bottom step nav ---------- */
+  .step-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: stretch;
+    gap: 12px;
+    margin-top: 26px;
+    padding-top: 18px;
+    border-top: 1px solid var(--panel-border);
+  }
+  button.step-btn {
+    flex: 1 1 0;
+    text-align: left;
+    background: var(--panel);
+    border: 1px solid var(--panel-border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    color: var(--cream);
+    cursor: pointer;
+    font-family: var(--sans);
+    transition: border-color .15s;
+    min-width: 0;
+  }
+  button.step-btn:hover:not(:disabled) { border-color: var(--gold); }
+  button.step-btn:disabled { opacity: 0.32; cursor: default; }
+  button.step-btn.next { text-align: right; }
+  button.step-btn .sb-dir {
+    display: block;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  button.step-btn .sb-name {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  footer.page-foot {
+    max-width: 1120px;
+    margin: 40px auto 0;
+    padding: 22px 20px 0;
+    border-top: 1px solid var(--panel-border);
+    font-size: 12.5px;
+    line-height: 1.7;
+    color: var(--muted);
+  }
+  footer.page-foot p { margin: 0 0 10px; max-width: 82ch; }
+  footer.page-foot .foot-strong { color: var(--cream); }
+
+  .error-banner {
+    margin-top: 24px;
+    padding: 14px 16px;
+    border: 1px solid rgba(193,80,47,0.55);
+    background: rgba(193,80,47,0.12);
+    border-radius: 10px;
+    font-family: var(--mono);
+    font-size: 13px;
+    color: #e8a18c;
+    line-height: 1.5;
+  }
+  .board-col, .lesson > * { min-width: 0; }
+  .article, .line-strip, .line-btn { overflow-wrap: anywhere; }
+  .article img { width: 100%; max-width: 450px; display: block; border-radius: 8px; margin: 0 auto 20px; }
+  .article .fen { color: var(--muted); font: 12px/1.6 var(--mono); }
+  .article table { border-collapse: collapse; width: 100%; font: 14px/1.6 var(--mono); margin-bottom: 20px; }
+  .article th, .article td { padding: 5px 12px; text-align: right; border-bottom: 1px solid var(--panel-border); }
+  .article th, .article caption { color: var(--gold); }
+  .lesson.reading .board-col, .lesson:not(.reading) .contents { display: none; }
+  .lesson.reading { grid-template-columns: minmax(240px, 320px) minmax(0, 1fr); gap: 48px; }
+  .contents { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow: auto; }
+  .contents-title { color: var(--gold); font: 12px var(--mono); letter-spacing: .12em; text-transform: uppercase; margin: 6px 0 14px; }
+  .contents button {
+    display: flex; width: 100%; gap: 14px; padding: 9px 10px;
+    background: none; border: 1px solid transparent; border-radius: 7px;
+    text-align: left; font: 14px/1.4 var(--sans); color: var(--muted); cursor: pointer;
+  }
+  .contents button span { flex: 0 0 2ch; text-align: right; font: 13px/1.5 var(--mono); }
+  .contents button:hover, .contents button[aria-current] { background: var(--panel); color: var(--cream); }
+  .contents button[aria-current] { border-color: var(--panel-border); color: var(--gold); }
+  .lines-box:empty { display: none; }
+  .article .prompt-action { border-color: var(--gold); color: var(--gold); padding: 10px 16px; }
+  @media (max-width: 940px) {
+    .lesson, .lesson.reading { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+    .lesson.reading .contents { display: none; }
+    .board-col { width: min(100%, 440px); margin: 0 auto; }
+    .text-col { max-width: 680px; margin: 0 auto; width: 100%; }
+  }
+  @media (max-width: 480px) {
+    h1.title { font-size: 32px; }
+    .page-head, main { padding-inline: 16px; }
+    button.ctl { padding: 7px 9px; }
+    .step-nav button { padding: 10px; }
+    .step-head { gap: 8px; }
+    h2.step-title { font-size: 21px; }
+  }
+  @media (min-width: 941px) {
+    .board-col { max-height: calc(100vh - 32px); overflow-y: auto; }
+    .board-wrap { width: min(100%, 51vh); margin: 0 auto; }
+    .lines-box { overflow-y: auto; min-height: 100px; }
+    .line-strip, .board-wrap, .board-tools, .board-caption { flex-shrink: 0; }
+  }
+</style>
+</head>
+<body>
+
+<header class="page-head">
+  <div class="crumb"><a href="index.html">← All lessons</a></div>
+  <span class="eyebrow-top">Novice Nook #129 · Dan Heisman · interactive lesson</span>
+  <h1 class="title">Don't Know What to Do? Try Dan's <em>Dirty Dozen</em></h1>
+  <p class="subtitle">Read the column in sections. Choose a step above the text, or use the arrow keys to move through the lesson.</p>
+</header>
+
+<main>
+  <div id="error-banner" class="error-banner" style="display:none"></div>
+
+  <nav class="rail" id="step-rail" aria-label="Lesson steps"></nav>
+
+  <div class="lesson">
+    <nav class="contents" id="contents" aria-label="In this lesson"></nav>
+    <div class="board-col">
+      <div class="board-caption" id="board-caption"></div>
+      <div class="board-wrap" id="board-wrap"></div>
+
+      <div class="board-tools">
+        <div class="nav-group">
+          <button class="ctl" id="mv-first" title="Back to the diagram">⏮</button>
+          <button class="ctl" id="mv-prev" title="Previous move">◀</button>
+          <button class="ctl" id="mv-next" title="Next move">▶</button>
+          <button class="ctl" id="mv-last" title="End of the line">⏭</button>
+        </div>
+        <button class="ctl small" id="btn-flip" title="Flip the board">⇅ flip</button>
+      </div>
+
+      <div class="line-strip">
+        <div class="ls-head" id="ls-head">Diagram position</div>
+        <div class="ls-moves" id="ls-moves"></div>
+      </div>
+
+      <div class="lines-box" id="lines-box"></div>
+
+      <div class="kbd-hint">
+        <kbd>←</kbd> <kbd>→</kbd> moves · <kbd>↑</kbd> <kbd>↓</kbd> steps
+      </div>
+    </div>
+
+    <div class="text-col">
+      <div class="step-head">
+        <span class="step-num" id="step-num"></span>
+        <h2 class="step-title" id="step-title"></h2>
+      </div>
+      <div class="article" id="step-body"></div>
+
+      <div class="step-nav">
+        <button class="step-btn prev" id="step-prev">
+          <span class="sb-dir">← Previous</span>
+          <span class="sb-name" id="step-prev-name"></span>
+        </button>
+        <button class="step-btn next" id="step-next">
+          <span class="sb-dir">Next →</span>
+          <span class="sb-name" id="step-next-name"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="page-foot">
+  <p><span class="foot-strong">Source</span> · “Don't Know What to Do? Try Dan's Dirty Dozen”, Novice Nook #129 by Dan Heisman, ChessCafe.com, 2011. The column appears in full, without site navigation or ads.</p>
+  <p>The step headings, navigation, interactive controls and labeled notes were added for this lesson. Solid underlines link to other lessons. Dotted underlines mark references without a local page.</p>
+  <p>© 2011 ChessCafe.com. All Rights Reserved. © 2011 BrainGamz, Inc. All Rights Reserved. "ChessCafe.com®" is a registered trademark of BrainGamz, Inc.</p>
+</footer>
+
+<!-- ==========================================================================
+     LESSON DATA — the article text, the diagrams, and the playable lines.
+     ========================================================================== -->
+<script>
+const LESSON = {
+  title: "Don't Know What to Do? Try Dan's Dirty Dozen",
+  column: "Novice Nook",
+  author: "Dan Heisman",
+  // Local links by exact title. Unresolved references keep a dotted underline.
+  //   303 Tricky Chess Puzzles
+  //   A Planning Primer
+  //   A Tactics Quiz
+  //   Annotated Game Collections vs. Instructive Anthologies
+  //   Break Moves: Opening Lines to Create Mobility
+  //   Chess Strategy Workbook
+  //   Chess, Learning, and Fun
+  //   Dan's Dirty Dozen – Tips for Successful Planning
+  //   Evaluation Criteria
+  //   Getting the Edge
+  //   Hand-Waving is Worse than Hope Chess
+  //   How To Reassess Your Chess
+  //   How to Reassess Your Chess
+  //   More Pawns in the Center are Good
+  //   Rapid Chess Improvement
+  //   Reviewing Chess Games
+  //   Revisiting the Seeds of Tactical Destruction
+  //   Slowing Down
+  //   Test Your Chess IQ
+  //   The Amateur's Mind
+  //   The Fundamental Theorem of Safety and Activity
+  //   The Improvement Feedback Loop
+  //   The Most Common and Important Use of Tactics
+  //   The Most Important Strategic Decisions
+  //   The Seeds of Tactical Destruction
+  //   The Three Showstoppers
+  //   Winning Chess Exercises for Kids
+  //   Winning Chess Strategy for Kids
+  //   summary page
+  //   tactics quiz
+  //   the material here
+  xrefs: {
+    "The Fun of Pros and Cons": "heisman94.html",
+    "Is It Safe?": "heisman65.html",
+    "Breaking Down Barriers": "heisman69.html"
+  },
+  steps: [
+    // Step 0
+    {
+      title: "What to do next",
+      short: "What to do next",
+      fen: null,
+      caption: "",
+      orient: "white",
+      body: `
+        <p class="quote-month"><b>Quote of the Month:</b> <i>Chess is not tic-tac-toe.</i></p>
+        <p>When I ask new students why they are taking lessons, one of the most common answers is</p>
+        <p>"I often get into positions where I don't know what to do."</p>
+        <p>My reply is</p>
+        <p>"Good! Chess is not tic-tac-toe. If you never got into positions where you did not know what to do, then the game would be trivial and not fun, and you would be the best player who ever lived!"</p>
+        <p>I am not trying to be insensitive. As a master I often get into positions where I don't know what to do, but I don't panic. Not knowing what to do – and thus left on your own to try to figure it out – is one of the main reasons why chess is fun.</p>
+        <p>I have included a multitude of references in this month's column, so consider this the "Guide for What to Do When You Don't Know What to Do"!</p>
+      `,
+      lines: []
+    },
+    // Step 1
+    {
+      title: "Planning and strategy",
+      short: "Planning and strategy",
+      fen: null,
+      caption: "",
+      orient: "white",
+      body: `
+        <p>There is a conceptual difference between "not knowing what to do" and two similar concerns (at least one of which is likely what my students really mean):</p>
+        <p>1. Not knowing <i>how</i> to figure out what to do.</p>
+        <p>2. Not having any reasonable thought about what plans or candidate moves might be chosen.</p>
+        <p>Therefore, "not knowing what to do" can be considered a cousin of planning (see <span class="xref">A Planning Primer</span>). Planning addresses mostly short-term ideas of what to do. Long-term planning is rarer. "Not knowing what to do" usually involves only one or two moves, primarily <i>this move</i>, which is about as short-term as it gets.</p>
+        <p>We could define "strategy" as encompassing both – there is no official dictionary of chess. However, strategy usually implies positional play. "What to do" could include recognizing and addressing tactical issues (see <span class="xref">The Seeds of Tactical Destruction</span> and <span class="xref">Revisiting the Seeds of Tactical Destruction</span>) and even time management. In <span class="xref">Winning Chess Exercises for Kids</span>, Jeff Coakley quips "Strategy is knowing what to do. Tactics is knowing how to do it."</p>
+        <p>Planning and strategy are primarily based on imbalances. These are factors that one side possesses that the other side does not. This includes extra material, more material in one area of the board, pawn weaknesses, an exposed king, and the bishop-pair. You want to maximize your strengths and your opponent's weaknesses, which means taking advantage of them. At the same time you want to minimize your weaknesses and your opponent's strengths.</p>
+        <p>However, because "what to do" can be more encompassing than that, any factor that affects your move might be involved. For example, your criticality assessment may tell you that this is a complicated move that will decide the game. Thus, allocating extra time to make sure you analyze correctly could certainly be part of "what to do." The position could be symmetric without static imbalances, but having the move could be the vital dynamic to give the advantage or, rarely, in the case of <i>zugzwang</i>, be the winning factor.</p>
+      `,
+      lines: []
+    },
+    // Step 2
+    {
+      title: "How often does a plan matter?",
+      short: "How often does a plan matter?",
+      fen: null,
+      caption: "",
+      orient: "white",
+      body: `
+        <p>Let's consider some expert advice on "what to do" from three well-known sources, GM Michael Rohde, IM Jeremy Silman, and <span class="xref">Rapid Chess Improvement</span> author expert Michael de la Maza (I paraphrase each, since I can't locate the exact quotes):</p>
+        <p>In a "Game of the Month" article in <i>Chess Life</i> about a decade ago, GM Rohde made a very insightful observation:</p>
+        <p>"During the average forty-move chess game, a grandmaster does not know what to do on about five moves during a game. An international master might average about eight, a FIDE Master about ten, and a national master about fifteen. This is a very large advantage to the GM."</p>
+        <p>So, Rohde's estimate tells you about how often <i>strong players</i> do not know what to do, which is probably more often than the average player might guess.</p>
+        <p>It is important to add that <i>even if you do know what to do, that does not necessarily mean you know exactly which move to play</i>. Sometimes you see the correct set of moves, but you have to work out the move order. Or you know one of several candidates does the job, but have to carefully analyze to see which one is the most accurate or the most flexible. There still may be work to be done, which is yet another reason why good players always play slowly in long time control games.</p>
+        <p>IM Silman observed, "If I had only twenty seconds to think in a game of forty moves in two hours, instead of the average three minutes, my playing strength would only drop to about 2300. I would still always find a reasonable plan and I would not miss any easy tactics. However, it is those three to five moves per game where I would take time and find a much better idea, which makes me a 2500 player when I play slowly."</p>
+        <p>Silman's remark is also instructive. It means that even if you do have a good idea what to do, that does not mean you should just play a move quickly, as so many beginner and intermediate players do (see <span class="xref">Slowing Down</span> and <span class="xref">The Fun of Pros and Cons</span>).</p>
+        <p>It is also not a coincidence that Jeremy Silman wrote the most well-known book on planning, <span class="xref">How to Reassess Your Chess</span> (an older book on this topic is <i>Judgment and Planning in Chess</i> by Euwe). I am quite struck by how much Silman improved the fourth edition, completely re-writing his "classic." Ironically this fourth edition is the one that most deserves the accolades given to the earlier editions. It is both more generic (less about bishops vs. knights) and more basic at the same time. Instead of a minimum rating of 1700, I can recommend it to players rated as low as 1600.</p>
+      `,
+      lines: []
+    },
+    // Step 3
+    {
+      title: "Tactics and activity",
+      short: "Tactics and activity",
+      fen: null,
+      caption: "",
+      orient: "white",
+      body: `
+        <p>Yet readers of Novice Nook know that I am very reluctant to put too much emphasis on the subtle positional aspects of chess until you can do <span class="xref">The Three Showstoppers</span> very well. I think our third source, Michael de la Maza, stated the case excellently:</p>
+        <p>"Someone suggested that I needed to read <span class="xref">How To Reassess Your Chess</span>, so I did. I was encouraged that I had learned much useful information that I had not previously understood. So the next game I spent thirty minutes trying to figure out how to get a good knight against a bad bishop – and then I dropped my knight to a tactic!"</p>
+        <p>Michael's observation provides a key point: <i>knowing what to do is almost always less important than knowing how to make safe moves</i>. If you can't make safe moves, then subtle planning is not going to help. An email from Jeremy Silman that I have had posted on my website for many years states</p>
+        <p>"…And yes, you have to start people out with tactics and the basic mates else they will get shredded instantly."</p>
+        <p>For more on how and why to study tactics, starting with the key skill of counting, I strongly recommend <span class="xref">The Most Common and Important Use of Tactics</span> and <span class="xref">Is It Safe?</span>, including their referenced articles.</p>
+        <p>OK, we've put the issue in perspective: <i>the first thing you want to do is keep your pieces safe and see if there is a way you can win your opponent's pieces (or checkmate)</i>. Only if everything is safe should you usually resort to "tiebreak" strategy mode. The biggest chunk of chess strategy can be easily summarized as follows:</p>
+        <p><i>You want to make your army as active as possible and you want to make your opponent's army as inactive as possible</i> (see <span class="xref">The Fundamental Theorem of Safety and Activity</span>).</p>
+        <p>This also implies that you want to make each of your pieces as strong as possible and each opponent piece as weak as possible. Most strategy revolves around this idea (which indirectly includes pawn structure – see <span class="xref">Evaluation Criteria</span> and <span class="xref">A Planning Primer</span>).</p>
+      `,
+      lines: []
+    },
+    // Step 4
+    {
+      title: "Learning from annotated games",
+      short: "Learning from annotated games",
+      fen: null,
+      caption: "",
+      orient: "white",
+      body: `
+        <p>So far we have addressed the first issue – "If you don't know what to do, how can you figure out what to do?" from a macroscopic level, but the Devil is in the details. The new edition of <span class="xref">How to Reassess Your Chess</span> addresses the idea of identifying imbalances and helping you figure out what to do with that imbalance as well as any single source. However, <i>I did not learn planning from reading books on that topic – I learned it from reading a multitude of the best players and authors discuss games in annotated game collections</i> (see <span class="xref">Annotated Game Collections vs. Instructive Anthologies</span>). Since in every game the author – often the player – had to explain what the players were trying to do. My students and friends who have read hundreds (if not thousands) of annotated games rarely complain that they don't know what to do.</p>
+        <p>One student emailed me as follows:</p>
+        <p>"Dan, I have taken up your suggestion to play through many annotated instructive master games. I have to tell you that I have just finished game number 700 (!) and, for the first time, I am starting to understand what is going on when I watch grandmasters play."</p>
+        <p>Instructive comment – you don't learn enough about a big subject like chess just by reviewing twenty or thirty games – there are too many common types of positions. But, after reviewing hundreds of games, you start to "hear the chorus" and are thus well on your way to developing a chess conscience. Reading through that many games is not that much work if each game is done quickly and it is fun – see <span class="xref">Reviewing Chess Games</span> and <span class="xref">Chess, Learning, and Fun</span>. I estimate that in my first three to four years of serious play I read through about 2,000 annotated games. This helped me immensely in getting my rating to 1900 in two years and expert (USCF 2000-2199) in three (see <span class="xref">Getting the Edge</span>).</p>
+        <p>So, if you regularly read instructive annotated games, you will be learning what to do in many positions. Nevertheless, I can provide helpful tips for your journey.</p>
+      `,
+      lines: []
+    },
+    // Step 5
+    {
+      title: "Building a foundation",
+      short: "Building a foundation",
+      fen: null,
+      caption: "",
+      orient: "white",
+      body: `
+        <p><span class="xref">Dan's Dirty Dozen – Tips for Successful Planning</span></p>
+        <p><b>1. Start by reading Steinitz's theory.</b></p>
+        <p>It will take you about ten minutes maximum to read the Exeter Chess Club's <span class="xref">summary page</span>. Yet those ten minutes will provide a lifetime of helpful information. All strategy starts with understanding the former World Champion's groundbreaking but baseline ideas.</p>
+        <p><b>2. Continue with a firm foundation in planning and strategy.</b></p>
+        <p>If you want a good basic book on strategy, check out Jeff Coakley's <span class="xref">Winning Chess Strategy for Kids</span>. A logical follow-up would be the recent Todd Bardwick text, <span class="xref">Chess Strategy Workbook</span>. Those references will provide a good foundation before you are ready for Silman's <span class="xref">The Amateur's Mind</span> and eventually <span class="xref">How to Reassess Your Chess</span>.</p>
+        <p><b>3. Don't underestimate the power of understanding pawn breaks.</b></p>
+        <p>The first paragraph of <span class="xref">Break Moves: Opening Lines to Create Mobility</span> says it all. For more encompassing pawn ideas, nothing beats <i>Pawn Power in Chess</i> by Kmoch (but read <span class="xref">Breaking Down Barriers</span> first).</p>
+      `,
+      lines: []
+    },
+    // Step 6
+    {
+      title: "Staying calm and protecting advantages",
+      short: "Staying calm and protecting advantages",
+      fen: null,
+      caption: "",
+      orient: "white",
+      body: `
+        <p><b>4. Don't panic.</b></p>
+        <p>Panic should trigger caution, not fast play! If you don't know what to do or are faced with an unexpected opponent move, then take a deep breath, walk around, and get a glass of water. Whatever you have to do to relax, take stock of what is happening around the board, and play even more slowly than normal. If your opponent has all strengths and no weaknesses, and you have all weaknesses and no strengths (this often happens when you are behind in material for no compensation), then no wonder you don't know what to do – it's probably too late and there indeed may be nothing useful you can do! You should have been wondering what to do earlier in the game when it was more balanced. This brings up an important point.</p>
+        <p><b>5. Never voluntarily give up something for nothing.</b></p>
+        <p>As an example, many of my students feel that they don't know how to handle the bishop-pair, and so they give it away free! The logic "just because you don't know how to use an asset you should disregard it or, worse, give it away", is quite incorrect. It's like saying that you don't know too many things you can buy for fifty cents, so every time you get fifty cents you give it away – even if you do it thousands of times! Just because you don't currently understand how to take advantage of the bishop-pair, doesn't mean that giving it away free is harmless. Your opponent might know what to do with it; or you might get the bishop-pair and it might help you immensely, even though you did not understand how to best elicit that help!</p>
+        <p>Other common imbalances you might yield or provide "free" because you don't value them (or recognize at the time) might be a stray pawn, control of an open line, long-term king safety, or a bad piece. Just because you don't know how to handle something does not mean it has no value; a series of poor "minor" decisions can add up to a lost game without outright loss of a piece or more.</p>
+        <p>One thing you can learn from annotated master games is how good players always try to extract an equal but opposite imbalance. They don't do things like give up the bishop-pair without winning tempi or slightly weakening the opponent's pawn structure. Yet weaker players often give up something for nothing, such as trading a knight that has moved three times for one that has moved once in the opening, thus effectively losing two tempi, or bringing opponent's extra pawns to the center (see <span class="xref">More Pawns in the Center are Good</span>).</p>
+      `,
+      lines: []
+    },
+    // Step 7
+    {
+      title: "Weaknesses, pieces and open files",
+      short: "Weaknesses, pieces and open files",
+      fen: null,
+      caption: "",
+      orient: "white",
+      body: `
+        <p><b>6. Don't create unnecessary weaknesses.</b></p>
+        <p>Bent Larsen once suggested, only partly tongue-in-cheek, "If you don't know what else to do, push a rook pawn." Yet weaker players who don't know what to do often push pawns that create unnecessary weaknesses – sometimes it would be better just to shuffle your king back and forth, as my friend Expert Jerry Kolker used to do. But you also have to give squares (make weaknesses) to get squares, so some weaknesses are necessary. Playing over a large number of annotated master games (see <span class="xref">Annotated Game Collections vs. Instructive Anthologies</span>) will give you a feel for which weaknesses are reasonable or tolerable.</p>
+        <p><b>7. Find your worst piece and make it better.</b></p>
+        <p>As well as the rarer corollary, "Find your opponent's worst piece and try to keep it that way." In general, <i>open lines for your pieces and close lines for your opponent's pieces</i> (see <span class="xref">The Most Important Strategic Decisions</span>).</p>
+        <p><b>8. Rooks belong on open files.</b></p>
+        <ul>
+          <li>And semi-open files.</li>
+          <li>And on the same file as the opponent's queen.</li>
+          <li>And behind break moves.</li>
+        </ul>
+        <p>Moving a rook just to say you moved a rook isn't that helpful unless the rook becomes more active. You can even activate rooks just by pushing the pawn in front of them or possibly by capturing with the pawn in front of them. "Whoever uses the rooks best usually wins the opening."</p>
+      `,
+      lines: []
+    },
+    // Step 8
+    {
+      title: "Slowing down and playing actively",
+      short: "Slowing down and playing actively",
+      fen: null,
+      caption: "",
+      orient: "white",
+      body: `
+        <p><b>9. Slow down and look around.</b></p>
+        <p>Many of my students sometimes take longer to answer the question, "What are all your reasonable moves in this position?" than it took them to actually make their move in a game! If you don't see the entire board and consider all the reasonable things you can do, it makes it almost impossible to find which move is best or at least among the best. In this regard, it is helpful to remind the reader of the subtitle of my <i>Everyone's Second Chess Book</i>: "You can't play what you don't see."</p>
+        <p><b>10. Play aggressively.</b></p>
+        <p>One of my favorite sayings is "Always play with aggression, confidence, and respect for your opponent's moves and ideas." But if you play passively long enough, it may be entirely possible that you don't know what to do because there is no longer anything you can do. Aggressive play usually results in activity, threats, and ideas. Passive play often results in lack of mobility, facing constant threats, and, eventually, lack of meaningful choices.</p>
+      `,
+      lines: []
+    },
+    // Step 9
+    {
+      title: "Calculation and feedback",
+      short: "Calculation and feedback",
+      fen: null,
+      caption: "",
+      orient: "white",
+      body: `
+        <p><b>11. You can't entirely approach the issue of "what to do" in every position by learning more principles.</b></p>
+        <p>Many positions are analytical. They require rolling up your sleeves and taking some time to do careful analysis (see <span class="xref">Hand-Waving is Worse than Hope Chess</span>). I recently received an email from someone who saw this advice in my Twitter "Chess Tip of the Day." He wrote that he always thought that he could play chess instinctively in every position if he just knew enough about the game. However, I finally woke him up to the fact that chess is not always that easy. In many positions you just have to do some hard work!</p>
+        <p><b>12. If worse comes to worse and you lose the game, join the club – but learn from your losses!</b></p>
+        <p>Show your games to stronger players and learn what they would do in the positions where you didn't (see <span class="xref">The Improvement Feedback Loop</span>). In many cases they will understand your concern and suggest a good idea or, very possibly, a strategy you could have employed <i>earlier</i> to avoid the position where you did not know what to do. No sense repeating the same mistake, so you don't know what to do next time, too. Unfortunately, sometimes your position is so bad that there is nothing you can do – then you should have done something different earlier.</p>
+        <p>No matter how you figure out what moves to make and what plans to adopt, there's no magic to it. Occasionally, pattern recognition will come to the rescue and provide a temporary shortcut, but often it's just taking time to figure things out.</p>
+      `,
+      lines: []
+    },
+    // Step 10
+    {
+      title: "Choosing a tactics set",
+      short: "Choosing a tactics set",
+      fen: null,
+      caption: "",
+      orient: "white",
+      body: `
+        <p><b>Question</b> Dan, I took your <span class="xref">tactics quiz</span> and got only four problems correct in 680 seconds. (I think that scores me around a zero or close to plankton intelligence level.) I timed out on at least five of the problems. I am a faithful user of the Internet free tactics server (FTS) where I am currently rated around 1115, but my overall success rate is sixty-six percent and I currently only get about one or two wrong per a problem set of ten. (I do ten to thirty problems daily.) I do have to take my time (no Hope chess) and I do see an interesting correlation between the FTS rating and my slow game rating ICC, which is around 1135. Both of these ratings are improving and I am having a blast with chess in general. Anyways, your test was kind of depressing, since I have done more than 4,200 problems on the FTS and I was expecting a rating closer to my slow ICC or FTS ratings. Other tactics resources that I use are Fred Reinfeld's 1,001 combinations book (which I like), Wilson and Alberston's <span class="xref">303 Tricky Chess Puzzles</span> (which I have gone through once), and Livshitz's <span class="xref">Test Your Chess IQ</span> (which I found brutally difficult). Suggestions?</p>
+        <p><b>Answer</b> Many of the tactics sets you are doing have too many difficult problems (see <span class="xref">the material here</span> and the links therein) – especially for your level.</p>
+        <p>Also, importantly, the latest tactics quiz is targeted differently than <span class="xref">A Tactics Quiz</span>. <i>A Tactics Quiz</i> was meant to measure general competence, while last month's quiz was primarily meant to measure whether you have studied <i>Chess Tactics for Students</i> enough that going over it additional times would be very helpful. So you probably would do better on the earlier quiz if you have not taken it.</p>
+        <p>Most of my students prefer Chess Tempo to the Tactics Server. One reason is that timing is optional at Chess Tempo, where I suggest setting the problem level at 950-1250 for basic study.</p>
+        <p>For intermediate problems, the book <span class="xref">Winning Chess Exercises for Kids</span> by Coakley is great – much more advanced than the basic tactics study you need, but far superior to Reinfeld's classic <i>1,001 Winning Chess Sacrifices and Combinations</i> in every way: problem selection, problem type, and answer quality. It is the single highest rated book in terms of student feedback I have ever recommended.</p>
+        <div class="author-box"><p>Dan welcomes readers' questions; he is a full-time instructor on the ICC as <i>Phillytutor</i>.</p></div>
+        <p>Yes, I have a question for Dan!</p>
+      `,
+      lines: []
+    }
+  ]
+};
+</script>
+
+<script>
+(function () {
+"use strict";
+
+// ==========================================================================
+// Chess engine — board representation, SAN parsing, legality.
+// Ported from template.html so the lesson pages behave like the review pages.
+// Board: array of 64 squares, index 0 = a1 … 63 = h8.
+// Pieces: "PNBRQK" white, "pnbrqk" black, null = empty.
+// ==========================================================================
+
+const FILES = "abcdefgh";
+
+function sqIndex(name) { return (name.charCodeAt(1) - 49) * 8 + (name.charCodeAt(0) - 97); }
+function sqName(i) { return FILES[i % 8] + (((i / 8) | 0) + 1); }
+function isWhitePiece(p) { return p === p.toUpperCase(); }
+
+function boardFromFenPlacement(placement) {
+  const b = new Array(64).fill(null);
+  const rows = placement.split("/");
+  for (let r = 0; r < 8 && r < rows.length; r++) {
+    const boardRank = 7 - r;
+    let f = 0;
+    for (const ch of rows[r]) {
+      if (ch >= "1" && ch <= "8") f += ch.charCodeAt(0) - 48;
+      else { if (f < 8) b[boardRank * 8 + f] = ch; f++; }
+    }
+  }
+  return b;
+}
+
+// A full FEN → { board, whiteToMove, ep, moveNum }.
+function stateFromFen(fen) {
+  const parts = fen.trim().split(/\s+/);
+  return {
+    board: boardFromFenPlacement(parts[0]),
+    whiteToMove: parts[1] !== "b",
+    ep: (parts[3] && parts[3] !== "-") ? sqIndex(parts[3]) : null,
+    moveNum: parseInt(parts[5] || "1", 10)
+  };
+}
+
+function startBoard() {
+  const b = new Array(64).fill(null);
+  const back = ["R", "N", "B", "Q", "K", "B", "N", "R"];
+  for (let f = 0; f < 8; f++) {
+    b[f] = back[f];
+    b[8 + f] = "P";
+    b[48 + f] = "p";
+    b[56 + f] = back[f].toLowerCase();
+  }
+  return b;
+}
+
+function pieceAttacks(board, from, to) {
+  const p = board[from];
+  const pt = p.toUpperCase();
+  const ff = from % 8, fr = (from / 8) | 0;
+  const tf = to % 8, tr = (to / 8) | 0;
+  const df = tf - ff, dr = tr - fr;
+  if (df === 0 && dr === 0) return false;
+  switch (pt) {
+    case "N": return (Math.abs(df) === 1 && Math.abs(dr) === 2) || (Math.abs(df) === 2 && Math.abs(dr) === 1);
+    case "K": return Math.max(Math.abs(df), Math.abs(dr)) === 1;
+    case "P": { const dir = isWhitePiece(p) ? 1 : -1; return dr === dir && Math.abs(df) === 1; }
+    case "B": if (Math.abs(df) !== Math.abs(dr)) return false; break;
+    case "R": if (df !== 0 && dr !== 0) return false; break;
+    case "Q": if (df !== 0 && dr !== 0 && Math.abs(df) !== Math.abs(dr)) return false; break;
+    default: return false;
+  }
+  const sf = Math.sign(df), sr = Math.sign(dr);
+  let f = ff + sf, r = fr + sr;
+  while (f !== tf || r !== tr) {
+    if (board[r * 8 + f]) return false;
+    f += sf; r += sr;
+  }
+  return true;
+}
+
+function squareAttackedBy(board, sq, byWhite) {
+  for (let i = 0; i < 64; i++) {
+    const p = board[i];
+    if (p && isWhitePiece(p) === byWhite && pieceAttacks(board, i, sq)) return true;
+  }
+  return false;
+}
+
+function findKing(board, white) { return board.indexOf(white ? "K" : "k"); }
+function kingInCheck(board, white) {
+  const k = findKing(board, white);
+  return k >= 0 && squareAttackedBy(board, k, !white);
+}
+
+function canMove(state, from, to) {
+  const board = state.board;
+  const p = board[from];
+  const white = isWhitePiece(p);
+  const target = board[to];
+  if (target && isWhitePiece(target) === white) return false;
+  if (p.toUpperCase() === "P") {
+    const dir = white ? 1 : -1;
+    const ff = from % 8, fr = (from / 8) | 0;
+    const tf = to % 8, tr = (to / 8) | 0;
+    if (tf === ff) {
+      if (target) return false;
+      if (tr - fr === dir) return true;
+      return tr - fr === 2 * dir && fr === (white ? 1 : 6) && !board[(fr + dir) * 8 + ff];
+    }
+    if (Math.abs(tf - ff) === 1 && tr - fr === dir) return !!target || state.ep === to;
+    return false;
+  }
+  return pieceAttacks(board, from, to);
+}
+
+function doMove(state, from, to, promo) {
+  const board = state.board;
+  const p = board[from];
+  const white = isWhitePiece(p);
+  let newEp = null;
+  if (p.toUpperCase() === "P") {
+    if (to === state.ep && !board[to]) board[to + (white ? -8 : 8)] = null;
+    if (Math.abs(to - from) === 16) newEp = (from + to) / 2;
+  }
+  board[to] = promo ? (white ? promo : promo.toLowerCase()) : p;
+  board[from] = null;
+  state.ep = newEp;
+  state.whiteToMove = !state.whiteToMove;
+}
+
+function cloneState(state) {
+  return { board: state.board.slice(), ep: state.ep, whiteToMove: state.whiteToMove };
+}
+
+const SAN_RE = /^([NBRQK])?([a-h])?([1-8])?x?([a-h][1-8])(?:=?([NBRQ]))?$/;
+
+function applySan(state, san) {
+  const clean = san.replace(/[?!]+/g, "").replace(/[+#]+$/, "").replace(/0/g, "O");
+  const white = state.whiteToMove;
+
+  if (clean === "O-O" || clean === "O-O-O") {
+    const rank = white ? 0 : 7;
+    const long = clean === "O-O-O";
+    const kFrom = rank * 8 + 4, kTo = rank * 8 + (long ? 2 : 6);
+    const rFrom = rank * 8 + (long ? 0 : 7), rTo = rank * 8 + (long ? 3 : 5);
+    if (state.board[kFrom] !== (white ? "K" : "k") || state.board[rFrom] !== (white ? "R" : "r")) {
+      throw new Error("castling pieces not in place");
+    }
+    const board = state.board;
+    board[kTo] = board[kFrom]; board[kFrom] = null;
+    board[rTo] = board[rFrom]; board[rFrom] = null;
+    state.ep = null;
+    state.whiteToMove = !state.whiteToMove;
+    return { from: kFrom, to: kTo };
+  }
+
+  const m = clean.match(SAN_RE);
+  if (!m) throw new Error("cannot parse SAN");
+  const pt = m[1] || "P";
+  const disFile = m[2], disRank = m[3];
+  const to = sqIndex(m[4]);
+  const promo = m[5] || null;
+
+  const candidates = [];
+  for (let i = 0; i < 64; i++) {
+    const p = state.board[i];
+    if (!p || isWhitePiece(p) !== white || p.toUpperCase() !== pt) continue;
+    if (disFile && FILES[i % 8] !== disFile) continue;
+    if (disRank && String(((i / 8) | 0) + 1) !== disRank) continue;
+    if (!canMove(state, i, to)) continue;
+    const probe = cloneState(state);
+    doMove(probe, i, to, promo);
+    if (!kingInCheck(probe.board, white)) candidates.push(i);
+  }
+  if (candidates.length === 0) throw new Error("no legal piece can make this move");
+  if (candidates.length > 1) throw new Error("ambiguous move (needs disambiguation)");
+  doMove(state, candidates[0], to, promo);
+  return { from: candidates[0], to: to };
+}
+
+// positions[k] = { board, last } after k plies of the line.
+function buildLinePositions(fen, movesSan) {
+  const st = fen
+    ? stateFromFen(fen)
+    : { board: startBoard(), whiteToMove: true, ep: null, moveNum: 1 };
+  const state = { board: st.board.slice(), ep: st.ep, whiteToMove: st.whiteToMove };
+  const positions = [{ board: state.board.slice(), last: null }];
+  for (let i = 0; i < movesSan.length; i++) {
+    const mv = applySan(state, movesSan[i]);
+    positions.push({ board: state.board.slice(), last: mv });
+  }
+  return { positions: positions, startHalf: (st.moveNum - 1) * 2 + (st.whiteToMove ? 0 : 1) };
+}
+
+// ==========================================================================
+// Board renderer (SVG)
+// ==========================================================================
+
+const SQ = 45, ORIGIN = 15, BOARD_PX = 390;
+const LIGHT = "#eae6d9", DARK = "#748a66";
+const PIECE_ID = {
+  P: "white-pawn", N: "white-knight", B: "white-bishop", R: "white-rook", Q: "white-queen", K: "white-king",
+  p: "black-pawn", n: "black-knight", b: "black-bishop", r: "black-rook", q: "black-queen", k: "black-king"
+};
+const PIECE_DEFS = '<g id="white-pawn" class="white pawn"><path d="M22.5 9c-2.21 0-4 1.79-4 4 0 .89.29 1.71.78 2.38C17.33 16.5 16 18.59 16 21c0 2.03.94 3.84 2.41 5.03-3 1.06-7.41 5.55-7.41 13.47h23c0-7.92-4.41-12.41-7.41-13.47 1.47-1.19 2.41-3 2.41-5.03 0-2.41-1.33-4.5-3.28-5.62.49-.67.78-1.49.78-2.38 0-2.21-1.79-4-4-4z" fill="#fff" stroke="#000" stroke-width="1.5" stroke-linecap="round" /></g><g id="white-knight" class="white knight" fill="none" fill-rule="evenodd" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M 22,10 C 32.5,11 38.5,18 38,39 L 15,39 C 15,30 25,32.5 23,18" style="fill:#ffffff; stroke:#000000;" /><path d="M 24,18 C 24.38,20.91 18.45,25.37 16,27 C 13,29 13.18,31.34 11,31 C 9.958,30.06 12.41,27.96 11,28 C 10,28 11.19,29.23 10,30 C 9,30 5.997,31 6,26 C 6,24 12,14 12,14 C 12,14 13.89,12.1 14,10.5 C 13.27,9.506 13.5,8.5 13.5,7.5 C 14.5,6.5 16.5,10 16.5,10 L 18.5,10 C 18.5,10 19.28,8.008 21,7 C 22,7 22,10 22,10" style="fill:#ffffff; stroke:#000000;" /><path d="M 9.5 25.5 A 0.5 0.5 0 1 1 8.5,25.5 A 0.5 0.5 0 1 1 9.5 25.5 z" style="fill:#000000; stroke:#000000;" /><path d="M 15 15.5 A 0.5 1.5 0 1 1 14,15.5 A 0.5 1.5 0 1 1 15 15.5 z" transform="matrix(0.866,0.5,-0.5,0.866,9.693,-5.173)" style="fill:#000000; stroke:#000000;" /></g><g id="white-bishop" class="white bishop" fill="none" fill-rule="evenodd" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><g fill="#fff" stroke-linecap="butt"><path d="M9 36c3.39-.97 10.11.43 13.5-2 3.39 2.43 10.11 1.03 13.5 2 0 0 1.65.54 3 2-.68.97-1.65.99-3 .5-3.39-.97-10.11.46-13.5-1-3.39 1.46-10.11.03-13.5 1-1.354.49-2.323.47-3-.5 1.354-1.94 3-2 3-2zM15 32c2.5 2.5 12.5 2.5 15 0 .5-1.5 0-2 0-2 0-2.5-2.5-4-2.5-4 5.5-1.5 6-11.5-5-15.5-11 4-10.5 14-5 15.5 0 0-2.5 1.5-2.5 4 0 0-.5.5 0 2zM25 8a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0z" /></g><path d="M17.5 26h10M15 30h15m-7.5-14.5v5M20 18h5" stroke-linejoin="miter" /></g><g id="white-rook" class="white rook" fill="#fff" fill-rule="evenodd" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 39h27v-3H9v3zM12 36v-4h21v4H12zM11 14V9h4v2h5V9h5v2h5V9h4v5" stroke-linecap="butt" /><path d="M34 14l-3 3H14l-3-3" /><path d="M31 17v12.5H14V17" stroke-linecap="butt" stroke-linejoin="miter" /><path d="M31 29.5l1.5 2.5h-20l1.5-2.5" /><path d="M11 14h23" fill="none" stroke-linejoin="miter" /></g><g id="white-queen" class="white queen" fill="#fff" fill-rule="evenodd" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0zM24.5 7.5a2 2 0 1 1-4 0 2 2 0 1 1 4 0zM41 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0zM16 8.5a2 2 0 1 1-4 0 2 2 0 1 1 4 0zM33 9a2 2 0 1 1-4 0 2 2 0 1 1 4 0z" /><path d="M9 26c8.5-1.5 21-1.5 27 0l2-12-7 11V11l-5.5 13.5-3-15-3 15-5.5-14V25L7 14l2 12zM9 26c0 2 1.5 2 2.5 4 1 1.5 1 1 .5 3.5-1.5 1-1.5 2.5-1.5 2.5-1.5 1.5.5 2.5.5 2.5 6.5 1 16.5 1 23 0 0 0 1.5-1 0-2.5 0 0 .5-1.5-1-2.5-.5-2.5-.5-2 .5-3.5 1-2 2.5-2 2.5-4-8.5-1.5-18.5-1.5-27 0z" stroke-linecap="butt" /><path d="M11.5 30c3.5-1 18.5-1 22 0M12 33.5c6-1 15-1 21 0" fill="none" /></g><g id="white-king" class="white king" fill="none" fill-rule="evenodd" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22.5 11.63V6M20 8h5" stroke-linejoin="miter" /><path d="M22.5 25s4.5-7.5 3-10.5c0 0-1-2.5-3-2.5s-3 2.5-3 2.5c-1.5 3 3 10.5 3 10.5" fill="#fff" stroke-linecap="butt" stroke-linejoin="miter" /><path d="M11.5 37c5.5 3.5 15.5 3.5 21 0v-7s9-4.5 6-10.5c-4-6.5-13.5-3.5-16 4V27v-3.5c-3.5-7.5-13-10.5-16-4-3 6 5 10 5 10V37z" fill="#fff" /><path d="M11.5 30c5.5-3 15.5-3 21 0m-21 3.5c5.5-3 15.5-3 21 0m-21 3.5c5.5-3 15.5-3 21 0" /></g><g id="black-pawn" class="black pawn"><path d="M22.5 9c-2.21 0-4 1.79-4 4 0 .89.29 1.71.78 2.38C17.33 16.5 16 18.59 16 21c0 2.03.94 3.84 2.41 5.03-3 1.06-7.41 5.55-7.41 13.47h23c0-7.92-4.41-12.41-7.41-13.47 1.47-1.19 2.41-3 2.41-5.03 0-2.41-1.33-4.5-3.28-5.62.49-.67.78-1.49.78-2.38 0-2.21-1.79-4-4-4z" fill="#000" stroke="#000" stroke-width="1.5" stroke-linecap="round" /></g><g id="black-knight" class="black knight" fill="none" fill-rule="evenodd" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M 22,10 C 32.5,11 38.5,18 38,39 L 15,39 C 15,30 25,32.5 23,18" style="fill:#000000; stroke:#000000;" /><path d="M 24,18 C 24.38,20.91 18.45,25.37 16,27 C 13,29 13.18,31.34 11,31 C 9.958,30.06 12.41,27.96 11,28 C 10,28 11.19,29.23 10,30 C 9,30 5.997,31 6,26 C 6,24 12,14 12,14 C 12,14 13.89,12.1 14,10.5 C 13.27,9.506 13.5,8.5 13.5,7.5 C 14.5,6.5 16.5,10 16.5,10 L 18.5,10 C 18.5,10 19.28,8.008 21,7 C 22,7 22,10 22,10" style="fill:#000000; stroke:#000000;" /><path d="M 9.5 25.5 A 0.5 0.5 0 1 1 8.5,25.5 A 0.5 0.5 0 1 1 9.5 25.5 z" style="fill:#ececec; stroke:#ececec;" /><path d="M 15 15.5 A 0.5 1.5 0 1 1 14,15.5 A 0.5 1.5 0 1 1 15 15.5 z" transform="matrix(0.866,0.5,-0.5,0.866,9.693,-5.173)" style="fill:#ececec; stroke:#ececec;" /><path d="M 24.55,10.4 L 24.1,11.85 L 24.6,12 C 27.75,13 30.25,14.49 32.5,18.75 C 34.75,23.01 35.75,29.06 35.25,39 L 35.2,39.5 L 37.45,39.5 L 37.5,39 C 38,28.94 36.62,22.15 34.25,17.66 C 31.88,13.17 28.46,11.02 25.06,10.5 L 24.55,10.4 z " style="fill:#ececec; stroke:none;" /></g><g id="black-bishop" class="black bishop" fill="none" fill-rule="evenodd" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 36c3.39-.97 10.11.43 13.5-2 3.39 2.43 10.11 1.03 13.5 2 0 0 1.65.54 3 2-.68.97-1.65.99-3 .5-3.39-.97-10.11.46-13.5-1-3.39 1.46-10.11.03-13.5 1-1.354.49-2.323.47-3-.5 1.354-1.94 3-2 3-2zm6-4c2.5 2.5 12.5 2.5 15 0 .5-1.5 0-2 0-2 0-2.5-2.5-4-2.5-4 5.5-1.5 6-11.5-5-15.5-11 4-10.5 14-5 15.5 0 0-2.5 1.5-2.5 4 0 0-.5.5 0 2zM25 8a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0z" fill="#000" stroke-linecap="butt" /><path d="M17.5 26h10M15 30h15m-7.5-14.5v5M20 18h5" stroke="#fff" stroke-linejoin="miter" /></g><g id="black-rook" class="black rook" fill="#000" fill-rule="evenodd" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 39h27v-3H9v3zM12.5 32l1.5-2.5h17l1.5 2.5h-20zM12 36v-4h21v4H12z" stroke-linecap="butt" /><path d="M14 29.5v-13h17v13H14z" stroke-linecap="butt" stroke-linejoin="miter" /><path d="M14 16.5L11 14h23l-3 2.5H14zM11 14V9h4v2h5V9h5v2h5V9h4v5H11z" stroke-linecap="butt" /><path d="M12 35.5h21M13 31.5h19M14 29.5h17M14 16.5h17M11 14h23" fill="none" stroke="#fff" stroke-width="1" stroke-linejoin="miter" /></g><g id="black-queen" class="black queen" fill="#000" fill-rule="evenodd" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><g fill="#000" stroke="none"><circle cx="6" cy="12" r="2.75" /><circle cx="14" cy="9" r="2.75" /><circle cx="22.5" cy="8" r="2.75" /><circle cx="31" cy="9" r="2.75" /><circle cx="39" cy="12" r="2.75" /></g><path d="M9 26c8.5-1.5 21-1.5 27 0l2.5-12.5L31 25l-.3-14.1-5.2 13.6-3-14.5-3 14.5-5.2-13.6L14 25 6.5 13.5 9 26zM9 26c0 2 1.5 2 2.5 4 1 1.5 1 1 .5 3.5-1.5 1-1.5 2.5-1.5 2.5-1.5 1.5.5 2.5.5 2.5 6.5 1 16.5 1 23 0 0 0 1.5-1 0-2.5 0 0 .5-1.5-1-2.5-.5-2.5-.5-2 .5-3.5 1-2 2.5-2 2.5-4-8.5-1.5-18.5-1.5-27 0z" stroke-linecap="butt" /><path d="M11 38.5a35 35 1 0 0 23 0" fill="none" stroke-linecap="butt" /><path d="M11 29a35 35 1 0 1 23 0M12.5 31.5h20M11.5 34.5a35 35 1 0 0 22 0M10.5 37.5a35 35 1 0 0 24 0" fill="none" stroke="#fff" /></g><g id="black-king" class="black king" fill="none" fill-rule="evenodd" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22.5 11.63V6" stroke-linejoin="miter" /><path d="M22.5 25s4.5-7.5 3-10.5c0 0-1-2.5-3-2.5s-3 2.5-3 2.5c-1.5 3 3 10.5 3 10.5" fill="#000" stroke-linecap="butt" stroke-linejoin="miter" /><path d="M11.5 37c5.5 3.5 15.5 3.5 21 0v-7s9-4.5 6-10.5c-4-6.5-13.5-3.5-16 4V27v-3.5c-3.5-7.5-13-10.5-16-4-3 6 5 10 5 10V37z" fill="#000" /><path d="M20 8h5" stroke-linejoin="miter" /><path d="M32 29.5s8.5-4 6.03-9.65C34.15 14 25 18 22.5 24.5l.01 2.1-.01-2.1C20 18 9.906 14 6.997 19.85c-2.497 5.65 4.853 9 4.853 9M11.5 30c5.5-3 15.5-3 21 0m-21 3.5c5.5-3 15.5-3 21 0m-21 3.5c5.5-3 15.5-3 21 0" stroke="#fff" /></g>';
+
+const SVG_NS = "http://www.w3.org/2000/svg";
+function svgEl(tag, attrs) {
+  const el = document.createElementNS(SVG_NS, tag);
+  for (const k in attrs) el.setAttribute(k, attrs[k]);
+  return el;
+}
+
+let flipped = false;
+
+function sqXY(i) {
+  const f = i % 8, r = (i / 8) | 0;
+  return [ORIGIN + (flipped ? 7 - f : f) * SQ, ORIGIN + (flipped ? r : 7 - r) * SQ];
+}
+
+function buildBoardSvg(board, last) {
+  const svg = svgEl("svg", { viewBox: "0 0 " + BOARD_PX + " " + BOARD_PX, class: "board-svg" });
+  const defs = document.createElementNS(SVG_NS, "defs");
+  defs.innerHTML = PIECE_DEFS;
+  svg.appendChild(defs);
+  svg.appendChild(svgEl("rect", { x: 7.5, y: 7.5, width: 375, height: 375, fill: "none", stroke: "#14181f", "stroke-width": 15 }));
+
+  const squares = svgEl("g", {});
+  for (let i = 0; i < 64; i++) {
+    const f = i % 8, r = (i / 8) | 0;
+    const [x, y] = sqXY(i);
+    squares.appendChild(svgEl("rect", { x: x, y: y, width: SQ, height: SQ, fill: ((f + r) % 2 === 0) ? DARK : LIGHT }));
+  }
+  svg.appendChild(squares);
+
+  // Printed diagram annotations belong only to the initial position.
+  if (!last && step().marks) {
+    for (const [square, mark] of Object.entries(step().marks)) {
+      const [x, y] = sqXY(sqIndex(square));
+      const text = svgEl("text", {x: x + SQ / 2, y: y + 31, "text-anchor": "middle", "font-size": 26, fill: "#332e22"});
+      text.textContent = mark === "*" ? "★" : "×";
+      svg.appendChild(text);
+    }
+  }
+
+  // last-move highlight
+  if (last) {
+    const hl = svgEl("g", {});
+    for (const i of [last.from, last.to]) {
+      const [x, y] = sqXY(i);
+      hl.appendChild(svgEl("rect", { x: x, y: y, width: SQ, height: SQ, fill: "#c9a24b", "fill-opacity": 0.38 }));
+    }
+    svg.appendChild(hl);
+  }
+
+  // check indicator
+  for (const white of [true, false]) {
+    if (kingInCheck(board, white)) {
+      const k = findKing(board, white);
+      const [x, y] = sqXY(k);
+      svg.appendChild(svgEl("circle", {
+        cx: x + SQ / 2, cy: y + SQ / 2, r: SQ * 0.46,
+        fill: "none", stroke: "#c1502f", "stroke-width": 3.5, "stroke-opacity": 0.9
+      }));
+    }
+  }
+
+  // coordinates
+  const coords = svgEl("g", { "font-family": "'IBM Plex Mono', monospace", "font-size": "9", "font-weight": "600" });
+  for (let f = 0; f < 8; f++) {
+    const [x, y] = sqXY(f + (flipped ? 56 : 0));
+    const dark = ((f + (flipped ? 7 : 0)) % 2 === 0);
+    const t = svgEl("text", { x: x + SQ - 4, y: y + SQ - 4, "text-anchor": "end", fill: dark ? LIGHT : DARK });
+    t.textContent = FILES[f];
+    coords.appendChild(t);
+  }
+  for (let r = 0; r < 8; r++) {
+    const [x, y] = sqXY(r * 8 + (flipped ? 7 : 0));
+    const dark = (((flipped ? 7 : 0) + r) % 2 === 0);
+    const t = svgEl("text", { x: x + 3, y: y + 11, fill: dark ? LIGHT : DARK });
+    t.textContent = String(r + 1);
+    coords.appendChild(t);
+  }
+  svg.appendChild(coords);
+
+  // pieces
+  const pieces = svgEl("g", {});
+  for (let i = 0; i < 64; i++) {
+    const p = board[i];
+    if (!p) continue;
+    const [x, y] = sqXY(i);
+    pieces.appendChild(svgEl("use", { href: "#" + PIECE_ID[p], x: x, y: y, width: SQ, height: SQ }));
+  }
+  svg.appendChild(pieces);
+  return svg;
+}
+
+// ==========================================================================
+// Lesson state
+// ==========================================================================
+
+const $ = (id) => document.getElementById(id);
+const STEPS = LESSON.steps;
+
+let stepIdx = 0;      // current step
+let lineIdx = -1;     // index into step.lines, -1 = the diagram itself
+let plyIdx = 0;       // how many moves of the current line are played
+let cur = null;       // { positions, startHalf } for the active line
+
+function step() { return STEPS[stepIdx]; }
+function line() { return lineIdx >= 0 ? step().lines[lineIdx] : null; }
+function lineMoves() { const l = line(); return l ? l.moves : []; }
+
+function fail(msg) {
+  const el = $("error-banner");
+  el.style.display = "block";
+  el.textContent = "Lesson data error: " + msg;
+}
+
+function loadLine(idx) {
+  lineIdx = idx;
+  plyIdx = 0;
+  try {
+    cur = buildLinePositions(step().fen, lineMoves());
+  } catch (e) {
+    cur = buildLinePositions(step().fen, []);
+    fail("step " + stepIdx + ", line " + idx + ": " + e.message);
+  }
+  renderBoard();
+  renderLineStrip();
+  renderLineButtons();
+}
+
+function goStep(i, keepHash) {
+  stepIdx = Math.max(0, Math.min(STEPS.length - 1, i));
+  flipped = step().orient === "black";
+  loadLine(-1);
+  $("lines-box").scrollTop = 0;
+  renderText();
+  renderRail();
+  renderStepNav();
+  if (!keepHash) history.replaceState(null, "", "#step-" + stepIdx);
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function goPly(k) {
+  plyIdx = Math.max(0, Math.min(lineMoves().length, k));
+  renderBoard();
+  renderLineStrip();
+}
+
+// ---------- rendering ----------
+
+function renderBoard() {
+  if (!step().fen) return;
+  const wrap = $("board-wrap");
+  wrap.innerHTML = "";
+  const pos = cur.positions[plyIdx];
+  const svg = buildBoardSvg(pos.board, pos.last);
+  svg.setAttribute("role", "img");
+  svg.setAttribute("aria-labelledby", "board-caption");
+  wrap.appendChild(svg);
+  const half = cur.startHalf + plyIdx;
+  const caption = plyIdx
+    ? (half % 2 ? "Black" : "White") + " to play · Move " + (Math.floor(half / 2) + 1)
+    : step().caption;
+  $("board-caption").textContent = plyIdx && lineMoves()[plyIdx - 1].endsWith("#")
+    ? "Checkmate" : caption;
+
+  const n = lineMoves().length;
+  $("mv-first").disabled = plyIdx === 0;
+  $("mv-prev").disabled = plyIdx === 0;
+  $("mv-next").disabled = plyIdx >= n;
+  $("mv-last").disabled = plyIdx >= n;
+}
+
+// "10." for a white move, "10…" for a black one, based on the diagram's FEN.
+function moveLabel(k) {
+  const half = cur.startHalf + k;
+  const num = Math.floor(half / 2) + 1;
+  return half % 2 === 0 ? num + "." : num + "…";
+}
+
+function renderLineStrip() {
+  const moves = lineMoves();
+  const l = line();
+  $("ls-head").textContent = l ? l.label : "Diagram position";
+  const box = $("ls-moves");
+  box.innerHTML = "";
+
+  if (!moves.length) {
+    const p = document.createElement("div");
+    p.className = "ls-empty";
+    p.textContent = step().fen
+      ? (l ? "No moves to play in this line — the diagram is the position." :
+             (step().lines.length ? "Pick one of the lines below to play it out on the board."
+                                  : "Study the position, then continue with the lesson."))
+      : "";
+    box.appendChild(p);
+    return;
+  }
+
+  for (let k = 0; k < moves.length; k++) {
+    const half = cur.startHalf + k;
+    if (half % 2 === 0 || k === 0) {
+      const num = document.createElement("span");
+      num.className = "num";
+      num.textContent = moveLabel(k) + " ";
+      box.appendChild(num);
+    }
+    const sp = document.createElement("span");
+    sp.className = "mv " + (k + 1 === plyIdx ? "active" : (k + 1 < plyIdx ? "done" : "todo"));
+    sp.textContent = moves[k];
+    sp.addEventListener("click", () => goPly(k + 1));
+    box.appendChild(sp);
+    box.appendChild(document.createTextNode(" "));
+  }
+}
+
+function renderLineButtons() {
+  const box = $("lines-box");
+  const scroll = box.scrollTop;
+  box.innerHTML = "";
+  const lines = step().lines;
+  if (!lines.length) return;
+
+  const t = document.createElement("div");
+  t.className = "lines-title";
+  t.textContent = lines.length === 1 ? "Playable line" : "Playable lines · " + lines.length;
+  box.appendChild(t);
+
+  lines.forEach((l, i) => {
+    const b = document.createElement("button");
+    b.className = "line-btn" + (i === lineIdx ? " active" : "");
+    b.setAttribute("aria-pressed", i === lineIdx);
+    const san = document.createElement("span");
+    san.className = "lb-san";
+    san.textContent = l.label;
+    b.appendChild(san);
+    if (l.note) {
+      const nt = document.createElement("span");
+      nt.className = "lb-note";
+      nt.textContent = l.note;
+      b.appendChild(nt);
+    }
+    b.addEventListener("click", () => {
+      if (i === lineIdx) { loadLine(-1); return; }
+      loadLine(i);
+      if (l.moves.length) goPly(1);
+    });
+    box.appendChild(b);
+  });
+
+  const reset = document.createElement("button");
+  reset.className = "ctl small";
+  reset.textContent = "↺ back to the diagram";
+  reset.addEventListener("click", () => loadLine(-1));
+  box.appendChild(reset);
+  box.scrollTop = scroll;
+}
+
+// Turns the cross-references the registry knows about into real links, and
+// leaves the rest exactly as authored: still blue, still dotted, not
+// clickable. Never rewrites the text itself — only the element around it.
+function linkXrefs(root) {
+  const map = LESSON.xrefs || {};
+  root.querySelectorAll("span.xref").forEach((span) => {
+    const label = span.textContent.trim();
+    const href = map[label];
+    if (!href) {
+      span.title = "“" + label + "” is another column in this series — no lesson page for it yet.";
+      return;
+    }
+    const a = document.createElement("a");
+    a.className = "xref";
+    a.href = href;
+    a.textContent = span.textContent;
+    a.title = "Lesson: " + label;
+    span.replaceWith(a);
+  });
+}
+
+function renderContents() {
+  const reading = !step().fen;
+  document.querySelector(".lesson").classList.toggle("reading", reading);
+  if (!reading) return;
+  const box = $("contents");
+  box.innerHTML = '<div class="contents-title">In this lesson</div>';
+  STEPS.forEach((s, i) => {
+    const b = document.createElement("button");
+    const number = document.createElement("span");
+    number.textContent = i;
+    b.append(number, s.title);
+    if (i === stepIdx) b.setAttribute("aria-current", "step");
+    b.addEventListener("click", () => goStep(i));
+    box.appendChild(b);
+    if (i === stepIdx) box.scrollTop = Math.max(0, b.offsetTop - box.clientHeight / 2);
+  });
+}
+
+
+function renderText() {
+  renderContents();
+  const s = step();
+  $("step-num").textContent = "Step " + stepIdx;
+  $("step-title").textContent = s.title;
+  const body = $("step-body");
+  body.innerHTML = s.body;
+  linkXrefs(body);
+  body.querySelectorAll("button[data-step]").forEach(b => {
+    b.addEventListener("click", () => goStep(Number(b.dataset.step)));
+  });
+}
+
+function renderRail() {
+  const rail = $("step-rail");
+  rail.innerHTML = "";
+  const lab = document.createElement("span");
+  lab.className = "rail-label";
+  lab.textContent = "Steps";
+  rail.appendChild(lab);
+  STEPS.forEach((s, i) => {
+    const b = document.createElement("button");
+    b.className = "rail-pill" + (i === stepIdx ? " current" : "");
+    b.textContent = i;
+    b.title = i + " — " + s.title;
+    b.setAttribute("aria-label", "Step " + i + ": " + s.title);
+    b.addEventListener("click", () => goStep(i));
+    if (i === stepIdx) b.setAttribute("aria-current", "step");
+    rail.appendChild(b);
+  });
+}
+
+function renderStepNav() {
+  const prev = STEPS[stepIdx - 1], next = STEPS[stepIdx + 1];
+  $("step-prev").disabled = !prev;
+  $("step-next").disabled = !next;
+  $("step-prev-name").textContent = prev ? (stepIdx - 1) + " · " + prev.short : "—";
+  $("step-next-name").textContent = next ? (stepIdx + 1) + " · " + next.short : "—";
+}
+
+// ---------- wiring ----------
+
+$("mv-first").addEventListener("click", () => goPly(0));
+$("mv-prev").addEventListener("click", () => goPly(plyIdx - 1));
+$("mv-next").addEventListener("click", () => goPly(plyIdx + 1));
+$("mv-last").addEventListener("click", () => goPly(lineMoves().length));
+$("btn-flip").addEventListener("click", () => { flipped = !flipped; renderBoard(); });
+$("step-prev").addEventListener("click", () => goStep(stepIdx - 1));
+$("step-next").addEventListener("click", () => goStep(stepIdx + 1));
+
+document.addEventListener("keydown", (e) => {
+  if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+  if (e.key === "ArrowRight") { lineMoves().length ? goPly(plyIdx + 1) : goStep(stepIdx + 1); e.preventDefault(); }
+  else if (e.key === "ArrowLeft") { lineMoves().length ? goPly(plyIdx - 1) : goStep(stepIdx - 1); e.preventDefault(); }
+  else if (e.key === "ArrowDown" || e.key === "PageDown") { goStep(stepIdx + 1); e.preventDefault(); }
+  else if (e.key === "ArrowUp" || e.key === "PageUp") { goStep(stepIdx - 1); e.preventDefault(); }
+});
+
+window.addEventListener("hashchange", () => {
+  const m = /^#step-(\d+)$/.exec(location.hash);
+  if (m) goStep(parseInt(m[1], 10), true);
+});
+
+const m0 = /^#step-(\d+)$/.exec(location.hash);
+goStep(m0 ? parseInt(m0[1], 10) : 0, true);
+
+// Test hooks, mirroring window.__review on the game-review pages.
+window.__lesson = {
+  data: () => STEPS,
+  xrefs: () => LESSON.xrefs || {},
+  // [{ label, linked, href }] for the cross-references on the current step.
+  xrefsOnStep: () => Array.from(document.querySelectorAll("#step-body .xref")).map((el) => ({
+    label: el.textContent.trim(),
+    linked: el.tagName === "A",
+    href: el.getAttribute("href")
+  })),
+  steps: () => STEPS.length,
+  step: () => stepIdx,
+  lineIndex: () => lineIdx,
+  ply: () => plyIdx,
+  goStep: (i) => goStep(i),
+  loadLine: (i) => loadLine(i),
+  goPly: (k) => goPly(k),
+  placement: () => {
+    const b = cur.positions[plyIdx].board;
+    let out = [];
+    for (let r = 7; r >= 0; r--) {
+      let row = "", empty = 0;
+      for (let f = 0; f < 8; f++) {
+        const p = b[r * 8 + f];
+        if (p) { if (empty) { row += empty; empty = 0; } row += p; }
+        else empty++;
+      }
+      if (empty) row += empty;
+      out.push(row);
+    }
+    return out.join("/");
+  },
+  error: null
+};
+
+// Validate every line up front so a bad SAN shows as a banner, not a silent
+// wrong position: the same "never ship a page with the banner" rule the
+// review pages follow.
+(function validateAll() {
+  for (let i = 0; i < STEPS.length; i++) {
+    const s = STEPS[i];
+    for (let j = 0; j < s.lines.length; j++) {
+      try {
+        buildLinePositions(s.fen, s.lines[j].moves);
+      } catch (e) {
+        window.__lesson.error = "step " + i + " line " + j + ": " + e.message;
+        fail("step " + i + ", line " + j + " (" + s.lines[j].label + "): " + e.message);
+        return;
+      }
+    }
+  }
+})();
+
+})();
+</script>
+</body>
+</html>

@@ -170,8 +170,8 @@
 
   @media (max-width: 480px) {
     h1.title { font-size: 32px; }
-    a.lesson-card { flex-wrap: wrap; }
-    .lc-when { flex-direction: row; gap: 10px; min-width: 0; text-align: left; align-items: center; }
+    a.lesson-card { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; }
+    .lc-when { grid-column: 1 / -1; flex-direction: row; gap: 10px; min-width: 0; text-align: left; align-items: center; }
   }
 
   footer {
@@ -193,8 +193,7 @@
   <span class="eyebrow-top">Chess Coach · lessons</span>
   <h1 class="title">Interactive <em>lessons</em></h1>
   <p class="subtitle">
-    Published chess columns and articles rebuilt as step-by-step pages: the full
-    text beside a board, with every diagram and every hypothetical line playable.
+    Read Dan Heisman’s Novice Nook columns step by step, play through the analysis on the board and test yourself with puzzles and quizzes.
   </p>
 </header>
 
@@ -206,6 +205,123 @@
        Edit only inside this region.
        ====================================================================== -->
   <!-- LESSON LIST -->
+
+  <a class="lesson-card" href="heisman133.html">
+    <div class="lc-when">
+      <span class="lc-date">2012</span>
+      <span class="lc-steps">11 steps</span>
+    </div>
+    <div class="lc-text">
+      <h2>My Top Tips for <em>Chess Improvement</em></h2>
+      <div class="lc-meta">Novice Nook #133 · <span class="src">Dan Heisman</span> · ChessCafe.com</div>
+      <div class="lc-blurb">Two dozen practical tips on opponents, time controls, game analysis, tactics and making steady progress.</div>
+    </div>
+    <span class="lc-arrow">→</span>
+  </a>
+
+  <a class="lesson-card" href="heisman129.html">
+    <div class="lc-when">
+      <span class="lc-date">2011</span>
+      <span class="lc-steps">11 steps</span>
+    </div>
+    <div class="lc-text">
+      <h2>Don't Know What to Do? Try Dan's <em>Dirty Dozen</em></h2>
+      <div class="lc-meta">Novice Nook #129 · <span class="src">Dan Heisman</span> · ChessCafe.com</div>
+      <div class="lc-blurb">Twelve planning ideas for quiet positions, including finding your worst piece, using open files and avoiding weaknesses.</div>
+    </div>
+    <span class="lc-arrow">→</span>
+  </a>
+
+  <a class="lesson-card" href="heisman125.html">
+    <div class="lc-when">
+      <span class="lc-date">2011</span>
+      <span class="lc-steps">9 steps</span>
+    </div>
+    <div class="lc-text">
+      <h2>The Three "Times" for <em>Checks, Captures, and Threats</em></h2>
+      <div class="lc-meta">Novice Nook #125 · <span class="src">Dan Heisman</span> · ChessCafe.com</div>
+      <div class="lc-blurb">Four examples show when to look for forcing moves while reading a threat, generating candidates and checking a choice.</div>
+    </div>
+    <span class="lc-arrow">→</span>
+  </a>
+
+  <a class="lesson-card" href="heisman114.html">
+    <div class="lc-when">
+      <span class="lc-date">2010</span>
+      <span class="lc-steps">15 steps</span>
+    </div>
+    <div class="lc-text">
+      <h2>Not All Bads are <em>Equal</em></h2>
+      <div class="lc-meta">Novice Nook #114 · <span class="src">Dan Heisman</span> · ChessCafe.com</div>
+      <div class="lc-blurb">Weigh the cost of a lost tempo, a weakened pawn structure and a threat to the king when sound principles conflict.</div>
+    </div>
+    <span class="lc-arrow">→</span>
+  </a>
+
+  <a class="lesson-card" href="heisman112.html">
+    <div class="lc-when">
+      <span class="lc-date">2010</span>
+      <span class="lc-steps">17 steps</span>
+    </div>
+    <div class="lc-text">
+      <h2>When Adults Learn <em>Basic Material</em></h2>
+      <div class="lc-meta">Novice Nook #112 · <span class="src">Dan Heisman</span> · ChessCafe.com</div>
+      <div class="lc-blurb">Follow an annotated Sicilian Defense and see how the right study material can help an adult player make simpler decisions.</div>
+    </div>
+    <span class="lc-arrow">→</span>
+  </a>
+
+  <a class="lesson-card" href="heisman109.html">
+    <div class="lc-when">
+      <span class="lc-date">2010</span>
+      <span class="lc-steps">14 steps</span>
+    </div>
+    <div class="lc-text">
+      <h2>Tactical Sets and <em>Goals</em></h2>
+      <div class="lc-meta">Novice Nook #109 · <span class="src">Dan Heisman</span> · ChessCafe.com</div>
+      <div class="lc-blurb">Four levels of pattern recognition and five positions to help choose tactics exercises that carry over to real games.</div>
+    </div>
+    <span class="lc-arrow">→</span>
+  </a>
+
+  <a class="lesson-card" href="heisman107.html">
+    <div class="lc-when">
+      <span class="lc-date">2009</span>
+      <span class="lc-steps">11 steps</span>
+    </div>
+    <div class="lc-text">
+      <h2>Spend Time on <em>the Move Chosen</em></h2>
+      <div class="lc-meta">Novice Nook #107 · <span class="src">Dan Heisman</span> · ChessCafe.com</div>
+      <div class="lc-blurb">After comparing several candidates, test what your opponent can do against the one you actually intend to play.</div>
+    </div>
+    <span class="lc-arrow">→</span>
+  </a>
+
+  <a class="lesson-card" href="heisman100.html">
+    <div class="lc-when">
+      <span class="lc-date">2009</span>
+      <span class="lc-steps">21 steps</span>
+    </div>
+    <div class="lc-text">
+      <h2>The Best <em>Novice Nook Ideas</em></h2>
+      <div class="lc-meta">Novice Nook #100 · <span class="src">Dan Heisman</span> · ChessCafe.com</div>
+      <div class="lc-blurb">Heisman counts down seventeen ideas from his first hundred columns, ending with a tricky pawn race.</div>
+    </div>
+    <span class="lc-arrow">→</span>
+  </a>
+
+  <a class="lesson-card" href="heisman97.html">
+    <div class="lc-when">
+      <span class="lc-date">2009</span>
+      <span class="lc-steps">11 steps</span>
+    </div>
+    <div class="lc-text">
+      <h2>Accidental and <em>Purposeful Errors</em></h2>
+      <div class="lc-meta">Novice Nook #97 · <span class="src">Dan Heisman</span> · ChessCafe.com</div>
+      <div class="lc-blurb">Six examples show how to tell an oversight from a decision to break a principle, and why the distinction matters in practice.</div>
+    </div>
+    <span class="lc-arrow">→</span>
+  </a>
 
   <a class="lesson-card" href="heisman94.html">
     <div class="lc-when">
@@ -220,6 +336,240 @@
         three positions from a student’s slow game, with every alternative and
         refutation playable on the board.
       </div>
+    </div>
+    <span class="lc-arrow">→</span>
+  </a>
+
+  <a class="lesson-card" href="heisman93.html">
+    <div class="lc-when">
+      <span class="lc-date">2008</span>
+      <span class="lc-steps">12 steps</span>
+    </div>
+    <div class="lc-text">
+      <h2>The Room Full of <em>Grandmasters</em></h2>
+      <div class="lc-meta">Novice Nook #93 · <span class="src">Dan Heisman</span> · ChessCafe.com</div>
+      <div class="lc-blurb">Learn when to stop thinking and test your judgment by comparing the time you expect a move to take with the time you use.</div>
+    </div>
+    <span class="lc-arrow">→</span>
+  </a>
+
+  <a class="lesson-card" href="heisman85.html">
+    <div class="lc-when">
+      <span class="lc-date">2008</span>
+      <span class="lc-steps">12 steps</span>
+    </div>
+    <div class="lc-text">
+      <h2><em>Acquiescing</em></h2>
+      <div class="lc-meta">Novice Nook #85 · <span class="src">Dan Heisman</span> · ChessCafe.com</div>
+      <div class="lc-blurb">Before accepting a loss of material or a mating threat, learn how much time to spend searching for a defense.</div>
+    </div>
+    <span class="lc-arrow">→</span>
+  </a>
+
+  <a class="lesson-card" href="heisman76.html">
+    <div class="lc-when">
+      <span class="lc-date">2007</span>
+      <span class="lc-steps">13 steps</span>
+    </div>
+    <div class="lc-text">
+      <h2>Novice Nook <em>Quiz</em></h2>
+      <div class="lc-meta">Novice Nook #76 · <span class="src">Dan Heisman</span> · ChessCafe.com</div>
+      <div class="lc-blurb">Answer 45 multiple-choice questions, check your score against Heisman’s key and work through a final counting exercise.</div>
+    </div>
+    <span class="lc-arrow">→</span>
+  </a>
+
+  <a class="lesson-card" href="heisman69.html">
+    <div class="lc-when">
+      <span class="lc-date">2006</span>
+      <span class="lc-steps">10 steps</span>
+    </div>
+    <div class="lc-text">
+      <h2>Breaking Down <em>Barriers</em></h2>
+      <div class="lc-meta">Novice Nook #69 · <span class="src">Dan Heisman</span> · ChessCafe.com</div>
+      <div class="lc-blurb">Ten obstacles to improvement, from rating anxiety to finding slow games, with practical ways to tackle each one.</div>
+    </div>
+    <span class="lc-arrow">→</span>
+  </a>
+
+  <a class="lesson-card" href="heisman66.html">
+    <div class="lc-when">
+      <span class="lc-date">2006</span>
+      <span class="lc-steps">17 steps</span>
+    </div>
+    <div class="lc-text">
+      <h2>Odds and <em>Ends</em></h2>
+      <div class="lc-meta">Novice Nook #66 · <span class="src">Dan Heisman</span> · ChessCafe.com</div>
+      <div class="lc-blurb">Recheck earlier calculations, recognize tactics on defense and follow a kingside attack from the World Open.</div>
+    </div>
+    <span class="lc-arrow">→</span>
+  </a>
+
+  <a class="lesson-card" href="heisman65.html">
+    <div class="lc-when">
+      <span class="lc-date">2006</span>
+      <span class="lc-steps">17 steps</span>
+    </div>
+    <div class="lc-text">
+      <h2>Is it <em>Safe?</em></h2>
+      <div class="lc-meta">Novice Nook #65 · <span class="src">Dan Heisman</span> · ChessCafe.com</div>
+      <div class="lc-blurb">Check the safety of a move from both sides of the board through ten diagrams of increasing difficulty.</div>
+    </div>
+    <span class="lc-arrow">→</span>
+  </a>
+
+  <a class="lesson-card" href="heisman64.html">
+    <div class="lc-when">
+      <span class="lc-date">2006</span>
+      <span class="lc-steps">16 steps</span>
+    </div>
+    <div class="lc-text">
+      <h2>The Principle of <em>Symmetry</em></h2>
+      <div class="lc-meta">Novice Nook #64 · <span class="src">Dan Heisman</span> · ChessCafe.com</div>
+      <div class="lc-blurb">Compare pawn races, opposite-colored bishops and doubled pawns to see when an imbalance helps the player who is behind.</div>
+    </div>
+    <span class="lc-arrow">→</span>
+  </a>
+
+  <a class="lesson-card" href="heisman59.html">
+    <div class="lc-when">
+      <span class="lc-date">2005</span>
+      <span class="lc-steps">16 steps</span>
+    </div>
+    <div class="lc-text">
+      <h2>Initial and Final <em>Candidate Moves</em></h2>
+      <div class="lc-meta">Novice Nook #59 · <span class="src">Dan Heisman</span> · ChessCafe.com</div>
+      <div class="lc-blurb">Build a list of promising moves, test the forcing replies and see how a winning check slipped off Heisman’s own list.</div>
+    </div>
+    <span class="lc-arrow">→</span>
+  </a>
+
+  <a class="lesson-card" href="heisman57.html">
+    <div class="lc-when">
+      <span class="lc-date">2005</span>
+      <span class="lc-steps">17 steps</span>
+    </div>
+    <div class="lc-text">
+      <h2>The Principle of <em>Tactical Dominance</em></h2>
+      <div class="lc-meta">Novice Nook #57 · <span class="src">Dan Heisman</span> · ChessCafe.com</div>
+      <div class="lc-blurb">Test general principles against concrete threats, from the cost of a tempo to the value of the bishop pair.</div>
+    </div>
+    <span class="lc-arrow">→</span>
+  </a>
+
+  <a class="lesson-card" href="heisman53.html">
+    <div class="lc-when">
+      <span class="lc-date">2005</span>
+      <span class="lc-steps">26 steps</span>
+    </div>
+    <div class="lc-text">
+      <h2>Opening <em>Principles</em></h2>
+      <div class="lc-meta">Novice Nook #53 · <span class="src">Dan Heisman</span> · ChessCafe.com</div>
+      <div class="lc-blurb">Compare opening choices that gain time, fight for the center, expose a king or leave a piece without a retreat.</div>
+    </div>
+    <span class="lc-arrow">→</span>
+  </a>
+
+  <a class="lesson-card" href="heisman49.html">
+    <div class="lc-when">
+      <span class="lc-date">2005</span>
+      <span class="lc-steps">15 steps</span>
+    </div>
+    <div class="lc-text">
+      <h2>Every <em>Good Chessplayer...</em></h2>
+      <div class="lc-meta">Novice Nook #49 · <span class="src">Dan Heisman</span> · ChessCafe.com</div>
+      <div class="lc-blurb">Seventeen habits strong players share, a famous opening trap and an unusual puzzle where you must avoid giving mate.</div>
+    </div>
+    <span class="lc-arrow">→</span>
+  </a>
+
+  <a class="lesson-card" href="heisman38.html">
+    <div class="lc-when">
+      <span class="lc-date">2004</span>
+      <span class="lc-steps">27 steps</span>
+    </div>
+    <div class="lc-text">
+      <h2>Is There <em>a Win?</em></h2>
+      <div class="lc-meta">Novice Nook #38 · <span class="src">Dan Heisman</span> · ChessCafe.com</div>
+      <div class="lc-blurb">Twelve positions with a practical question. Can you force a win, or should you keep improving your position?</div>
+    </div>
+    <span class="lc-arrow">→</span>
+  </a>
+
+  <a class="lesson-card" href="heisman35.html">
+    <div class="lc-when">
+      <span class="lc-date">2003</span>
+      <span class="lc-steps">16 steps</span>
+    </div>
+    <div class="lc-text">
+      <h2>The Most <em>Important Tactic</em></h2>
+      <div class="lc-meta">Novice Nook #35 · <span class="src">Dan Heisman</span> · ChessCafe.com</div>
+      <div class="lc-blurb">Learn to count attackers and defenders, then follow a student’s game where each move changes which pieces are safe.</div>
+    </div>
+    <span class="lc-arrow">→</span>
+  </a>
+
+  <a class="lesson-card" href="heisman21.html">
+    <div class="lc-when">
+      <span class="lc-date">2002</span>
+      <span class="lc-steps">15 steps</span>
+    </div>
+    <div class="lc-text">
+      <h2>Finding A <em>Good Instructor</em></h2>
+      <div class="lc-meta">Novice Nook #21 · <span class="src">Dan Heisman</span> · ChessCafe.com</div>
+      <div class="lc-blurb">What to ask a prospective coach, how to judge the first few lessons and how to choose tactics exercises.</div>
+    </div>
+    <span class="lc-arrow">→</span>
+  </a>
+
+  <a class="lesson-card" href="heisman19.html">
+    <div class="lc-when">
+      <span class="lc-date">2002</span>
+      <span class="lc-steps">13 steps</span>
+    </div>
+    <div class="lc-text">
+      <h2>An <em>Improvement Plan</em></h2>
+      <div class="lc-meta">Novice Nook #19 · <span class="src">Dan Heisman</span> · ChessCafe.com</div>
+      <div class="lc-blurb">Build a practice routine around slow games, review and a sequence of study goals from beginner to expert.</div>
+    </div>
+    <span class="lc-arrow">→</span>
+  </a>
+
+  <a class="lesson-card" href="heisman18.html">
+    <div class="lc-when">
+      <span class="lc-date">2002</span>
+      <span class="lc-steps">16 steps</span>
+    </div>
+    <div class="lc-text">
+      <h2>It's Not Really <em>Winning a Tempo!</em></h2>
+      <div class="lc-meta">Novice Nook #18 · <span class="src">Dan Heisman</span> · ChessCafe.com</div>
+      <div class="lc-blurb">Follow a queen chase and a series of threats to see which side actually gains time.</div>
+    </div>
+    <span class="lc-arrow">→</span>
+  </a>
+
+  <a class="lesson-card" href="heisman16.html">
+    <div class="lc-when">
+      <span class="lc-date">2002</span>
+      <span class="lc-steps">14 steps</span>
+    </div>
+    <div class="lc-text">
+      <h2>The Road to <em>Carnegie Hall</em></h2>
+      <div class="lc-meta">Novice Nook #16 · <span class="src">Dan Heisman</span> · ChessCafe.com</div>
+      <div class="lc-blurb">Choose opponents, make time for slow games and review what you played. Two positions test how well a familiar pattern fits a new game.</div>
+    </div>
+    <span class="lc-arrow">→</span>
+  </a>
+
+  <a class="lesson-card" href="heisman15.html">
+    <div class="lc-when">
+      <span class="lc-date">2002</span>
+      <span class="lc-steps">20 steps</span>
+    </div>
+    <div class="lc-text">
+      <h2>A <em>Counting Primer</em></h2>
+      <div class="lc-meta">Novice Nook #15 · <span class="src">Dan Heisman</span> · ChessCafe.com</div>
+      <div class="lc-blurb">Work out which captures gain material, when to stop an exchange and how the order of captures changes the result.</div>
     </div>
     <span class="lc-arrow">→</span>
   </a>

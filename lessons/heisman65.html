@@ -1,0 +1,1517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Is it Safe? — Novice Nook — Interactive Lesson</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #12161d;
+    --panel: #181e27;
+    --panel-border: #262f3b;
+    --cream: #ece7da;
+    --muted: #8b93a1;
+    --gold: #c9a24b;
+    --rust: #c1502f;
+    --blue: #5b8bb5;
+    --green: #6f9a63;
+    --mono: 'IBM Plex Mono', monospace;
+    --serif: 'Fraunces', serif;
+    --sans: 'Inter', sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg);
+    color: var(--cream);
+    font-family: var(--sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  body { padding: 0 0 64px; }
+
+  /* ---------- header ---------- */
+  header.page-head {
+    padding: 40px 20px 24px;
+    max-width: 1120px;
+    margin: 0 auto;
+    border-bottom: 1px solid var(--panel-border);
+  }
+  .crumb {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    margin-bottom: 18px;
+  }
+  .crumb a { color: var(--muted); text-decoration: none; border-bottom: 1px solid var(--panel-border); }
+  .crumb a:hover { color: var(--gold); border-bottom-color: var(--gold); }
+  .eyebrow-top {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 12px;
+  }
+  h1.title {
+    font-family: var(--serif);
+    font-optical-sizing: auto;
+    font-weight: 600;
+    font-size: 40px;
+    line-height: 1.05;
+    margin: 0 0 12px;
+    color: var(--cream);
+    letter-spacing: -0.01em;
+  }
+  h1.title em { font-style: italic; color: var(--rust); }
+  p.subtitle {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--muted);
+    margin: 0;
+    max-width: 70ch;
+  }
+
+  main { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+  /* ---------- step rail ---------- */
+  .rail {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    margin: 24px 0 4px;
+  }
+  .rail-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-right: 6px;
+  }
+  button.rail-pill {
+    font-family: var(--mono);
+    font-size: 12px;
+    min-width: 30px;
+    padding: 5px 8px;
+    border-radius: 6px;
+    border: 1px solid var(--panel-border);
+    background: var(--panel);
+    color: var(--muted);
+    cursor: pointer;
+    transition: border-color .15s, color .15s, background .15s;
+  }
+  button.rail-pill:hover { border-color: var(--gold); color: var(--cream); }
+  button.rail-pill.current {
+    border-color: var(--gold);
+    background: rgba(201,162,75,0.14);
+    color: var(--gold);
+    font-weight: 600;
+  }
+
+  /* ---------- two-column body ---------- */
+  .lesson {
+    display: grid;
+    grid-template-columns: minmax(320px, 440px) 1fr;
+    gap: 30px;
+    margin-top: 22px;
+    align-items: start;
+  }
+  @media (max-width: 940px) { .lesson { grid-template-columns: 1fr; } }
+
+  /* ---------- board column ---------- */
+  .board-col { position: sticky; top: 16px; display: flex; flex-direction: column; gap: 12px; }
+  @media (max-width: 940px) { .board-col { position: static; } }
+
+  .board-caption {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    color: var(--gold);
+    text-align: center;
+    min-height: 17px;
+  }
+  .board-wrap { position: relative; }
+  .board-svg { width: 100%; height: auto; border-radius: 6px; display: block; }
+
+  .board-tools { display: flex; gap: 8px; align-items: center; justify-content: space-between; }
+  .nav-group { display: flex; gap: 6px; }
+  button.ctl {
+    font-family: var(--mono);
+    font-size: 13px;
+    padding: 7px 12px;
+    border-radius: 7px;
+    border: 1px solid var(--panel-border);
+    background: var(--panel);
+    color: var(--cream);
+    cursor: pointer;
+    transition: border-color .15s, color .15s;
+  }
+  button.ctl:hover:not(:disabled) { border-color: var(--gold); color: var(--gold); }
+  button.ctl:disabled { opacity: 0.34; cursor: default; }
+  button.ctl.small { font-size: 11px; padding: 6px 9px; }
+
+  .line-strip {
+    border: 1px solid var(--panel-border);
+    background: var(--panel);
+    border-radius: 9px;
+    padding: 10px 12px;
+    min-height: 62px;
+  }
+  /* Holds the active line's label, which is SAN — never uppercase it, "Nxe4"
+     must not render as "NXE4". */
+  .line-strip .ls-head {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    letter-spacing: 0.02em;
+    color: var(--gold);
+    margin-bottom: 7px;
+  }
+  .line-strip .ls-moves {
+    font-family: var(--mono);
+    font-size: 13px;
+    line-height: 1.9;
+    color: var(--cream);
+    word-spacing: 1px;
+  }
+  .ls-moves .num { color: var(--muted); }
+  .ls-moves .mv {
+    cursor: pointer;
+    padding: 1px 3px;
+    border-radius: 4px;
+    border: 1px solid transparent;
+  }
+  .ls-moves .mv:hover { border-color: var(--panel-border); }
+  .ls-moves .mv.active { background: rgba(201,162,75,0.18); color: var(--gold); font-weight: 600; }
+  .ls-moves .mv.done { color: var(--cream); }
+  .ls-moves .mv.todo { color: var(--muted); }
+  .ls-empty { font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+
+  .lines-box { display: flex; flex-direction: column; gap: 7px; }
+  .lines-title {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  button.line-btn {
+    text-align: left;
+    font-family: var(--sans);
+    font-size: 13px;
+    line-height: 1.45;
+    padding: 9px 11px;
+    border-radius: 8px;
+    border: 1px solid var(--panel-border);
+    background: var(--panel);
+    color: var(--cream);
+    cursor: pointer;
+    transition: border-color .15s, background .15s;
+  }
+  button.line-btn:hover { border-color: var(--gold); }
+  button.line-btn.active { border-color: var(--gold); background: rgba(201,162,75,0.12); }
+  button.line-btn .lb-san { font-family: var(--mono); font-size: 13px; color: var(--gold); }
+  button.line-btn .lb-note { display: block; color: var(--muted); font-size: 12px; margin-top: 3px; }
+
+  .kbd-hint {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.6;
+    text-align: center;
+  }
+  .kbd-hint kbd {
+    background: var(--panel);
+    border: 1px solid var(--panel-border);
+    border-radius: 4px;
+    padding: 1px 5px;
+    font-family: var(--mono);
+    font-size: 10.5px;
+  }
+
+  /* ---------- text column ---------- */
+  .text-col { min-width: 0; }
+  .step-head {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--panel-border);
+    flex-wrap: wrap;
+  }
+  .step-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid rgba(201,162,75,0.4);
+    border-radius: 5px;
+    padding: 3px 8px;
+  }
+  h2.step-title {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 24px;
+    margin: 0;
+    color: var(--cream);
+    line-height: 1.2;
+  }
+
+  .article p { font-size: 15px; line-height: 1.72; color: var(--cream); margin: 0 0 16px; }
+  .article ul, .article ol { margin: 0 0 16px; padding-left: 24px; }
+  .article li { font-size: 15px; line-height: 1.72; margin-bottom: 8px; }
+  /* A cross-reference the original article hyperlinked. Blue with a dotted
+     underline whether or not we have the target lesson yet: the dotted state
+     tells the reader a link belongs here but the page does not exist. When
+     LESSON.xrefs names a lesson for it, the same run of text becomes a real
+     anchor and the underline goes solid. */
+  .article .xref {
+    color: var(--blue);
+    border-bottom: 1px dotted rgba(91,139,181,0.7);
+  }
+  .article a.xref {
+    text-decoration: none;
+    border-bottom: 1px solid rgba(91,139,181,0.85);
+  }
+  .article a.xref:hover { color: var(--gold); border-bottom-color: var(--gold); }
+  .article em.bookttl { font-style: italic; color: var(--cream); }
+  .article .quote-month {
+    border-left: 3px solid var(--gold);
+    padding: 4px 0 4px 16px;
+    margin: 0 0 20px;
+    font-family: var(--serif);
+    font-size: 17px;
+    line-height: 1.55;
+    font-style: italic;
+    color: var(--cream);
+  }
+  .article .quote-month b { font-style: normal; font-weight: 600; color: var(--gold); }
+  .article .author-box {
+    border: 1px solid var(--panel-border);
+    border-radius: 9px;
+    background: var(--panel);
+    padding: 14px 16px;
+    margin: 0 0 16px;
+  }
+  .article .author-box p { margin: 0; font-size: 14px; }
+
+  /* ---------- GFM-style alert / info panels ---------- */
+  .alert {
+    border: 1px solid var(--panel-border);
+    border-left: 4px solid var(--muted);
+    border-radius: 8px;
+    background: rgba(255,255,255,0.018);
+    padding: 12px 16px;
+    margin: 0 0 16px;
+  }
+  .alert-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin: 0 0 7px;
+  }
+  .alert p { margin: 0 0 10px; font-size: 14px; line-height: 1.68; color: var(--cream); }
+  .alert p:last-child { margin-bottom: 0; }
+  .alert code {
+    font-family: var(--mono);
+    font-size: 12.5px;
+    background: rgba(0,0,0,0.3);
+    border-radius: 4px;
+    padding: 1px 4px;
+  }
+  .alert-note { border-left-color: var(--blue); }
+  .alert-note .alert-title { color: var(--blue); }
+  .alert-tip { border-left-color: var(--green); }
+  .alert-tip .alert-title { color: var(--green); }
+  .alert-important { border-left-color: var(--gold); }
+  .alert-important .alert-title { color: var(--gold); }
+  .added-tag {
+    margin-left: auto;
+    font-size: 9.5px;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    font-weight: 400;
+    text-transform: none;
+    font-family: var(--mono);
+  }
+
+  /* ---------- bottom step nav ---------- */
+  .step-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: stretch;
+    gap: 12px;
+    margin-top: 26px;
+    padding-top: 18px;
+    border-top: 1px solid var(--panel-border);
+  }
+  button.step-btn {
+    flex: 1 1 0;
+    text-align: left;
+    background: var(--panel);
+    border: 1px solid var(--panel-border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    color: var(--cream);
+    cursor: pointer;
+    font-family: var(--sans);
+    transition: border-color .15s;
+    min-width: 0;
+  }
+  button.step-btn:hover:not(:disabled) { border-color: var(--gold); }
+  button.step-btn:disabled { opacity: 0.32; cursor: default; }
+  button.step-btn.next { text-align: right; }
+  button.step-btn .sb-dir {
+    display: block;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  button.step-btn .sb-name {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  footer.page-foot {
+    max-width: 1120px;
+    margin: 40px auto 0;
+    padding: 22px 20px 0;
+    border-top: 1px solid var(--panel-border);
+    font-size: 12.5px;
+    line-height: 1.7;
+    color: var(--muted);
+  }
+  footer.page-foot p { margin: 0 0 10px; max-width: 82ch; }
+  footer.page-foot .foot-strong { color: var(--cream); }
+
+  .error-banner {
+    margin-top: 24px;
+    padding: 14px 16px;
+    border: 1px solid rgba(193,80,47,0.55);
+    background: rgba(193,80,47,0.12);
+    border-radius: 10px;
+    font-family: var(--mono);
+    font-size: 13px;
+    color: #e8a18c;
+    line-height: 1.5;
+  }
+  .board-col, .lesson > * { min-width: 0; }
+  .article, .line-strip, .line-btn { overflow-wrap: anywhere; }
+  .article img { width: 100%; max-width: 450px; display: block; border-radius: 8px; margin: 0 auto 20px; }
+  .article .fen { color: var(--muted); font: 12px/1.6 var(--mono); }
+  .article table { border-collapse: collapse; width: 100%; font: 14px/1.6 var(--mono); margin-bottom: 20px; }
+  .article th, .article td { padding: 5px 12px; text-align: right; border-bottom: 1px solid var(--panel-border); }
+  .article th, .article caption { color: var(--gold); }
+  .lesson.reading .board-col, .lesson:not(.reading) .contents { display: none; }
+  .lesson.reading { grid-template-columns: minmax(240px, 320px) minmax(0, 1fr); gap: 48px; }
+  .contents { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow: auto; }
+  .contents-title { color: var(--gold); font: 12px var(--mono); letter-spacing: .12em; text-transform: uppercase; margin: 6px 0 14px; }
+  .contents button {
+    display: flex; width: 100%; gap: 14px; padding: 9px 10px;
+    background: none; border: 1px solid transparent; border-radius: 7px;
+    text-align: left; font: 14px/1.4 var(--sans); color: var(--muted); cursor: pointer;
+  }
+  .contents button span { flex: 0 0 2ch; text-align: right; font: 13px/1.5 var(--mono); }
+  .contents button:hover, .contents button[aria-current] { background: var(--panel); color: var(--cream); }
+  .contents button[aria-current] { border-color: var(--panel-border); color: var(--gold); }
+  .lines-box:empty { display: none; }
+  .article .prompt-action { border-color: var(--gold); color: var(--gold); padding: 10px 16px; }
+  @media (max-width: 940px) {
+    .lesson, .lesson.reading { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+    .lesson.reading .contents { display: none; }
+    .board-col { width: min(100%, 440px); margin: 0 auto; }
+    .text-col { max-width: 680px; margin: 0 auto; width: 100%; }
+  }
+  @media (max-width: 480px) {
+    h1.title { font-size: 32px; }
+    .page-head, main { padding-inline: 16px; }
+    button.ctl { padding: 7px 9px; }
+    .step-nav button { padding: 10px; }
+    .step-head { gap: 8px; }
+    h2.step-title { font-size: 21px; }
+  }
+  @media (min-width: 941px) {
+    .board-col { max-height: calc(100vh - 32px); overflow-y: auto; }
+    .board-wrap { width: min(100%, 51vh); margin: 0 auto; }
+    .lines-box { overflow-y: auto; min-height: 100px; }
+    .line-strip, .board-wrap, .board-tools, .board-caption { flex-shrink: 0; }
+  }
+  .board-col.awaiting .lines-box, .board-col.awaiting .line-strip, .board-col.awaiting .kbd-hint { display: none; }
+  .solution summary { cursor: pointer; color: var(--gold); padding: 10px 0; font: 14px var(--mono); margin-bottom: 12px; }
+</style>
+</head>
+<body>
+
+<header class="page-head">
+  <div class="crumb"><a href="index.html">← All lessons</a></div>
+  <span class="eyebrow-top">Novice Nook #65 · Dan Heisman · interactive lesson</span>
+  <h1 class="title">Is it <em>Safe?</em></h1>
+  <p class="subtitle">Read the column step by step. Decide whether each move is safe, then choose Show analysis to reveal the answer and play the variations on the board.</p>
+</header>
+
+<main>
+  <div id="error-banner" class="error-banner" style="display:none"></div>
+
+  <nav class="rail" id="step-rail" aria-label="Lesson steps"></nav>
+
+  <div class="lesson">
+    <nav class="contents" id="contents" aria-label="In this lesson"></nav>
+    <div class="board-col">
+      <div class="board-caption" id="board-caption"></div>
+      <div class="board-wrap" id="board-wrap"></div>
+
+      <div class="board-tools">
+        <div class="nav-group">
+          <button class="ctl" id="mv-first" title="Back to the diagram">⏮</button>
+          <button class="ctl" id="mv-prev" title="Previous move">◀</button>
+          <button class="ctl" id="mv-next" title="Next move">▶</button>
+          <button class="ctl" id="mv-last" title="End of the line">⏭</button>
+        </div>
+        <button class="ctl small" id="btn-flip" title="Flip the board">⇅ flip</button>
+      </div>
+
+      <div class="line-strip">
+        <div class="ls-head" id="ls-head">Diagram position</div>
+        <div class="ls-moves" id="ls-moves"></div>
+      </div>
+
+      <div class="lines-box" id="lines-box"></div>
+
+      <div class="kbd-hint">
+        <kbd>←</kbd> <kbd>→</kbd> moves · <kbd>↑</kbd> <kbd>↓</kbd> steps
+      </div>
+    </div>
+
+    <div class="text-col">
+      <div class="step-head">
+        <span class="step-num" id="step-num"></span>
+        <h2 class="step-title" id="step-title"></h2>
+      </div>
+      <div class="article" id="step-body"></div>
+
+      <div class="step-nav">
+        <button class="step-btn prev" id="step-prev">
+          <span class="sb-dir">← Previous</span>
+          <span class="sb-name" id="step-prev-name"></span>
+        </button>
+        <button class="step-btn next" id="step-next">
+          <span class="sb-dir">Next →</span>
+          <span class="sb-name" id="step-next-name"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="page-foot">
+  <p><span class="foot-strong">Source</span> · “Is it Safe?”, Novice Nook #65 by Dan Heisman, ChessCafe.com, 2006. The column appears in full, without site navigation or ads.</p>
+  <p>The step headings, navigation, interactive controls and labeled notes were added for this lesson. Solid underlines link to other lessons. Dotted underlines mark references without a local page.</p>
+  <p>Copyright 2006 CyberCafes, LLC. All Rights Reserved. "The Chess Cafe®" is a registered trademark of Russell Enterprises, Inc.</p>
+</footer>
+
+<!-- ==========================================================================
+     LESSON DATA — the article text, the diagrams, and the playable lines.
+     ========================================================================== -->
+<script>
+const LESSON = {
+  title: "Is it Safe?",
+  column: "Novice Nook",
+  author: "Dan Heisman",
+  // Local links by exact title. Unresolved references keep a dotted underline.
+  //   Chess Mazes
+  //   Quiescence Errors
+  //   Real Chess, Time Management, and Care: Putting it All Together
+  //   The Seeds of Tactical Destruction
+  xrefs: {
+    "A Counting Primer": "heisman15.html",
+    "The Most Important Tactic": "heisman35.html",
+    "The Theory of Tactical Dominance": "heisman57.html",
+    "Initial and Final Candidate Moves": "heisman59.html"
+  },
+  steps: [
+    // Step 0
+    {
+      title: "The first question after a move",
+      short: "The first question after a move",
+      fen: null,
+      caption: "",
+      orient: "white",
+      body: `
+        <p class="quote-month"><b>Quote of the Month:</b> <i>The first thing you should do after your opponent’s move is ask yourself, “Is it safe?”</i></p>
+        <p>This column continues a series on Counting that includes <span class="xref">A Counting Primer</span> and <span class="xref">The Most Important Tactic</span>. Our topic encompasses <i>not only the piece that was moved, but also all of the other pieces affected by that move.</i></p>
+        <p>I have noticed that, after an opponent’s move, many of my students incorrectly ask themselves: “What does it do?” Which often leads to big oversights. <i>The first thing you should do after your opponent’s move is ask yourself, “Is it safe?”</i></p>
+        <p>In order to evaluate safety issues quickly, it is important to prioritize one’s thought process to make it more efficient. Many players are weak because they don’t attempt to find out why their thought process is incorrect or because they think that just by acquiring knowledge they can get better. However, they will never get stronger if they don’t prioritize their way of addressing all-important safety issues. Each time I see a move, I first consider the following questions:</p>
+        <ul>
+          <li>Can the piece that moved be captured?</li>
+          <li>Is it adequately guarded?</li>
+          <li>Can it be trapped by a piece of lesser value?</li>
+          <li>Is it no longer guarding something else?</li>
+        </ul>
+        <p>These basic safety issues <b>must</b> be addressed <i>before</i> looking at what the move itself threatens. After all, if I can safely capture the piece, then it often can’t pose any threat. (But watch out for discoveries, etc!). Moreover, <i>this “safety check” must be addressed not only with regards to your opponent’s moves, but also when considering your own candidate moves</i>.</p>
+        <p><i>Preserving the safety of your pieces</i> <b>and</b> <i>recognizing the vulnerabilities of your opponent’s pieces are among the single most important concepts on the chessboard</i>. This also includes king safety. The science of chess safety is called tactics. Specifically, a tactic is a forced sequence of moves that wins material or delivers checkmate. An expanded definition includes <i>defensive tactics</i>, which preserve material and avoid checkmate. Strategic and positional ideas almost always take a back seat to safety – see the Novice Nook <span class="xref">The Theory of Tactical Dominance</span>.</p>
+        <p>Whenever a move is made, the safety of various pieces and squares is affected. <i>The recognition of this effect (for both players) in terms of new attacks, indirect attacks, former attacks, discovered attacks, etc. is the paramount initial issue that must be addressed when you continue to think about your move</i>. In other words, “is it safe?”</p>
+      `,
+      lines: []
+    },
+    // Step 1
+    {
+      title: "A counterattack on the bishop",
+      short: "A counterattack on the bishop",
+      fen: "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      caption: "Starting position",
+      orient: "white",
+      body: `
+        <p>Our first example occurs after <b>1.e4 d6 2.f4 Nf6 3.Nc3 g6 4.Nf3 Bg7 5.Bc4 O-O 6.d4 c5</b> The center fork trick 6…Nxe4 7.Nxe4 d5 regaining the piece was good – and important for all readers to recognize! <b>7.e5</b> Attacking the knight. And now <b>7…Be6</b> Counterattacking the bishop. Is it safe?</p>
+        <p>You may want to cover the answers located to the right of each diagram.</p>
+      `,
+      lines: [
+        {"label": "1.e4 … 6…c5 … 7…Be6", "moves": ["e4", "d6", "f4", "Nf6", "Nc3", "g6", "Nf3", "Bg7", "Bc4", "O-O", "d4", "c5", "e5", "Be6"]},
+        {"label": "1.e4 … 6…Nxe4 … 7…d5", "moves": ["e4", "d6", "f4", "Nf6", "Nc3", "g6", "Nf3", "Bg7", "Bc4", "O-O", "d4", "Nxe4", "Nxe4", "d5"]}
+      ]
+    },
+    // Step 2
+    {
+      title: "Is the bishop safe?",
+      short: "Is the bishop safe?",
+      fen: "rn1q1rk1/pp2ppbp/3pbnp1/2p1P3/2BP1P2/2N2N2/PPP2PPP/R1BQK2R w KQ - 0 8",
+      caption: "White to play · Move 8",
+      orient: "white",
+      body: `
+        <p><b>White to move</b></p>
+        <details class="solution"><summary>Show analysis</summary>
+        <p>No. Although the bishop is guarded, White has several ways to win a piece, such as 8.Bxe6 fxe6 9.exf6 or 8.exf6 Bxc4 9.fxg7 or even 8.d5. <i>If Black had seen just one of them, that would have been enough to eliminate 7…Be6 from consideration.</i> Black <i>has to assume the opponent will make the best move</i>, even though human opponents don’t always do so. Never make a bad move and assume your opponent will make a worse one! Moreover, Black had to do this calculation as soon as he <i>considered</i> 7…Be6 – once the move is played it is way too late! <i>This is also a great example of making chess too difficult; Black should simply have moved his attacked knight.</i> When you first start playing chess, counterattacks are tempting but often dangerous; it is sometimes much simpler just to move your attacked piece to safety.</p></details>
+        <div class="alert alert-note"><p class="alert-title">ℹ Note <span class="added-tag">added to this page</span></p><p>The printed board has an extra white pawn on f2. The preceding step follows the moves from the start, including 2.f4.</p></div>
+      `,
+      lines: [
+        {"label": "8.Bxe6 fxe6 9.exf6", "moves": ["Bxe6", "fxe6", "exf6"]},
+        {"label": "8.exf6 Bxc4 9.fxg7", "moves": ["exf6", "Bxc4", "fxg7"]},
+        {"label": "8.d5", "moves": ["d5"]}
+      ]
+    },
+    // Step 3
+    {
+      title: "An early queen move",
+      short: "An early queen move",
+      fen: "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      caption: "Starting position",
+      orient: "white",
+      body: `
+        <p>In the next position, White has just played <b>1.d4 d5 2.Nc3 Nf6 3.Qd3?! Nc6 4.e4</b> Is it safe?</p>
+      `,
+      lines: [
+        {"label": "1.d4 1…d5 … 4.e4", "moves": ["d4", "d5", "Nc3", "Nf6", "Qd3", "Nc6", "e4"]}
+      ]
+    },
+    // Step 4
+    {
+      title: "A discovered attack",
+      short: "A discovered attack",
+      fen: "r1bqkb1r/ppp1pppp/2n2n2/3p4/3PP3/2NQ4/PPP2PPP/R1B1KBNR b KQkq - 0 4",
+      caption: "Black to play · Move 4",
+      orient: "black",
+      body: `
+        <p><b>Black to move</b></p>
+        <details class="solution"><summary>Show analysis</summary>
+        <p>No, 4.e4 allows the simple and common discovered attack <b>4…dxe4 5.Nxe4 Nxe4 6.Qxe4 Qxd4</b> winning the d-pawn. All too often, weaker players do not recognize this pattern, while intermediate players almost always do. By the way, <i>6…Qxd4 is much better than the commonly played 6…Nxd4</i>, because it develops a piece and forces White to choose between trading queens (when down in material) or moving his queen again to avoid the trade.</p>
+        <p>In the following position, Black has just captured <b>1…Nxe5</b>. How should White recapture?</p></details>
+      `,
+      lines: [
+        {"label": "4…dxe4 5.Nxe4 Nxe4 6.Qxe4 Qxd4", "moves": ["dxe4", "Nxe4", "Nxe4", "Qxe4", "Qxd4"]},
+        {"label": "4…dxe4 5.Nxe4 Nxe4 6.Qxe4 Nxd4", "moves": ["dxe4", "Nxe4", "Nxe4", "Qxe4", "Nxd4"]}
+      ]
+    },
+    // Step 5
+    {
+      title: "How should White recapture?",
+      short: "How should White recapture?",
+      fen: "r4rk1/ppqbbp1p/5np1/2ppn3/3P4/2PB4/PPQ2PPP/RNB1R1K1 w - - 0 2",
+      caption: "White to play · Move 2",
+      orient: "white",
+      body: `
+        <p><b>White to move</b></p>
+        <details class="solution"><summary>Show analysis</summary>
+        <p><b>2.dxe5</b> is forced. The “active” 2.Rxe5?, as played in the game, is not safe because it allows the simple skewer 2…Bd6, winning the h2-pawn. Black could also play the more complex (but unnecessary) double attack 2…Ng4?! 3.Rxe7 Qxh2+ 4.Kf1 with an attack for his sacrificed bishop.</p></details>
+      `,
+      lines: [
+        {"label": "2.dxe5", "moves": ["dxe5"]},
+        {"label": "2.Rxe5 Bd6", "moves": ["Rxe5", "Bd6"]},
+        {"label": "2.Rxe5 Ng4 3.Rxe7 Qxh2+ 4.Kf1", "moves": ["Rxe5", "Ng4", "Rxe7", "Qxh2+", "Kf1"]}
+      ]
+    },
+    // Step 6
+    {
+      title: "The Spanish opening",
+      short: "The Spanish opening",
+      fen: "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      caption: "Starting position",
+      orient: "white",
+      body: `
+        <p>The next example comes from the opening sequence: <b>1.e4 e5 2.Nf3 Nc6 3.Bb5 a6 4.Ba4 b5?!</b> This rush to push the bishop away is inaccurate, but it is common at lower levels. <b>5.Bb3 Na5?! 6.Nxe5</b> Reasonable, but theory holds that 6.O-O is even stronger. Black now plays <b>6…Nc4</b>. Is it safe?</p>
+      `,
+      lines: [
+        {"label": "1.e4 … 6.Nxe5 … 6…Nc4", "moves": ["e4", "e5", "Nf3", "Nc6", "Bb5", "a6", "Ba4", "b5", "Bb3", "Na5", "Nxe5", "Nc4"]},
+        {"label": "1.e4 … 6.O-O", "moves": ["e4", "e5", "Nf3", "Nc6", "Bb5", "a6", "Ba4", "b5", "Bb3", "Na5", "O-O"]}
+      ]
+    },
+    // Step 7
+    {
+      title: "Counting on c4",
+      short: "Counting on c4",
+      fen: "r1bqkbnr/2pp1ppp/p7/1p2N3/2n1P3/1B6/PPPP1PPP/RNBQK2R w KQkq - 0 7",
+      caption: "White to play · Move 7",
+      orient: "white",
+      body: `
+        <p><b>White to move</b></p>
+        <details class="solution"><summary>Show analysis</summary>
+        <p>This is an easy one: of course not. The knight is attacked twice and guarded only once, so that 7.Nxc4 bxc4 8.Bxc4 wins a pawn, as does 7.Bxc4 bxc4 8.Nxc4. Even trickier lines like 7.Nxf7 are possible. However, White played <b>7.Qh5</b> because he wanted “to put more pressure on f7.” This is yet another typical example of weaker players making chess more difficult than it is. Just win the pawn! Let’s ask a more relevant question: is 7.Qh5 safe?</p></details>
+      `,
+      lines: [
+        {"label": "7.Nxc4 bxc4 8.Bxc4", "moves": ["Nxc4", "bxc4", "Bxc4"]},
+        {"label": "7.Bxc4 bxc4 8.Nxc4", "moves": ["Bxc4", "bxc4", "Nxc4"]},
+        {"label": "7.Nxf7", "moves": ["Nxf7"]},
+        {"label": "7.Qh5", "moves": ["Qh5"]}
+      ]
+    },
+    // Step 8
+    {
+      title: "Pressure on f7",
+      short: "Pressure on f7",
+      fen: "r1bqkbnr/2pp1ppp/p7/1p2N2Q/2n1P3/1B6/PPPP1PPP/RNB1K2R b KQkq - 0 7",
+      caption: "Black to play · Move 7",
+      orient: "black",
+      body: `
+        <p><b>Black to move</b></p>
+        <details class="solution"><summary>Show analysis</summary>
+        <p>No. Although threatening checkmate, 7.Qh5? allows the removal of the guard tactic <b>7…g6</b>, when the queen can no longer guard the attacked knight on e5. <i>If you don’t look for forcing replies like this</i> <b>before</b> <i>you make your move, you are playing Hope Chess!</i> White’s best move is the desperate <b>8.Nxf7</b>, when Black has <b>8…gxh5</b>. But not the disastrous 8…Kxf7?? 9.Qd5+ winning the rook – you always have to be careful and calculate each line! <b>9.Nxd8 Kxd8</b> and Black is better.</p>
+        <p>In the following position, Black has just played <b>…Be7</b>, attacking White’s knight on h4. <i>List all the ways the knight can be saved, from most safe to least</i>. Try not to peek at the answers below and ignore silly zwischenzugs like 1.Qg8+.</p></details>
+      `,
+      lines: [
+        {"label": "7…g6 8.Nxf7 gxh5 9.Nxd8 Kxd8", "moves": ["g6", "Nxf7", "gxh5", "Nxd8", "Kxd8"]},
+        {"label": "7…g6 8.Nxf7 Kxf7 9.Qd5+", "moves": ["g6", "Nxf7", "Kxf7", "Qd5+"]}
+      ]
+    },
+    // Step 9
+    {
+      title: "Saving the knight",
+      short: "Saving the knight",
+      fen: "4rr1k/ppqnb1pb/2p4p/8/2Q1N1PN/P6P/1PPB1PK1/4RR2 w - - 0 1",
+      caption: "White to play · Move 1",
+      orient: "white",
+      body: `
+        <p><b>White to move</b></p>
+        <details class="solution"><summary>Show analysis</summary>
+        <p>Most intermediate players answered that 1.Nf3 was the safest; however, it is the <i>least</i> safe retreat. The correct order is 1.Nf5, 1.g5, and 1.Nf3. Why?</p>
+        <p>The answer is that all of the checks, captures, and threats cannot be met, specifically the <i>only</i> “new” capture 1…Rxf3! leaves White down a piece, as 2.Kxf3 is met by the simple fork 2…Ne5+ picking up the queen. Did you see that when listing the safety of the moves? If you did not, you are not alone. About 90% of the intermediate students I quizzed failed to see this basic tactic.</p>
+        <p>This result illustrates a great divide between improving players’ theory and practice. Although most intermediates missed the lack of safety after 1.Nf3, they all agreed it was no more difficult than the problems in John Bain’s <i>Chess Tactics for Students</i>. This illustrates two very important points:</p>
+        <ul>
+          <li>That seeing a tactic in a “non-problem” setting by posing the question as an open, practical safety issue is much more difficult (especially if you have a poor thought process!) than posing it as a problem with an assured solution (see the Novice Nook <span class="xref">The Seeds of Tactical Destruction</span>).</li>
+          <li>Most intermediate players could greatly benefit from the study of basic tactics. Learning to <i>recognize</i> (or at least quickly solve) 90%+ of the basic tactical patterns that occur during a game is far superior to the goal of being able to correctly <i>calculate</i> 100% of those same tactics – only after you know there is a tactic in the position. As I learned from studying Russian training techniques, repetitive study of easy tactics results in a much bigger “bang for the buck” than most believe!</li>
+        </ul></details>
+      `,
+      lines: [
+        {"label": "1.Nf3 Rxf3 2.Kxf3 Ne5+", "moves": ["Nf3", "Rxf3", "Kxf3", "Ne5+"]},
+        {"label": "1.Nf5", "moves": ["Nf5"]},
+        {"label": "1.g5", "moves": ["g5"]},
+        {"label": "1.Qg8+", "moves": ["Qg8+"]}
+      ]
+    },
+    // Step 10
+    {
+      title: "What went wrong?",
+      short: "What went wrong?",
+      fen: "4rr1k/ppqnb1pb/2p4p/8/2Q1N1PN/P6P/1PPB1PK1/4RR2 w - - 0 1",
+      caption: "White to play · Move 1",
+      orient: "white",
+      body: `
+        <p>In order to further understand the amateur’s mind, I gave my students a choice of three reasons for why they missed 1…Rxf3:</p>
+        <ul>
+          <li>They did not even look at any checks, captures, and threats, and thus did not consider 1…Rxf3 (Hope Chess),</li>
+          <li>They considered 1…Rxf3, but thought that White just wins the exchange, and so dismissed it as bad for Black and did not look any further (see the Novice Nook <span class="xref">Quiescence Errors</span>),</li>
+          <li>They considered 1…Rxf3 and looked for any further checks, captures, and threats following 2.Kxf3, but completely missed 2…Ne5+ (Board vision error).</li>
+        </ul>
+        <p>Of these three possible causes, only #3 is tolerable because it indicates a good thought process but inadequate vision. The best way to pick up board vision is to play plenty of very slow games where you occasionally get to think for 15-20 minutes or more on a move – but any extensive chess playing experience is beneficial. You can also try Bruce Albertson’s <b>ChessCafe</b> column: <span class="xref">Chess Mazes</span>.</p>
+        <p>However, the other two reasons are more cause for concern. If you didn’t see that 1.Nf3 was not safe because of a Quiescence Error (bad) or Hope Chess (worse!), then you need to seriously consider revamping your thought process to make it more efficient. Try this quiz on a few of your friends and see how well they spot this “beginner” tactic!</p>
+        <p>Next, let’s consider how much easier this problem is when stated differently. Suppose I show you 1.Nf3 and <i>tell</i> you it is not safe:</p>
+      `,
+      lines: [
+        {"label": "1.Nf3 Rxf3 2.Kxf3 Ne5+", "moves": ["Nf3", "Rxf3", "Kxf3", "Ne5+"]}
+      ]
+    },
+    // Step 11
+    {
+      title: "Finding the win",
+      short: "Finding the win",
+      fen: "4rr1k/ppqnb1pb/2p4p/8/2Q1N1P1/P4N1P/1PPB1PK1/4RR2 b - - 0 1",
+      caption: "Black to play · Move 1",
+      orient: "black",
+      body: `
+        <p><b>Black to move and win</b></p>
+        <details class="solution"><summary>Show analysis</summary>
+        <p>Knowing there is a win, hopefully you would find <b>1…Rxf3!</b>.</p>
+        <p>But we can go to the easiest level and show only the final dénouement:</p></details>
+      `,
+      lines: [
+        {"label": "1…Rxf3 2.Kxf3 Ne5+", "moves": ["Rxf3", "Kxf3", "Ne5+"]}
+      ]
+    },
+    // Step 12
+    {
+      title: "The final tactic",
+      short: "The final tactic",
+      fen: "4r2k/ppqnb1pb/2p4p/8/2Q1N1P1/P4K1P/1PPB1P2/4RR2 b - - 0 2",
+      caption: "Black to play · Move 2",
+      orient: "black",
+      body: `
+        <p><b>Black to move and win</b></p>
+        <details class="solution"><summary>Show analysis</summary>
+        <p>Anyone can find <b>1…Ne5+</b> here!</p>
+        <p>Although the problem appears in easier and easier guises, they all amount to the same thing – in the initial position, basic tactics (and a good thought process!) should tell you that 1.Nf3 is not safe!</p></details>
+        <div class="alert alert-note"><p class="alert-title">ℹ Note <span class="added-tag">added to this page</span></p><p>This is the position after 2.Kxf3, so the move strip continues with 2…Ne5+.</p></div>
+      `,
+      lines: [
+        {"label": "2…Ne5+", "moves": ["Ne5+"]}
+      ]
+    },
+    // Step 13
+    {
+      title: "Safety and the initial candidate",
+      short: "Safety and the initial candidate",
+      fen: null,
+      caption: "",
+      orient: "white",
+      body: `
+        <p><b>Safe and the Initial Candidate</b></p>
+        <p>As mentioned above, the safety check should not only be performed immediately after your opponent makes a move, <i>it also must be performed early in your thought process for all your initial candidate moves to see if they are safe</i>. If safe, they may become final candidate moves but, if not, they must be discarded. If you fail to perform this check on your candidates or even fail to do so consistently, I call that deficiency <i>Hope Chess</i> (see <span class="xref">Real Chess, Time Management, and Care: Putting it All Together</span> and <span class="xref">Initial and Final Candidate Moves</span>). Because the result is that you may make an unsafe move and allow your opponent to make a check, capture or unstoppable threat that you cannot meet. Once you see this reply on your next move, you “hope” you can meet it, but of course then it is too late! If you do perform this check consistently, I call this required aspect of a good thought process <i>Real Chess</i>.</p>
+        <p>All of the “unsafe” examples in this column are indications of a deficient thought process. For if your opponent’s previous move was unsafe, he must have been:</p>
+        <ul>
+          <li>Playing Hope Chess or,</li>
+          <li>Playing Real Chess, but made a mistake in analysis (not likely for such simple examples).</li>
+        </ul>
+        <p>Failure to perform either check (Is the opponent’s move safe? Is my candidate move safe?) before doing anything else with a move is a hallmark of weaker players and a definite differentiator between those players and intermediates. Intermediate players may not know much about chess strategy or be able to perform difficult analysis, but they rarely make moves that are clearly unsafe, nor do they often miss simple tactical wins of material when their opponent makes an unsafe move.</p>
+      `,
+      lines: []
+    },
+    // Step 14
+    {
+      title: "Can White take on a5?",
+      short: "Can White take on a5?",
+      fen: "r2q2k1/4rpp1/4p2p/p1RnP3/1p1P4/1P6/2QB1PPP/R5K1 w - - 0 1",
+      caption: "White to play · Move 1",
+      orient: "white",
+      body: `
+        <p>The following more advanced example illustrates the same safety question from both sides of the board and is typical of an intermediate’s play from a slow OTB event. White is considering 1.R1xa5. So he should be asking himself: “Is 1.R1xa5 safe?” Which is the same thing as Black asking himself <i>after</i> the fact: “Was 1.R1xa5 safe?” Well, is 1.R1xa5 safe?</p>
+        <details class="solution"><summary>Show analysis</summary>
+        <p><b>White to move</b></p>
+        <p>The answer is no, but this time the reason is deeper than many readers may have seen. After <b>1.R1xa5?</b> basic counting will show that 1…Qxa5 2.Rxa5 3.Rxa5 trades a queen and a pawn for two rooks, roughly even (and therefore safe). But when you see a good move, look for a better one. Instead Black should refute White’s play with <b>1…Rxa5! 2.Rc8</b> At first glance this looks like it yields the same “safe” result: a queen and a pawn for two rooks. But looking a little further Black finds <b>2…Ra1+</b> Missing this check would be a quiescence error! <b>3.Bc1</b> This pin will prove fatal <b>3…Qxc8+ 4.Qxc8+ Kh7</b> Now the threat of 5…Rc7 forces <b>5.Qc2+ g6</b>. Black still threatens 6…Rc7, but there is no defense! For example, if <b>6.Qb2</b>, then <b>6…R7a7</b> threatens 7…Ra2 and eventually Black will win the bishop. At this point I stopped my analysis and correctly concluded that Black was winning, but I suspect that most players rated under 1900 USCF – and a great majority under 1800 – would not attempt to see this far, missing the sting in the tail (…Rc7).</p>
+        <p>However, in the game Black made the mistake of either miscounting or preferring to lose a pawn, instead of trading a queen and pawn for two rooks. <i>Preferring to lose a pawn instead of making this relatively fair trade is usually a big mistake!</i> Black settled for the “quieter” <b>1…Rc7</b>. Was this safe?</p></details>
+        <div class="alert alert-note"><p class="alert-title">ℹ Note <span class="added-tag">added to this page</span></p><p>The last recapture in the line beginning 1…Qxa5 is Black’s move. It appears as 2…Rxa5 in the replay.</p></div>
+      `,
+      lines: [
+        {"label": "1.Raxa5 Qxa5 2.Rxa5 Rxa5", "moves": ["Raxa5", "Qxa5", "Rxa5", "Rxa5"], "note": "The queen takes first"},
+        {"label": "1.Raxa5 1…Rxa5 … 6…Rea7", "moves": ["Raxa5", "Rxa5", "Rc8", "Ra1+", "Bc1", "Qxc8", "Qxc8+", "Kh7", "Qc2+", "g6", "Qb2", "Rea7"], "note": "The rook takes first"},
+        {"label": "1.Raxa5 Rc7", "moves": ["Raxa5", "Rc7"], "note": "The game continuation"}
+      ]
+    },
+    // Step 15
+    {
+      title: "Which rook should White take?",
+      short: "Which rook should White take?",
+      fen: "r2q2k1/2r2pp1/4p2p/R1RnP3/1p1P4/1P6/2QB1PPP/6K1 w - - 0 2",
+      caption: "White to play · Move 2",
+      orient: "white",
+      body: `
+        <p><b>White to move</b></p>
+        <details class="solution"><summary>Show analysis</summary>
+        <p>No, again – see a pattern to the answers? This time it is easier, but one still must count carefully. First, consider the capture of the piece that moved: 2.Rxc7 Rxa5?? 3.Rc8 does work this time because Black has one less rook than he did in the previous combination. Black’s second capture (after 2.Rxc7) 2…Qxc7??, fails to 3.Rxa8+. That leaves only 2.Rxc7 Nxc7 3.Rxa8 (not 3…Qxa8?? 4.Qxc7 Qa1+ Don’t forget to look for these potentially deadly moves at the end of combinations! 5.Qc1 winning a piece) 3…Nxa8, when White remains ahead at least a pawn by eventually capturing on b4. But j<i>ust because a candidate move is safe does not mean it is best!</i> Before playing 2.Rxc7, look for a better move.</p>
+        <p>Try <b>2.Rxa8</b>. This “Seed of Tactical Destruction” takes advantage of the overworked black queen. Now 2…Rxc5?? fails to 3.Rxd8+. So, <b>2…Qxa8 3.Rxc7 Nxc7 4.Qxc7 Qa1+ 5.Qc1</b> and White is ahead a piece. Therefore, the correct move is 2.Rxa8. I suspect that most (but not all!) players over 1600 would get this correct.</p>
+        <p>In the game, White made the <i>same mistake</i> that Black did on the previous move – instead of carefully calculating a winning trading sequence, he settled for a “quiet” move that missed the win, 2.Qa2? Ironically, this game was played at a slow time limit of 40 moves in two hours. White had plenty of time, yet he chose to move rather quickly and threw away the win. We can conclude two things:</p></details>
+      `,
+      lines: [
+        {"label": "2.Rxc7 Rxa5 3.Rc8", "moves": ["Rxc7", "Rxa5", "Rc8"]},
+        {"label": "2.Rxc7 Qxc7 3.Rxa8+", "moves": ["Rxc7", "Qxc7", "Rxa8+"]},
+        {"label": "2.Rxc7 Nxc7 3.Rxa8 Nxa8", "moves": ["Rxc7", "Nxc7", "Rxa8", "Nxa8"]},
+        {"label": "2.Rxc7 … 3…Qxa8 … 5.Qc1", "moves": ["Rxc7", "Nxc7", "Rxa8", "Qxa8", "Qxc7", "Qa1+", "Qc1"]},
+        {"label": "2.Rxa8 Rxc5 3.Rxd8#", "moves": ["Rxa8", "Rxc5", "Rxd8#"]},
+        {"label": "2.Rxa8 2…Qxa8 … 5.Qc1", "moves": ["Rxa8", "Qxa8", "Rxc7", "Nxc7", "Qxc7", "Qa1+", "Qc1"]},
+        {"label": "2.Qa2", "moves": ["Qa2"]}
+      ]
+    },
+    // Step 16
+    {
+      title: "Two safety checks",
+      short: "Two safety checks",
+      fen: null,
+      caption: "",
+      orient: "white",
+      body: `
+        <ul>
+          <li><i>If there are capturing sequences, then playing quiet moves is often a mistake. Instead it is usually correct to capture first and see if your opponent can capture last and stay even. But don’t let him capture first and then leave you wondering if you can capture last to remain even!</i></li>
+          <li><i>Weaker players often move too fast in complicated, critical positions.</i> Don’t be afraid to take your time and calculate – if you do, your ability to calculate will improve. It is much better to take several minutes on critical positions than it is to spend the same amount of time in the opening, trying to figure out which square to best develop your bishop.</li>
+        </ul>
+        <p>Moral of the story: Correctly and consistently performing the two safety checks mentioned in this article may do more to increase your rating than reading 100 chess books!</p>
+        <p><b>Proposed USCF Rule Change</b></p>
+        <p>Change to Rule 15A (subject to delegate ratification):</p>
+        <ul>
+          <li>(current) The player may first make the move, and then write it on the scoresheet, or visa-versa.</li>
+          <li>(proposed) The player must first make the move, and then record it on the scoresheet.</li>
+        </ul>
+        <p>If this rule is passed by the USCF Delegates in August, then the USCF rule will become consistent with the FIDE rule, and players may no longer write down their move before playing it on the board. This would negate my previous advice about doing a “Sanity Check” after you write your intended move on your scoresheet, but before making it. Instead, you would need to do your sanity check before you physically make the move.</p>
+        <div class="author-box"><p>Dan welcomes readers’ questions; he is a full-time instructor on the ICC as Phillytutor.</p></div>
+      `,
+      lines: []
+    }
+  ]
+};
+</script>
+
+<script>
+(function () {
+"use strict";
+
+// ==========================================================================
+// Chess engine — board representation, SAN parsing, legality.
+// Ported from template.html so the lesson pages behave like the review pages.
+// Board: array of 64 squares, index 0 = a1 … 63 = h8.
+// Pieces: "PNBRQK" white, "pnbrqk" black, null = empty.
+// ==========================================================================
+
+const FILES = "abcdefgh";
+
+function sqIndex(name) { return (name.charCodeAt(1) - 49) * 8 + (name.charCodeAt(0) - 97); }
+function sqName(i) { return FILES[i % 8] + (((i / 8) | 0) + 1); }
+function isWhitePiece(p) { return p === p.toUpperCase(); }
+
+function boardFromFenPlacement(placement) {
+  const b = new Array(64).fill(null);
+  const rows = placement.split("/");
+  for (let r = 0; r < 8 && r < rows.length; r++) {
+    const boardRank = 7 - r;
+    let f = 0;
+    for (const ch of rows[r]) {
+      if (ch >= "1" && ch <= "8") f += ch.charCodeAt(0) - 48;
+      else { if (f < 8) b[boardRank * 8 + f] = ch; f++; }
+    }
+  }
+  return b;
+}
+
+// A full FEN → { board, whiteToMove, ep, moveNum }.
+function stateFromFen(fen) {
+  const parts = fen.trim().split(/\s+/);
+  return {
+    board: boardFromFenPlacement(parts[0]),
+    whiteToMove: parts[1] !== "b",
+    ep: (parts[3] && parts[3] !== "-") ? sqIndex(parts[3]) : null,
+    moveNum: parseInt(parts[5] || "1", 10)
+  };
+}
+
+function startBoard() {
+  const b = new Array(64).fill(null);
+  const back = ["R", "N", "B", "Q", "K", "B", "N", "R"];
+  for (let f = 0; f < 8; f++) {
+    b[f] = back[f];
+    b[8 + f] = "P";
+    b[48 + f] = "p";
+    b[56 + f] = back[f].toLowerCase();
+  }
+  return b;
+}
+
+function pieceAttacks(board, from, to) {
+  const p = board[from];
+  const pt = p.toUpperCase();
+  const ff = from % 8, fr = (from / 8) | 0;
+  const tf = to % 8, tr = (to / 8) | 0;
+  const df = tf - ff, dr = tr - fr;
+  if (df === 0 && dr === 0) return false;
+  switch (pt) {
+    case "N": return (Math.abs(df) === 1 && Math.abs(dr) === 2) || (Math.abs(df) === 2 && Math.abs(dr) === 1);
+    case "K": return Math.max(Math.abs(df), Math.abs(dr)) === 1;
+    case "P": { const dir = isWhitePiece(p) ? 1 : -1; return dr === dir && Math.abs(df) === 1; }
+    case "B": if (Math.abs(df) !== Math.abs(dr)) return false; break;
+    case "R": if (df !== 0 && dr !== 0) return false; break;
+    case "Q": if (df !== 0 && dr !== 0 && Math.abs(df) !== Math.abs(dr)) return false; break;
+    default: return false;
+  }
+  const sf = Math.sign(df), sr = Math.sign(dr);
+  let f = ff + sf, r = fr + sr;
+  while (f !== tf || r !== tr) {
+    if (board[r * 8 + f]) return false;
+    f += sf; r += sr;
+  }
+  return true;
+}
+
+function squareAttackedBy(board, sq, byWhite) {
+  for (let i = 0; i < 64; i++) {
+    const p = board[i];
+    if (p && isWhitePiece(p) === byWhite && pieceAttacks(board, i, sq)) return true;
+  }
+  return false;
+}
+
+function findKing(board, white) { return board.indexOf(white ? "K" : "k"); }
+function kingInCheck(board, white) {
+  const k = findKing(board, white);
+  return k >= 0 && squareAttackedBy(board, k, !white);
+}
+
+function canMove(state, from, to) {
+  const board = state.board;
+  const p = board[from];
+  const white = isWhitePiece(p);
+  const target = board[to];
+  if (target && isWhitePiece(target) === white) return false;
+  if (p.toUpperCase() === "P") {
+    const dir = white ? 1 : -1;
+    const ff = from % 8, fr = (from / 8) | 0;
+    const tf = to % 8, tr = (to / 8) | 0;
+    if (tf === ff) {
+      if (target) return false;
+      if (tr - fr === dir) return true;
+      return tr - fr === 2 * dir && fr === (white ? 1 : 6) && !board[(fr + dir) * 8 + ff];
+    }
+    if (Math.abs(tf - ff) === 1 && tr - fr === dir) return !!target || state.ep === to;
+    return false;
+  }
+  return pieceAttacks(board, from, to);
+}
+
+function doMove(state, from, to, promo) {
+  const board = state.board;
+  const p = board[from];
+  const white = isWhitePiece(p);
+  let newEp = null;
+  if (p.toUpperCase() === "P") {
+    if (to === state.ep && !board[to]) board[to + (white ? -8 : 8)] = null;
+    if (Math.abs(to - from) === 16) newEp = (from + to) / 2;
+  }
+  board[to] = promo ? (white ? promo : promo.toLowerCase()) : p;
+  board[from] = null;
+  state.ep = newEp;
+  state.whiteToMove = !state.whiteToMove;
+}
+
+function cloneState(state) {
+  return { board: state.board.slice(), ep: state.ep, whiteToMove: state.whiteToMove };
+}
+
+const SAN_RE = /^([NBRQK])?([a-h])?([1-8])?x?([a-h][1-8])(?:=?([NBRQ]))?$/;
+
+function applySan(state, san) {
+  const clean = san.replace(/[?!]+/g, "").replace(/[+#]+$/, "").replace(/0/g, "O");
+  const white = state.whiteToMove;
+
+  if (clean === "O-O" || clean === "O-O-O") {
+    const rank = white ? 0 : 7;
+    const long = clean === "O-O-O";
+    const kFrom = rank * 8 + 4, kTo = rank * 8 + (long ? 2 : 6);
+    const rFrom = rank * 8 + (long ? 0 : 7), rTo = rank * 8 + (long ? 3 : 5);
+    if (state.board[kFrom] !== (white ? "K" : "k") || state.board[rFrom] !== (white ? "R" : "r")) {
+      throw new Error("castling pieces not in place");
+    }
+    const board = state.board;
+    board[kTo] = board[kFrom]; board[kFrom] = null;
+    board[rTo] = board[rFrom]; board[rFrom] = null;
+    state.ep = null;
+    state.whiteToMove = !state.whiteToMove;
+    return { from: kFrom, to: kTo };
+  }
+
+  const m = clean.match(SAN_RE);
+  if (!m) throw new Error("cannot parse SAN");
+  const pt = m[1] || "P";
+  const disFile = m[2], disRank = m[3];
+  const to = sqIndex(m[4]);
+  const promo = m[5] || null;
+
+  const candidates = [];
+  for (let i = 0; i < 64; i++) {
+    const p = state.board[i];
+    if (!p || isWhitePiece(p) !== white || p.toUpperCase() !== pt) continue;
+    if (disFile && FILES[i % 8] !== disFile) continue;
+    if (disRank && String(((i / 8) | 0) + 1) !== disRank) continue;
+    if (!canMove(state, i, to)) continue;
+    const probe = cloneState(state);
+    doMove(probe, i, to, promo);
+    if (!kingInCheck(probe.board, white)) candidates.push(i);
+  }
+  if (candidates.length === 0) throw new Error("no legal piece can make this move");
+  if (candidates.length > 1) throw new Error("ambiguous move (needs disambiguation)");
+  doMove(state, candidates[0], to, promo);
+  return { from: candidates[0], to: to };
+}
+
+// positions[k] = { board, last } after k plies of the line.
+function buildLinePositions(fen, movesSan) {
+  const st = fen
+    ? stateFromFen(fen)
+    : { board: startBoard(), whiteToMove: true, ep: null, moveNum: 1 };
+  const state = { board: st.board.slice(), ep: st.ep, whiteToMove: st.whiteToMove };
+  const positions = [{ board: state.board.slice(), last: null }];
+  for (let i = 0; i < movesSan.length; i++) {
+    const mv = applySan(state, movesSan[i]);
+    positions.push({ board: state.board.slice(), last: mv });
+  }
+  return { positions: positions, startHalf: (st.moveNum - 1) * 2 + (st.whiteToMove ? 0 : 1) };
+}
+
+// ==========================================================================
+// Board renderer (SVG)
+// ==========================================================================
+
+const SQ = 45, ORIGIN = 15, BOARD_PX = 390;
+const LIGHT = "#eae6d9", DARK = "#748a66";
+const PIECE_ID = {
+  P: "white-pawn", N: "white-knight", B: "white-bishop", R: "white-rook", Q: "white-queen", K: "white-king",
+  p: "black-pawn", n: "black-knight", b: "black-bishop", r: "black-rook", q: "black-queen", k: "black-king"
+};
+const PIECE_DEFS = '<g id="white-pawn" class="white pawn"><path d="M22.5 9c-2.21 0-4 1.79-4 4 0 .89.29 1.71.78 2.38C17.33 16.5 16 18.59 16 21c0 2.03.94 3.84 2.41 5.03-3 1.06-7.41 5.55-7.41 13.47h23c0-7.92-4.41-12.41-7.41-13.47 1.47-1.19 2.41-3 2.41-5.03 0-2.41-1.33-4.5-3.28-5.62.49-.67.78-1.49.78-2.38 0-2.21-1.79-4-4-4z" fill="#fff" stroke="#000" stroke-width="1.5" stroke-linecap="round" /></g><g id="white-knight" class="white knight" fill="none" fill-rule="evenodd" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M 22,10 C 32.5,11 38.5,18 38,39 L 15,39 C 15,30 25,32.5 23,18" style="fill:#ffffff; stroke:#000000;" /><path d="M 24,18 C 24.38,20.91 18.45,25.37 16,27 C 13,29 13.18,31.34 11,31 C 9.958,30.06 12.41,27.96 11,28 C 10,28 11.19,29.23 10,30 C 9,30 5.997,31 6,26 C 6,24 12,14 12,14 C 12,14 13.89,12.1 14,10.5 C 13.27,9.506 13.5,8.5 13.5,7.5 C 14.5,6.5 16.5,10 16.5,10 L 18.5,10 C 18.5,10 19.28,8.008 21,7 C 22,7 22,10 22,10" style="fill:#ffffff; stroke:#000000;" /><path d="M 9.5 25.5 A 0.5 0.5 0 1 1 8.5,25.5 A 0.5 0.5 0 1 1 9.5 25.5 z" style="fill:#000000; stroke:#000000;" /><path d="M 15 15.5 A 0.5 1.5 0 1 1 14,15.5 A 0.5 1.5 0 1 1 15 15.5 z" transform="matrix(0.866,0.5,-0.5,0.866,9.693,-5.173)" style="fill:#000000; stroke:#000000;" /></g><g id="white-bishop" class="white bishop" fill="none" fill-rule="evenodd" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><g fill="#fff" stroke-linecap="butt"><path d="M9 36c3.39-.97 10.11.43 13.5-2 3.39 2.43 10.11 1.03 13.5 2 0 0 1.65.54 3 2-.68.97-1.65.99-3 .5-3.39-.97-10.11.46-13.5-1-3.39 1.46-10.11.03-13.5 1-1.354.49-2.323.47-3-.5 1.354-1.94 3-2 3-2zM15 32c2.5 2.5 12.5 2.5 15 0 .5-1.5 0-2 0-2 0-2.5-2.5-4-2.5-4 5.5-1.5 6-11.5-5-15.5-11 4-10.5 14-5 15.5 0 0-2.5 1.5-2.5 4 0 0-.5.5 0 2zM25 8a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0z" /></g><path d="M17.5 26h10M15 30h15m-7.5-14.5v5M20 18h5" stroke-linejoin="miter" /></g><g id="white-rook" class="white rook" fill="#fff" fill-rule="evenodd" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 39h27v-3H9v3zM12 36v-4h21v4H12zM11 14V9h4v2h5V9h5v2h5V9h4v5" stroke-linecap="butt" /><path d="M34 14l-3 3H14l-3-3" /><path d="M31 17v12.5H14V17" stroke-linecap="butt" stroke-linejoin="miter" /><path d="M31 29.5l1.5 2.5h-20l1.5-2.5" /><path d="M11 14h23" fill="none" stroke-linejoin="miter" /></g><g id="white-queen" class="white queen" fill="#fff" fill-rule="evenodd" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0zM24.5 7.5a2 2 0 1 1-4 0 2 2 0 1 1 4 0zM41 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0zM16 8.5a2 2 0 1 1-4 0 2 2 0 1 1 4 0zM33 9a2 2 0 1 1-4 0 2 2 0 1 1 4 0z" /><path d="M9 26c8.5-1.5 21-1.5 27 0l2-12-7 11V11l-5.5 13.5-3-15-3 15-5.5-14V25L7 14l2 12zM9 26c0 2 1.5 2 2.5 4 1 1.5 1 1 .5 3.5-1.5 1-1.5 2.5-1.5 2.5-1.5 1.5.5 2.5.5 2.5 6.5 1 16.5 1 23 0 0 0 1.5-1 0-2.5 0 0 .5-1.5-1-2.5-.5-2.5-.5-2 .5-3.5 1-2 2.5-2 2.5-4-8.5-1.5-18.5-1.5-27 0z" stroke-linecap="butt" /><path d="M11.5 30c3.5-1 18.5-1 22 0M12 33.5c6-1 15-1 21 0" fill="none" /></g><g id="white-king" class="white king" fill="none" fill-rule="evenodd" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22.5 11.63V6M20 8h5" stroke-linejoin="miter" /><path d="M22.5 25s4.5-7.5 3-10.5c0 0-1-2.5-3-2.5s-3 2.5-3 2.5c-1.5 3 3 10.5 3 10.5" fill="#fff" stroke-linecap="butt" stroke-linejoin="miter" /><path d="M11.5 37c5.5 3.5 15.5 3.5 21 0v-7s9-4.5 6-10.5c-4-6.5-13.5-3.5-16 4V27v-3.5c-3.5-7.5-13-10.5-16-4-3 6 5 10 5 10V37z" fill="#fff" /><path d="M11.5 30c5.5-3 15.5-3 21 0m-21 3.5c5.5-3 15.5-3 21 0m-21 3.5c5.5-3 15.5-3 21 0" /></g><g id="black-pawn" class="black pawn"><path d="M22.5 9c-2.21 0-4 1.79-4 4 0 .89.29 1.71.78 2.38C17.33 16.5 16 18.59 16 21c0 2.03.94 3.84 2.41 5.03-3 1.06-7.41 5.55-7.41 13.47h23c0-7.92-4.41-12.41-7.41-13.47 1.47-1.19 2.41-3 2.41-5.03 0-2.41-1.33-4.5-3.28-5.62.49-.67.78-1.49.78-2.38 0-2.21-1.79-4-4-4z" fill="#000" stroke="#000" stroke-width="1.5" stroke-linecap="round" /></g><g id="black-knight" class="black knight" fill="none" fill-rule="evenodd" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M 22,10 C 32.5,11 38.5,18 38,39 L 15,39 C 15,30 25,32.5 23,18" style="fill:#000000; stroke:#000000;" /><path d="M 24,18 C 24.38,20.91 18.45,25.37 16,27 C 13,29 13.18,31.34 11,31 C 9.958,30.06 12.41,27.96 11,28 C 10,28 11.19,29.23 10,30 C 9,30 5.997,31 6,26 C 6,24 12,14 12,14 C 12,14 13.89,12.1 14,10.5 C 13.27,9.506 13.5,8.5 13.5,7.5 C 14.5,6.5 16.5,10 16.5,10 L 18.5,10 C 18.5,10 19.28,8.008 21,7 C 22,7 22,10 22,10" style="fill:#000000; stroke:#000000;" /><path d="M 9.5 25.5 A 0.5 0.5 0 1 1 8.5,25.5 A 0.5 0.5 0 1 1 9.5 25.5 z" style="fill:#ececec; stroke:#ececec;" /><path d="M 15 15.5 A 0.5 1.5 0 1 1 14,15.5 A 0.5 1.5 0 1 1 15 15.5 z" transform="matrix(0.866,0.5,-0.5,0.866,9.693,-5.173)" style="fill:#ececec; stroke:#ececec;" /><path d="M 24.55,10.4 L 24.1,11.85 L 24.6,12 C 27.75,13 30.25,14.49 32.5,18.75 C 34.75,23.01 35.75,29.06 35.25,39 L 35.2,39.5 L 37.45,39.5 L 37.5,39 C 38,28.94 36.62,22.15 34.25,17.66 C 31.88,13.17 28.46,11.02 25.06,10.5 L 24.55,10.4 z " style="fill:#ececec; stroke:none;" /></g><g id="black-bishop" class="black bishop" fill="none" fill-rule="evenodd" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 36c3.39-.97 10.11.43 13.5-2 3.39 2.43 10.11 1.03 13.5 2 0 0 1.65.54 3 2-.68.97-1.65.99-3 .5-3.39-.97-10.11.46-13.5-1-3.39 1.46-10.11.03-13.5 1-1.354.49-2.323.47-3-.5 1.354-1.94 3-2 3-2zm6-4c2.5 2.5 12.5 2.5 15 0 .5-1.5 0-2 0-2 0-2.5-2.5-4-2.5-4 5.5-1.5 6-11.5-5-15.5-11 4-10.5 14-5 15.5 0 0-2.5 1.5-2.5 4 0 0-.5.5 0 2zM25 8a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0z" fill="#000" stroke-linecap="butt" /><path d="M17.5 26h10M15 30h15m-7.5-14.5v5M20 18h5" stroke="#fff" stroke-linejoin="miter" /></g><g id="black-rook" class="black rook" fill="#000" fill-rule="evenodd" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 39h27v-3H9v3zM12.5 32l1.5-2.5h17l1.5 2.5h-20zM12 36v-4h21v4H12z" stroke-linecap="butt" /><path d="M14 29.5v-13h17v13H14z" stroke-linecap="butt" stroke-linejoin="miter" /><path d="M14 16.5L11 14h23l-3 2.5H14zM11 14V9h4v2h5V9h5v2h5V9h4v5H11z" stroke-linecap="butt" /><path d="M12 35.5h21M13 31.5h19M14 29.5h17M14 16.5h17M11 14h23" fill="none" stroke="#fff" stroke-width="1" stroke-linejoin="miter" /></g><g id="black-queen" class="black queen" fill="#000" fill-rule="evenodd" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><g fill="#000" stroke="none"><circle cx="6" cy="12" r="2.75" /><circle cx="14" cy="9" r="2.75" /><circle cx="22.5" cy="8" r="2.75" /><circle cx="31" cy="9" r="2.75" /><circle cx="39" cy="12" r="2.75" /></g><path d="M9 26c8.5-1.5 21-1.5 27 0l2.5-12.5L31 25l-.3-14.1-5.2 13.6-3-14.5-3 14.5-5.2-13.6L14 25 6.5 13.5 9 26zM9 26c0 2 1.5 2 2.5 4 1 1.5 1 1 .5 3.5-1.5 1-1.5 2.5-1.5 2.5-1.5 1.5.5 2.5.5 2.5 6.5 1 16.5 1 23 0 0 0 1.5-1 0-2.5 0 0 .5-1.5-1-2.5-.5-2.5-.5-2 .5-3.5 1-2 2.5-2 2.5-4-8.5-1.5-18.5-1.5-27 0z" stroke-linecap="butt" /><path d="M11 38.5a35 35 1 0 0 23 0" fill="none" stroke-linecap="butt" /><path d="M11 29a35 35 1 0 1 23 0M12.5 31.5h20M11.5 34.5a35 35 1 0 0 22 0M10.5 37.5a35 35 1 0 0 24 0" fill="none" stroke="#fff" /></g><g id="black-king" class="black king" fill="none" fill-rule="evenodd" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22.5 11.63V6" stroke-linejoin="miter" /><path d="M22.5 25s4.5-7.5 3-10.5c0 0-1-2.5-3-2.5s-3 2.5-3 2.5c-1.5 3 3 10.5 3 10.5" fill="#000" stroke-linecap="butt" stroke-linejoin="miter" /><path d="M11.5 37c5.5 3.5 15.5 3.5 21 0v-7s9-4.5 6-10.5c-4-6.5-13.5-3.5-16 4V27v-3.5c-3.5-7.5-13-10.5-16-4-3 6 5 10 5 10V37z" fill="#000" /><path d="M20 8h5" stroke-linejoin="miter" /><path d="M32 29.5s8.5-4 6.03-9.65C34.15 14 25 18 22.5 24.5l.01 2.1-.01-2.1C20 18 9.906 14 6.997 19.85c-2.497 5.65 4.853 9 4.853 9M11.5 30c5.5-3 15.5-3 21 0m-21 3.5c5.5-3 15.5-3 21 0m-21 3.5c5.5-3 15.5-3 21 0" stroke="#fff" /></g>';
+
+const SVG_NS = "http://www.w3.org/2000/svg";
+function svgEl(tag, attrs) {
+  const el = document.createElementNS(SVG_NS, tag);
+  for (const k in attrs) el.setAttribute(k, attrs[k]);
+  return el;
+}
+
+let flipped = false;
+
+function sqXY(i) {
+  const f = i % 8, r = (i / 8) | 0;
+  return [ORIGIN + (flipped ? 7 - f : f) * SQ, ORIGIN + (flipped ? r : 7 - r) * SQ];
+}
+
+function buildBoardSvg(board, last) {
+  const svg = svgEl("svg", { viewBox: "0 0 " + BOARD_PX + " " + BOARD_PX, class: "board-svg" });
+  const defs = document.createElementNS(SVG_NS, "defs");
+  defs.innerHTML = PIECE_DEFS;
+  svg.appendChild(defs);
+  svg.appendChild(svgEl("rect", { x: 7.5, y: 7.5, width: 375, height: 375, fill: "none", stroke: "#14181f", "stroke-width": 15 }));
+
+  const squares = svgEl("g", {});
+  for (let i = 0; i < 64; i++) {
+    const f = i % 8, r = (i / 8) | 0;
+    const [x, y] = sqXY(i);
+    squares.appendChild(svgEl("rect", { x: x, y: y, width: SQ, height: SQ, fill: ((f + r) % 2 === 0) ? DARK : LIGHT }));
+  }
+  svg.appendChild(squares);
+
+  // Printed diagram annotations belong only to the initial position.
+  if (!last && step().marks) {
+    for (const [square, mark] of Object.entries(step().marks)) {
+      const [x, y] = sqXY(sqIndex(square));
+      const text = svgEl("text", {x: x + SQ / 2, y: y + 31, "text-anchor": "middle", "font-size": 26, fill: "#332e22"});
+      text.textContent = mark === "*" ? "★" : "×";
+      svg.appendChild(text);
+    }
+  }
+
+  // last-move highlight
+  if (last) {
+    const hl = svgEl("g", {});
+    for (const i of [last.from, last.to]) {
+      const [x, y] = sqXY(i);
+      hl.appendChild(svgEl("rect", { x: x, y: y, width: SQ, height: SQ, fill: "#c9a24b", "fill-opacity": 0.38 }));
+    }
+    svg.appendChild(hl);
+  }
+
+  // check indicator
+  for (const white of [true, false]) {
+    if (kingInCheck(board, white)) {
+      const k = findKing(board, white);
+      const [x, y] = sqXY(k);
+      svg.appendChild(svgEl("circle", {
+        cx: x + SQ / 2, cy: y + SQ / 2, r: SQ * 0.46,
+        fill: "none", stroke: "#c1502f", "stroke-width": 3.5, "stroke-opacity": 0.9
+      }));
+    }
+  }
+
+  // coordinates
+  const coords = svgEl("g", { "font-family": "'IBM Plex Mono', monospace", "font-size": "9", "font-weight": "600" });
+  for (let f = 0; f < 8; f++) {
+    const [x, y] = sqXY(f + (flipped ? 56 : 0));
+    const dark = ((f + (flipped ? 7 : 0)) % 2 === 0);
+    const t = svgEl("text", { x: x + SQ - 4, y: y + SQ - 4, "text-anchor": "end", fill: dark ? LIGHT : DARK });
+    t.textContent = FILES[f];
+    coords.appendChild(t);
+  }
+  for (let r = 0; r < 8; r++) {
+    const [x, y] = sqXY(r * 8 + (flipped ? 7 : 0));
+    const dark = (((flipped ? 7 : 0) + r) % 2 === 0);
+    const t = svgEl("text", { x: x + 3, y: y + 11, fill: dark ? LIGHT : DARK });
+    t.textContent = String(r + 1);
+    coords.appendChild(t);
+  }
+  svg.appendChild(coords);
+
+  // pieces
+  const pieces = svgEl("g", {});
+  for (let i = 0; i < 64; i++) {
+    const p = board[i];
+    if (!p) continue;
+    const [x, y] = sqXY(i);
+    pieces.appendChild(svgEl("use", { href: "#" + PIECE_ID[p], x: x, y: y, width: SQ, height: SQ }));
+  }
+  svg.appendChild(pieces);
+  return svg;
+}
+
+// ==========================================================================
+// Lesson state
+// ==========================================================================
+
+const $ = (id) => document.getElementById(id);
+const STEPS = LESSON.steps;
+
+let stepIdx = 0;      // current step
+let lineIdx = -1;     // index into step.lines, -1 = the diagram itself
+let plyIdx = 0;       // how many moves of the current line are played
+let cur = null;       // { positions, startHalf } for the active line
+
+function step() { return STEPS[stepIdx]; }
+function line() { return lineIdx >= 0 ? step().lines[lineIdx] : null; }
+function lineMoves() { const l = line(); return l ? l.moves : []; }
+
+function fail(msg) {
+  const el = $("error-banner");
+  el.style.display = "block";
+  el.textContent = "Lesson data error: " + msg;
+}
+
+function loadLine(idx) {
+  lineIdx = idx;
+  plyIdx = 0;
+  try {
+    cur = buildLinePositions(step().fen, lineMoves());
+  } catch (e) {
+    cur = buildLinePositions(step().fen, []);
+    fail("step " + stepIdx + ", line " + idx + ": " + e.message);
+  }
+  renderBoard();
+  renderLineStrip();
+  renderLineButtons();
+}
+
+function goStep(i, keepHash) {
+  stepIdx = Math.max(0, Math.min(STEPS.length - 1, i));
+  flipped = step().orient === "black";
+  loadLine(-1);
+  $("lines-box").scrollTop = 0;
+  renderText();
+  renderRail();
+  renderStepNav();
+  if (!keepHash) history.replaceState(null, "", "#step-" + stepIdx);
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function goPly(k) {
+  plyIdx = Math.max(0, Math.min(lineMoves().length, k));
+  renderBoard();
+  renderLineStrip();
+}
+
+// ---------- rendering ----------
+
+function renderBoard() {
+  if (!step().fen) return;
+  const wrap = $("board-wrap");
+  wrap.innerHTML = "";
+  const pos = cur.positions[plyIdx];
+  const svg = buildBoardSvg(pos.board, pos.last);
+  svg.setAttribute("role", "img");
+  svg.setAttribute("aria-labelledby", "board-caption");
+  wrap.appendChild(svg);
+  const half = cur.startHalf + plyIdx;
+  const caption = plyIdx
+    ? (half % 2 ? "Black" : "White") + " to play · Move " + (Math.floor(half / 2) + 1)
+    : step().caption;
+  $("board-caption").textContent = plyIdx && lineMoves()[plyIdx - 1].endsWith("#")
+    ? "Checkmate" : caption;
+
+  const n = lineMoves().length;
+  $("mv-first").disabled = plyIdx === 0;
+  $("mv-prev").disabled = plyIdx === 0;
+  $("mv-next").disabled = plyIdx >= n;
+  $("mv-last").disabled = plyIdx >= n;
+}
+
+// "10." for a white move, "10…" for a black one, based on the diagram's FEN.
+function moveLabel(k) {
+  const half = cur.startHalf + k;
+  const num = Math.floor(half / 2) + 1;
+  return half % 2 === 0 ? num + "." : num + "…";
+}
+
+function renderLineStrip() {
+  const moves = lineMoves();
+  const l = line();
+  $("ls-head").textContent = l ? l.label : "Diagram position";
+  const box = $("ls-moves");
+  box.innerHTML = "";
+
+  if (!moves.length) {
+    const p = document.createElement("div");
+    p.className = "ls-empty";
+    p.textContent = step().fen
+      ? (l ? "No moves to play in this line — the diagram is the position." :
+             (step().lines.length ? "Pick one of the lines below to play it out on the board."
+                                  : "Study the position, then continue with the lesson."))
+      : "";
+    box.appendChild(p);
+    return;
+  }
+
+  for (let k = 0; k < moves.length; k++) {
+    const half = cur.startHalf + k;
+    if (half % 2 === 0 || k === 0) {
+      const num = document.createElement("span");
+      num.className = "num";
+      num.textContent = moveLabel(k) + " ";
+      box.appendChild(num);
+    }
+    const sp = document.createElement("span");
+    sp.className = "mv " + (k + 1 === plyIdx ? "active" : (k + 1 < plyIdx ? "done" : "todo"));
+    sp.textContent = moves[k];
+    sp.addEventListener("click", () => goPly(k + 1));
+    box.appendChild(sp);
+    box.appendChild(document.createTextNode(" "));
+  }
+}
+
+function renderLineButtons() {
+  const box = $("lines-box");
+  const scroll = box.scrollTop;
+  box.innerHTML = "";
+  const lines = step().lines;
+  if (!lines.length) return;
+
+  const t = document.createElement("div");
+  t.className = "lines-title";
+  t.textContent = lines.length === 1 ? "Playable line" : "Playable lines · " + lines.length;
+  box.appendChild(t);
+
+  lines.forEach((l, i) => {
+    const b = document.createElement("button");
+    b.className = "line-btn" + (i === lineIdx ? " active" : "");
+    b.setAttribute("aria-pressed", i === lineIdx);
+    const san = document.createElement("span");
+    san.className = "lb-san";
+    san.textContent = l.label;
+    b.appendChild(san);
+    if (l.note) {
+      const nt = document.createElement("span");
+      nt.className = "lb-note";
+      nt.textContent = l.note;
+      b.appendChild(nt);
+    }
+    b.addEventListener("click", () => {
+      if (i === lineIdx) { loadLine(-1); return; }
+      loadLine(i);
+      if (l.moves.length) goPly(1);
+    });
+    box.appendChild(b);
+  });
+
+  const reset = document.createElement("button");
+  reset.className = "ctl small";
+  reset.textContent = "↺ back to the diagram";
+  reset.addEventListener("click", () => loadLine(-1));
+  box.appendChild(reset);
+  box.scrollTop = scroll;
+}
+
+// Turns the cross-references the registry knows about into real links, and
+// leaves the rest exactly as authored: still blue, still dotted, not
+// clickable. Never rewrites the text itself — only the element around it.
+function linkXrefs(root) {
+  const map = LESSON.xrefs || {};
+  root.querySelectorAll("span.xref").forEach((span) => {
+    const label = span.textContent.trim();
+    const href = map[label];
+    if (!href) {
+      span.title = "“" + label + "” is another column in this series — no lesson page for it yet.";
+      return;
+    }
+    const a = document.createElement("a");
+    a.className = "xref";
+    a.href = href;
+    a.textContent = span.textContent;
+    a.title = "Lesson: " + label;
+    span.replaceWith(a);
+  });
+}
+
+function renderContents() {
+  const reading = !step().fen;
+  document.querySelector(".lesson").classList.toggle("reading", reading);
+  if (!reading) return;
+  const box = $("contents");
+  box.innerHTML = '<div class="contents-title">In this lesson</div>';
+  STEPS.forEach((s, i) => {
+    const b = document.createElement("button");
+    const number = document.createElement("span");
+    number.textContent = i;
+    b.append(number, s.title);
+    if (i === stepIdx) b.setAttribute("aria-current", "step");
+    b.addEventListener("click", () => goStep(i));
+    box.appendChild(b);
+    if (i === stepIdx) box.scrollTop = Math.max(0, b.offsetTop - box.clientHeight / 2);
+  });
+}
+
+
+function renderText() {
+  renderContents();
+  const s = step();
+  $("step-num").textContent = "Step " + stepIdx;
+  $("step-title").textContent = s.title;
+  const body = $("step-body");
+  body.innerHTML = s.body;
+  linkXrefs(body);
+  const solution = body.querySelector(".solution");
+  const boardCol = document.querySelector(".board-col");
+  boardCol.classList.toggle("awaiting", !!solution);
+  if (solution) solution.ontoggle = () => {
+    if (!solution.isConnected) return;
+    boardCol.classList.toggle("awaiting", !solution.open);
+    solution.querySelector("summary").textContent = solution.open ? "Hide analysis" : "Show analysis";
+    if (!solution.open) loadLine(-1);
+  };
+  body.querySelectorAll("button[data-step]").forEach(b => {
+    b.addEventListener("click", () => goStep(Number(b.dataset.step)));
+  });
+}
+
+function renderRail() {
+  const rail = $("step-rail");
+  rail.innerHTML = "";
+  const lab = document.createElement("span");
+  lab.className = "rail-label";
+  lab.textContent = "Steps";
+  rail.appendChild(lab);
+  STEPS.forEach((s, i) => {
+    const b = document.createElement("button");
+    b.className = "rail-pill" + (i === stepIdx ? " current" : "");
+    b.textContent = i;
+    b.title = i + " — " + s.title;
+    b.setAttribute("aria-label", "Step " + i + ": " + s.title);
+    b.addEventListener("click", () => goStep(i));
+    if (i === stepIdx) b.setAttribute("aria-current", "step");
+    rail.appendChild(b);
+  });
+}
+
+function renderStepNav() {
+  const prev = STEPS[stepIdx - 1], next = STEPS[stepIdx + 1];
+  $("step-prev").disabled = !prev;
+  $("step-next").disabled = !next;
+  $("step-prev-name").textContent = prev ? (stepIdx - 1) + " · " + prev.short : "—";
+  $("step-next-name").textContent = next ? (stepIdx + 1) + " · " + next.short : "—";
+}
+
+// ---------- wiring ----------
+
+$("mv-first").addEventListener("click", () => goPly(0));
+$("mv-prev").addEventListener("click", () => goPly(plyIdx - 1));
+$("mv-next").addEventListener("click", () => goPly(plyIdx + 1));
+$("mv-last").addEventListener("click", () => goPly(lineMoves().length));
+$("btn-flip").addEventListener("click", () => { flipped = !flipped; renderBoard(); });
+$("step-prev").addEventListener("click", () => goStep(stepIdx - 1));
+$("step-next").addEventListener("click", () => goStep(stepIdx + 1));
+
+document.addEventListener("keydown", (e) => {
+  if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+  if (e.key === "ArrowRight") { lineMoves().length ? goPly(plyIdx + 1) : goStep(stepIdx + 1); e.preventDefault(); }
+  else if (e.key === "ArrowLeft") { lineMoves().length ? goPly(plyIdx - 1) : goStep(stepIdx - 1); e.preventDefault(); }
+  else if (e.key === "ArrowDown" || e.key === "PageDown") { goStep(stepIdx + 1); e.preventDefault(); }
+  else if (e.key === "ArrowUp" || e.key === "PageUp") { goStep(stepIdx - 1); e.preventDefault(); }
+});
+
+window.addEventListener("hashchange", () => {
+  const m = /^#step-(\d+)$/.exec(location.hash);
+  if (m) goStep(parseInt(m[1], 10), true);
+});
+
+const m0 = /^#step-(\d+)$/.exec(location.hash);
+goStep(m0 ? parseInt(m0[1], 10) : 0, true);
+
+// Test hooks, mirroring window.__review on the game-review pages.
+window.__lesson = {
+  data: () => STEPS,
+  xrefs: () => LESSON.xrefs || {},
+  // [{ label, linked, href }] for the cross-references on the current step.
+  xrefsOnStep: () => Array.from(document.querySelectorAll("#step-body .xref")).map((el) => ({
+    label: el.textContent.trim(),
+    linked: el.tagName === "A",
+    href: el.getAttribute("href")
+  })),
+  steps: () => STEPS.length,
+  step: () => stepIdx,
+  lineIndex: () => lineIdx,
+  ply: () => plyIdx,
+  goStep: (i) => goStep(i),
+  loadLine: (i) => loadLine(i),
+  goPly: (k) => goPly(k),
+  placement: () => {
+    const b = cur.positions[plyIdx].board;
+    let out = [];
+    for (let r = 7; r >= 0; r--) {
+      let row = "", empty = 0;
+      for (let f = 0; f < 8; f++) {
+        const p = b[r * 8 + f];
+        if (p) { if (empty) { row += empty; empty = 0; } row += p; }
+        else empty++;
+      }
+      if (empty) row += empty;
+      out.push(row);
+    }
+    return out.join("/");
+  },
+  error: null
+};
+
+// Validate every line up front so a bad SAN shows as a banner, not a silent
+// wrong position: the same "never ship a page with the banner" rule the
+// review pages follow.
+(function validateAll() {
+  for (let i = 0; i < STEPS.length; i++) {
+    const s = STEPS[i];
+    for (let j = 0; j < s.lines.length; j++) {
+      try {
+        buildLinePositions(s.fen, s.lines[j].moves);
+      } catch (e) {
+        window.__lesson.error = "step " + i + " line " + j + ": " + e.message;
+        fail("step " + i + ", line " + j + " (" + s.lines[j].label + "): " + e.message);
+        return;
+      }
+    }
+  }
+})();
+
+})();
+</script>
+</body>
+</html>

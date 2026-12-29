@@ -1,0 +1,1561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Best Novice Nook Ideas — Novice Nook — Interactive Lesson</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #12161d;
+    --panel: #181e27;
+    --panel-border: #262f3b;
+    --cream: #ece7da;
+    --muted: #8b93a1;
+    --gold: #c9a24b;
+    --rust: #c1502f;
+    --blue: #5b8bb5;
+    --green: #6f9a63;
+    --mono: 'IBM Plex Mono', monospace;
+    --serif: 'Fraunces', serif;
+    --sans: 'Inter', sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg);
+    color: var(--cream);
+    font-family: var(--sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  body { padding: 0 0 64px; }
+
+  /* ---------- header ---------- */
+  header.page-head {
+    padding: 40px 20px 24px;
+    max-width: 1120px;
+    margin: 0 auto;
+    border-bottom: 1px solid var(--panel-border);
+  }
+  .crumb {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    margin-bottom: 18px;
+  }
+  .crumb a { color: var(--muted); text-decoration: none; border-bottom: 1px solid var(--panel-border); }
+  .crumb a:hover { color: var(--gold); border-bottom-color: var(--gold); }
+  .eyebrow-top {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 12px;
+  }
+  h1.title {
+    font-family: var(--serif);
+    font-optical-sizing: auto;
+    font-weight: 600;
+    font-size: 40px;
+    line-height: 1.05;
+    margin: 0 0 12px;
+    color: var(--cream);
+    letter-spacing: -0.01em;
+  }
+  h1.title em { font-style: italic; color: var(--rust); }
+  p.subtitle {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--muted);
+    margin: 0;
+    max-width: 70ch;
+  }
+
+  main { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+  /* ---------- step rail ---------- */
+  .rail {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    margin: 24px 0 4px;
+  }
+  .rail-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-right: 6px;
+  }
+  button.rail-pill {
+    font-family: var(--mono);
+    font-size: 12px;
+    min-width: 30px;
+    padding: 5px 8px;
+    border-radius: 6px;
+    border: 1px solid var(--panel-border);
+    background: var(--panel);
+    color: var(--muted);
+    cursor: pointer;
+    transition: border-color .15s, color .15s, background .15s;
+  }
+  button.rail-pill:hover { border-color: var(--gold); color: var(--cream); }
+  button.rail-pill.current {
+    border-color: var(--gold);
+    background: rgba(201,162,75,0.14);
+    color: var(--gold);
+    font-weight: 600;
+  }
+
+  /* ---------- two-column body ---------- */
+  .lesson {
+    display: grid;
+    grid-template-columns: minmax(320px, 440px) 1fr;
+    gap: 30px;
+    margin-top: 22px;
+    align-items: start;
+  }
+  @media (max-width: 940px) { .lesson { grid-template-columns: 1fr; } }
+
+  /* ---------- board column ---------- */
+  .board-col { position: sticky; top: 16px; display: flex; flex-direction: column; gap: 12px; }
+  @media (max-width: 940px) { .board-col { position: static; } }
+
+  .board-caption {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    color: var(--gold);
+    text-align: center;
+    min-height: 17px;
+  }
+  .board-wrap { position: relative; }
+  .board-svg { width: 100%; height: auto; border-radius: 6px; display: block; }
+
+  .board-tools { display: flex; gap: 8px; align-items: center; justify-content: space-between; }
+  .nav-group { display: flex; gap: 6px; }
+  button.ctl {
+    font-family: var(--mono);
+    font-size: 13px;
+    padding: 7px 12px;
+    border-radius: 7px;
+    border: 1px solid var(--panel-border);
+    background: var(--panel);
+    color: var(--cream);
+    cursor: pointer;
+    transition: border-color .15s, color .15s;
+  }
+  button.ctl:hover:not(:disabled) { border-color: var(--gold); color: var(--gold); }
+  button.ctl:disabled { opacity: 0.34; cursor: default; }
+  button.ctl.small { font-size: 11px; padding: 6px 9px; }
+
+  .line-strip {
+    border: 1px solid var(--panel-border);
+    background: var(--panel);
+    border-radius: 9px;
+    padding: 10px 12px;
+    min-height: 62px;
+  }
+  /* Holds the active line's label, which is SAN — never uppercase it, "Nxe4"
+     must not render as "NXE4". */
+  .line-strip .ls-head {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    letter-spacing: 0.02em;
+    color: var(--gold);
+    margin-bottom: 7px;
+  }
+  .line-strip .ls-moves {
+    font-family: var(--mono);
+    font-size: 13px;
+    line-height: 1.9;
+    color: var(--cream);
+    word-spacing: 1px;
+  }
+  .ls-moves .num { color: var(--muted); }
+  .ls-moves .mv {
+    cursor: pointer;
+    padding: 1px 3px;
+    border-radius: 4px;
+    border: 1px solid transparent;
+  }
+  .ls-moves .mv:hover { border-color: var(--panel-border); }
+  .ls-moves .mv.active { background: rgba(201,162,75,0.18); color: var(--gold); font-weight: 600; }
+  .ls-moves .mv.done { color: var(--cream); }
+  .ls-moves .mv.todo { color: var(--muted); }
+  .ls-empty { font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+
+  .lines-box { display: flex; flex-direction: column; gap: 7px; }
+  .lines-title {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  button.line-btn {
+    text-align: left;
+    font-family: var(--sans);
+    font-size: 13px;
+    line-height: 1.45;
+    padding: 9px 11px;
+    border-radius: 8px;
+    border: 1px solid var(--panel-border);
+    background: var(--panel);
+    color: var(--cream);
+    cursor: pointer;
+    transition: border-color .15s, background .15s;
+  }
+  button.line-btn:hover { border-color: var(--gold); }
+  button.line-btn.active { border-color: var(--gold); background: rgba(201,162,75,0.12); }
+  button.line-btn .lb-san { font-family: var(--mono); font-size: 13px; color: var(--gold); }
+  button.line-btn .lb-note { display: block; color: var(--muted); font-size: 12px; margin-top: 3px; }
+
+  .kbd-hint {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.6;
+    text-align: center;
+  }
+  .kbd-hint kbd {
+    background: var(--panel);
+    border: 1px solid var(--panel-border);
+    border-radius: 4px;
+    padding: 1px 5px;
+    font-family: var(--mono);
+    font-size: 10.5px;
+  }
+
+  /* ---------- text column ---------- */
+  .text-col { min-width: 0; }
+  .step-head {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--panel-border);
+    flex-wrap: wrap;
+  }
+  .step-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid rgba(201,162,75,0.4);
+    border-radius: 5px;
+    padding: 3px 8px;
+  }
+  h2.step-title {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 24px;
+    margin: 0;
+    color: var(--cream);
+    line-height: 1.2;
+  }
+
+  .article p { font-size: 15px; line-height: 1.72; color: var(--cream); margin: 0 0 16px; }
+  .article ul, .article ol { margin: 0 0 16px; padding-left: 24px; }
+  .article li { font-size: 15px; line-height: 1.72; margin-bottom: 8px; }
+  /* A cross-reference the original article hyperlinked. Blue with a dotted
+     underline whether or not we have the target lesson yet: the dotted state
+     tells the reader a link belongs here but the page does not exist. When
+     LESSON.xrefs names a lesson for it, the same run of text becomes a real
+     anchor and the underline goes solid. */
+  .article .xref {
+    color: var(--blue);
+    border-bottom: 1px dotted rgba(91,139,181,0.7);
+  }
+  .article a.xref {
+    text-decoration: none;
+    border-bottom: 1px solid rgba(91,139,181,0.85);
+  }
+  .article a.xref:hover { color: var(--gold); border-bottom-color: var(--gold); }
+  .article em.bookttl { font-style: italic; color: var(--cream); }
+  .article .quote-month {
+    border-left: 3px solid var(--gold);
+    padding: 4px 0 4px 16px;
+    margin: 0 0 20px;
+    font-family: var(--serif);
+    font-size: 17px;
+    line-height: 1.55;
+    font-style: italic;
+    color: var(--cream);
+  }
+  .article .quote-month b { font-style: normal; font-weight: 600; color: var(--gold); }
+  .article .author-box {
+    border: 1px solid var(--panel-border);
+    border-radius: 9px;
+    background: var(--panel);
+    padding: 14px 16px;
+    margin: 0 0 16px;
+  }
+  .article .author-box p { margin: 0; font-size: 14px; }
+
+  /* ---------- GFM-style alert / info panels ---------- */
+  .alert {
+    border: 1px solid var(--panel-border);
+    border-left: 4px solid var(--muted);
+    border-radius: 8px;
+    background: rgba(255,255,255,0.018);
+    padding: 12px 16px;
+    margin: 0 0 16px;
+  }
+  .alert-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin: 0 0 7px;
+  }
+  .alert p { margin: 0 0 10px; font-size: 14px; line-height: 1.68; color: var(--cream); }
+  .alert p:last-child { margin-bottom: 0; }
+  .alert code {
+    font-family: var(--mono);
+    font-size: 12.5px;
+    background: rgba(0,0,0,0.3);
+    border-radius: 4px;
+    padding: 1px 4px;
+  }
+  .alert-note { border-left-color: var(--blue); }
+  .alert-note .alert-title { color: var(--blue); }
+  .alert-tip { border-left-color: var(--green); }
+  .alert-tip .alert-title { color: var(--green); }
+  .alert-important { border-left-color: var(--gold); }
+  .alert-important .alert-title { color: var(--gold); }
+  .added-tag {
+    margin-left: auto;
+    font-size: 9.5px;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    font-weight: 400;
+    text-transform: none;
+    font-family: var(--mono);
+  }
+
+  /* ---------- bottom step nav ---------- */
+  .step-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: stretch;
+    gap: 12px;
+    margin-top: 26px;
+    padding-top: 18px;
+    border-top: 1px solid var(--panel-border);
+  }
+  button.step-btn {
+    flex: 1 1 0;
+    text-align: left;
+    background: var(--panel);
+    border: 1px solid var(--panel-border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    color: var(--cream);
+    cursor: pointer;
+    font-family: var(--sans);
+    transition: border-color .15s;
+    min-width: 0;
+  }
+  button.step-btn:hover:not(:disabled) { border-color: var(--gold); }
+  button.step-btn:disabled { opacity: 0.32; cursor: default; }
+  button.step-btn.next { text-align: right; }
+  button.step-btn .sb-dir {
+    display: block;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  button.step-btn .sb-name {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  footer.page-foot {
+    max-width: 1120px;
+    margin: 40px auto 0;
+    padding: 22px 20px 0;
+    border-top: 1px solid var(--panel-border);
+    font-size: 12.5px;
+    line-height: 1.7;
+    color: var(--muted);
+  }
+  footer.page-foot p { margin: 0 0 10px; max-width: 82ch; }
+  footer.page-foot .foot-strong { color: var(--cream); }
+
+  .error-banner {
+    margin-top: 24px;
+    padding: 14px 16px;
+    border: 1px solid rgba(193,80,47,0.55);
+    background: rgba(193,80,47,0.12);
+    border-radius: 10px;
+    font-family: var(--mono);
+    font-size: 13px;
+    color: #e8a18c;
+    line-height: 1.5;
+  }
+  .board-col, .lesson > * { min-width: 0; }
+  .article, .line-strip, .line-btn { overflow-wrap: anywhere; }
+  .article img { width: 100%; max-width: 450px; display: block; border-radius: 8px; margin: 0 auto 20px; }
+  .article .fen { color: var(--muted); font: 12px/1.6 var(--mono); }
+  .article table { border-collapse: collapse; width: 100%; font: 14px/1.6 var(--mono); margin-bottom: 20px; }
+  .article th, .article td { padding: 5px 12px; text-align: right; border-bottom: 1px solid var(--panel-border); }
+  .article th, .article caption { color: var(--gold); }
+  .lesson.reading .board-col, .lesson:not(.reading) .contents { display: none; }
+  .lesson.reading { grid-template-columns: minmax(240px, 320px) minmax(0, 1fr); gap: 48px; }
+  .contents { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow: auto; }
+  .contents-title { color: var(--gold); font: 12px var(--mono); letter-spacing: .12em; text-transform: uppercase; margin: 6px 0 14px; }
+  .contents button {
+    display: flex; width: 100%; gap: 14px; padding: 9px 10px;
+    background: none; border: 1px solid transparent; border-radius: 7px;
+    text-align: left; font: 14px/1.4 var(--sans); color: var(--muted); cursor: pointer;
+  }
+  .contents button span { flex: 0 0 2ch; text-align: right; font: 13px/1.5 var(--mono); }
+  .contents button:hover, .contents button[aria-current] { background: var(--panel); color: var(--cream); }
+  .contents button[aria-current] { border-color: var(--panel-border); color: var(--gold); }
+  .lines-box:empty { display: none; }
+  .article .prompt-action { border-color: var(--gold); color: var(--gold); padding: 10px 16px; }
+  @media (max-width: 940px) {
+    .lesson, .lesson.reading { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+    .lesson.reading .contents { display: none; }
+    .board-col { width: min(100%, 440px); margin: 0 auto; }
+    .text-col { max-width: 680px; margin: 0 auto; width: 100%; }
+  }
+  @media (max-width: 480px) {
+    h1.title { font-size: 32px; }
+    .page-head, main { padding-inline: 16px; }
+    button.ctl { padding: 7px 9px; }
+    .step-nav button { padding: 10px; }
+    .step-head { gap: 8px; }
+    h2.step-title { font-size: 21px; }
+  }
+  @media (min-width: 941px) {
+    .board-col { max-height: calc(100vh - 32px); overflow-y: auto; }
+    .board-wrap { width: min(100%, 51vh); margin: 0 auto; }
+    .lines-box { overflow-y: auto; min-height: 100px; }
+    .line-strip, .board-wrap, .board-tools, .board-caption { flex-shrink: 0; }
+  }
+</style>
+</head>
+<body>
+
+<header class="page-head">
+  <div class="crumb"><a href="index.html">← All lessons</a></div>
+  <span class="eyebrow-top">Novice Nook #100 · Dan Heisman · interactive lesson</span>
+  <h1 class="title">The Best <em>Novice Nook Ideas</em></h1>
+  <p class="subtitle">Read the column step by step. Select a line under the board to play its first move, then use the arrows or select a move to explore the variation.</p>
+</header>
+
+<main>
+  <div id="error-banner" class="error-banner" style="display:none"></div>
+
+  <nav class="rail" id="step-rail" aria-label="Lesson steps"></nav>
+
+  <div class="lesson">
+    <nav class="contents" id="contents" aria-label="In this lesson"></nav>
+    <div class="board-col">
+      <div class="board-caption" id="board-caption"></div>
+      <div class="board-wrap" id="board-wrap"></div>
+
+      <div class="board-tools">
+        <div class="nav-group">
+          <button class="ctl" id="mv-first" title="Back to the diagram">⏮</button>
+          <button class="ctl" id="mv-prev" title="Previous move">◀</button>
+          <button class="ctl" id="mv-next" title="Next move">▶</button>
+          <button class="ctl" id="mv-last" title="End of the line">⏭</button>
+        </div>
+        <button class="ctl small" id="btn-flip" title="Flip the board">⇅ flip</button>
+      </div>
+
+      <div class="line-strip">
+        <div class="ls-head" id="ls-head">Diagram position</div>
+        <div class="ls-moves" id="ls-moves"></div>
+      </div>
+
+      <div class="lines-box" id="lines-box"></div>
+
+      <div class="kbd-hint">
+        <kbd>←</kbd> <kbd>→</kbd> moves · <kbd>↑</kbd> <kbd>↓</kbd> steps
+      </div>
+    </div>
+
+    <div class="text-col">
+      <div class="step-head">
+        <span class="step-num" id="step-num"></span>
+        <h2 class="step-title" id="step-title"></h2>
+      </div>
+      <div class="article" id="step-body"></div>
+
+      <div class="step-nav">
+        <button class="step-btn prev" id="step-prev">
+          <span class="sb-dir">← Previous</span>
+          <span class="sb-name" id="step-prev-name"></span>
+        </button>
+        <button class="step-btn next" id="step-next">
+          <span class="sb-dir">Next →</span>
+          <span class="sb-name" id="step-next-name"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="page-foot">
+  <p><span class="foot-strong">Source</span> · “The Best Novice Nook Ideas”, Novice Nook #100 by Dan Heisman, ChessCafe.com, 2009. The column appears in full, without site navigation or ads.</p>
+  <p>The step headings, navigation, interactive controls and labeled notes were added for this lesson. Solid underlines link to other lessons. Dotted underlines mark references without a local page.</p>
+  <p>© 2009 CyberCafes, LLC. All Rights Reserved. "ChessCafe.com®" is a registered trademark of Russell Enterprises, Inc.</p>
+</footer>
+
+<!-- ==========================================================================
+     LESSON DATA — the article text, the diagrams, and the playable lines.
+     ========================================================================== -->
+<script>
+const LESSON = {
+  title: "The Best Novice Nook Ideas",
+  column: "Novice Nook",
+  author: "Dan Heisman",
+  // Local links by exact title. Unresolved references keep a dotted underline.
+  //   Back to Basics: Tactics
+  //   Criticality Quiz
+  //   Don’t Allow the Floobly
+  //   Examples of Chess Logic
+  //   Getting the Edge
+  //   Going to Sleep in the Endgame
+  //   Margin for Error
+  //   Real Chess, Time Management, and Care: Putting It All Together
+  //   The Margin for Error
+  //   The Most Important Strategic Decisions
+  //   The Secrets of Real Chess
+  //   The Seeds of Tactical Destruction
+  //   The Theory of Chess Improvement
+  //   The Three Types of Reasonable Threats
+  //   The Traits of Good Chess Player
+  //   The Two Move Triggers
+  //   The Two Types of Counting Problems
+  //   The Underrated Removal of the Guard
+  //   Trading Pawns When Ahead
+  //   Trading When Ahead or Behind
+  xrefs: {
+    "Accidental and Purposeful Errors": "heisman97.html",
+    "The Road to Carnegie Hall": "heisman16.html",
+    "The Principle of Tactical Dominance": "heisman57.html",
+    "It’s Not Really Winning a Tempo": "heisman18.html",
+    "The Principle of Symmetry": "heisman64.html",
+    "The Room Full of Grandmasters": "heisman93.html",
+    "Is It Safe?": "heisman65.html",
+    "Initial and Final Candidate Moves": "heisman59.html",
+    "A Counting Primer": "heisman15.html",
+    "The Most Important Tactic": "heisman35.html"
+  },
+  steps: [
+    // Step 0
+    {
+      title: "A hundred columns",
+      short: "A hundred columns",
+      fen: null,
+      caption: "",
+      orient: "white",
+      body: `
+        <p class="quote-month"><b>Quote of the Month:</b> <i>Novice Nook is for players of all levels who want to improve.</i></p>
+        <p>A main goal of <i>Novice Nook</i> is to present novel ideas and concepts to help players improve. I have been honored to have the opportunity to entertain and instruct the readers at <b>ChessCafe.com</b>, and to celebrate the 100th <i>Novice Nook</i> I would like to review some of the best ideas that were presented in previous columns.</p>
+        <p>The following are ordered on the basis of originality, impact, and value for improving play, so you won’t find concepts and principles such as <span class="xref">The Seeds of Tactical Destruction</span>; <i>when you see a good move, look for a better one</i>; or <i>move every piece once in the opening before you move any piece twice, unless there is a tactic</i>.</p>
+        <p>In reverse order, the top <i>Novice Nook</i> ideas are (drum roll, please) …</p>
+      `,
+      lines: []
+    },
+    // Step 1
+    {
+      title: "Different needs at different strengths",
+      short: "Different needs at different strengths",
+      fen: null,
+      caption: "",
+      orient: "white",
+      body: `
+        <p><b>17. Strong players’ improvement vs. weaker players’ improvement</b></p>
+        <p>There is quite a difference between what stronger players need to do to improve and what weaker players need to do to improve. The two most important are</p>
+        <ul>
+          <li>Strong players need to learn more about <i>specific</i> types of positions and ideas, while weaker players need to learn more about <i>general</i> types of ideas and positions. For example, a master who wants to play internationally may need to learn the Grünfeld Defense better, while a weaker player might concentrate on learning and applying general opening principles.</li>
+          <li>Strong players need to play other strong players and review games with them. For weaker players, playing peers and stronger players is also very helpful, but it is not as necessary, as they can gain something (but not as much as they usually think!) by “locking themselves away” with tactics problems, some good books, and <i>Novice Nook</i> and not coming out until they are a better player.</li>
+        </ul>
+      `,
+      lines: []
+    },
+    // Step 2
+    {
+      title: "Going to sleep in the endgame",
+      short: "Going to sleep in the endgame",
+      fen: null,
+      caption: "",
+      orient: "white",
+      body: `
+        <p><b>16.</b> <span class="xref">Going to Sleep in the Endgame</span></p>
+        <p>Going to Sleep (GTS) is an underrated idea in basic endgames – if you can block your opponent’s passed pawns in a way that they can never make progress, that’s the easiest way to do it.</p>
+        <p>For example, consider queen vs. pawn on the seventh rank. To see if GTS is possible, identify the square of promotion and the square(s) the defending king needs to approach them. Note this set of squares (usually a diagonal). If the queen can cover all these squares in one move, then it cannot be stopped from settling on the promotion square next move and the rest is easy. The king can advance at your leisure.</p>
+      `,
+      lines: []
+    },
+    // Step 3
+    {
+      title: "Stopping the f-pawn",
+      short: "Stopping the f-pawn",
+      fen: "1Q6/K7/8/8/8/4k3/5p2/8 w - - 0 1",
+      caption: "White to play · Move 1",
+      orient: "white",
+      marks: {"e2": "*", "f1": "*"},
+      body: `
+        <p><b>White to Play and Win</b></p>
+        <p>In this case the promotion square is f1 and the only reachable guarding square is e2. The diagonal that includes these squares is a6-f1. The best move is therefore 1.Qb5! with the idea of 2.Qf1 and …GTS! For positions other than a single pawn on the seventh rank, the idea remains the same, but the method varies.</p>
+        <div class="alert alert-note"><p class="alert-title">ℹ Note <span class="added-tag">added to this page</span></p><p>The stars mark the two squares to cover. The replay uses …Kd2 to illustrate the queen’s route to f1.</p></div>
+      `,
+      lines: [
+        {"label": "1.Qb5 Kd2 2.Qf1", "moves": ["Qb5", "Kd2", "Qf1"]}
+      ]
+    },
+    // Step 4
+    {
+      title: "Stopping two connected pawns",
+      short: "Stopping two connected pawns",
+      fen: "1Q6/K7/8/6kp/6p1/8/8/8 w - - 0 1",
+      caption: "White to play · Move 1",
+      orient: "white",
+      body: `
+        <p><b>White to Play</b></p>
+        <p>This diagram is a good one to study, as similar situations occur fairly frequently after winning a pawn race. White has several ways to win, but the following is thematic: <b>1.Qg3 h4</b> Else 1…Kg6 2.Qh4 GTS as 2…Kf5 3.Qxh5+ is easy. <b>2.Qe5+ Kg6</b> If Kh6 3.Qf6+ Kh5 4.Qf5+ transposes to the main line. <b>3.Qf4 Kh5</b> If 3…g3 4.Qxh4 g2 5.Qg3+ If 3…h3 4.Qg3 is GTS. <b>4.Qf5+</b> wins.</p>
+      `,
+      lines: [
+        {"label": "1.Qg3 … 3…Kh5 … 4.Qf5+", "moves": ["Qg3", "h4", "Qe5+", "Kg6", "Qf4", "Kh5", "Qf5+"], "note": "The main line"},
+        {"label": "1.Qg3 Kg6 2.Qh4 Kf5 3.Qxh5+", "moves": ["Qg3", "Kg6", "Qh4", "Kf5", "Qxh5+"], "note": "Black moves the king first"},
+        {"label": "1.Qg3 … 2…Kh6 … 4.Qf5+", "moves": ["Qg3", "h4", "Qe5+", "Kh6", "Qf6+", "Kh5", "Qf5+"], "note": "A different king retreat"},
+        {"label": "1.Qg3 … 3…g3 … 5.Qg3+", "moves": ["Qg3", "h4", "Qe5+", "Kg6", "Qf4", "g3", "Qxh4", "g2", "Qg3+"], "note": "Pushing the g-pawn"},
+        {"label": "1.Qg3 … 3…h3 … 4.Qg3", "moves": ["Qg3", "h4", "Qe5+", "Kg6", "Qf4", "h3", "Qg3"], "note": "Pushing the h-pawn"}
+      ]
+    },
+    // Step 5
+    {
+      title: "Errors and practice",
+      short: "Errors and practice",
+      fen: null,
+      caption: "",
+      orient: "white",
+      body: `
+        <p><b>15.</b> <span class="xref">Accidental and Purposeful Errors</span></p>
+        <p>This idea stresses the importance of not repeating errors that are under a player’s control. Anyone can accidentally miss an opponent’s threat even if they spend diligent time thinking about the right things. But to repeat errors when you know better retards progress in a most damaging way. For example, playing too fast in a critical situation even though one has plenty of time is a major mistake that few good players would make, yet I see this frequently in amateur games, even among players who are aware of this weakness.</p>
+        <p><b>14. Balancing fast and slow chess practice</b></p>
+        <p>Many instructors feel that playing slow chess almost exclusively is necessary for improvement, but I have strong anecdotal evidence that balancing slow and fast chess practice provides optimum benefits (see <span class="xref">Getting the Edge</span>). In my experience, students who play fast chess almost exclusively have problems visualizing (moving pieces around in their head), they often play the occasional slow game too quickly, and have difficulty in planning and endgames. Players who play only slow chess have difficulty learning their openings, recognizing critical positions and basic tactical patterns, and often panic in time trouble. The best solution, as in many things, is a healthy balance. I would guess up to ninety percent of your playing time should be slow games (thirty minutes for each player or preferably more) and the other ten percent speed games. If possible, play speed games with the same increment as required by your federation (or local organizer) for slow games. That way, when you get into time trouble in important games, your brain is “attuned” to finding moves efficiently at that speed.</p>
+        <p>In order to benefit the most, look up your openings after your games to see what you would do differently next time that line is played. For more on chess practice, see <span class="xref">The Theory of Chess Improvement</span> and <span class="xref">The Road to Carnegie Hall</span>.</p>
+      `,
+      lines: []
+    },
+    // Step 6
+    {
+      title: "The margin for error",
+      short: "The margin for error",
+      fen: "8/R4p1p/4pkp1/3r4/8/8/Q4PPP/6K1 w - - 0 1",
+      caption: "White to play · Move 1",
+      orient: "white",
+      body: `
+        <p><b>13.</b> <span class="xref">The Margin for Error</span></p>
+        <p>The Margin for Error measures how much leeway a player has for achieving his goal (win or draw). If we assume that in the middlegame it takes a pawn advantage to be winning, then the drawing “window” is between -1 (Black is ahead a pawn) through +1 (White is ahead a pawn). Therefore, if White is ahead by about 0.2 pawns, his margin for error <i>for drawing</i> is 1.2 pawns. If White is ahead 6 pawns, then his margin for error, <i>for winning</i>, is (6-1) or 5 pawns. The larger the margin for error, the more you can afford an error, a sacrifice, or a deliberate trade that loses material and still win or draw. Let’s look at an example:</p>
+        <p><b>White to Play</b></p>
+        <p>A very reasonable way to stop the threatened back rank mate is <b>1.Qxd5</b> followed by marching the white king to the d-file (Think Defense First! – see #10 and a type of Go To Sleep – see #16). The margin for error was almost 9 pawns, and sacrificing half that guarantees an easy victory. This play follows three helpful principles:</p>
+        <ul>
+          <li><i>It does not matter what you trade, but what is left on the board.</i></li>
+          <li><i>If you can get rid of your opponent’s last piece and still have an easy victory, it is usually correct to do so.</i></li>
+          <li><i>If you can eliminate any possible way of losing when you are way ahead, then you will avoid the occasional disaster (see</i> <span class="xref">Don’t Allow the Floobly</span><i>).</i></li>
+        </ul>
+        <div class="alert alert-note"><p class="alert-title">ℹ Note <span class="added-tag">added to this page</span></p><p>After the queen sacrifice, the replay illustrates the king’s march to the d-file with one possible set of replies.</p></div>
+      `,
+      lines: [
+        {"label": "1.Qxd5 1…exd5 … 4.Kd3", "moves": ["Qxd5", "exd5", "Kf1", "Ke6", "Ke2", "h5", "Kd3"]}
+      ]
+    },
+    // Step 7
+    {
+      title: "Danger, tactics and technique",
+      short: "Danger, tactics and technique",
+      fen: null,
+      caption: "",
+      orient: "white",
+      body: `
+        <p><b>12. Criticality Assessment and the Sense of Danger</b></p>
+        <p>Criticality assessment is the ability to look at a position and decide how important it is to find the right move or idea (and thus how much time should be devoted to the move). Critical positions may be complicated, a crucial strategic decision, or any position where the best moves are so much better than others that identifying and playing them will probably have a strong effect on the outcome of the game. For more see <span class="xref">The Most Important Strategic Decisions</span>, <span class="xref">Criticality Quiz</span>, and other <i>Novice Nook</i> on Time Management.</p>
+        <p><b>11.</b> <span class="xref">The Principle of Tactical Dominance</span></p>
+        <p>The single highest valued positional factor is worth slightly less than the least valued tactical factor (a pawn). In other words, tactics almost always takes precedence over positional considerations since even the smallest material loss may be more valuable than the largest positional one. This leads to the Principle of Tactical Dominance:</p>
+        <p><i>Tactical criteria dominate positional criteria. Therefore, use of positional criteria is almost always useless if there is a tactic that wins material or checkmates; decide tactics first and only apply positional criteria if no tactic exists.</i></p>
+        <p>In other words, when considering candidate moves, first decide if there are any tactical considerations that cost either side a pawn or more. If there are no tactics that would conclusively indicate a particular move, then <i>use strategic and positional considerations as a “tiebreak”</i> to decide between the moves that involve no material gains or losses. Therefore, once you have identified candidate moves, next decide which of your candidate moves are safe (see items #2 and #3) – only then should you use strategic and positional features to decide which safe candidate leads to the position you like best. The only exceptions are when you are playing a sacrifice and purposely chose a move that is not “safe” or when you are sacrificing material (usually a pawn) for <i>multiple</i> positional considerations.</p>
+      `,
+      lines: []
+    },
+    // Step 8
+    {
+      title: "Six guidelines for a winning position",
+      short: "Six guidelines for a winning position",
+      fen: null,
+      caption: "",
+      orient: "white",
+      body: `
+        <p><b>10. The Six Guidelines to Follow When Way Ahead</b></p>
+        <p><b>Think defense first</b> – This is an ordering idea, <i>not</i> a suggestion to play passively. Put yourself in your opponent’s shoes and ask what you would do to get back in the game – and then don’t allow it!</p>
+        <p><b>Keep it simple</b> – Complications almost always favor the player who is losing because they have everything to gain and nothing to lose.</p>
+        <p><b>Make fair trades of pieces but not necessarily pawns</b> – See <span class="xref">Trading When Ahead or Behind</span> and <span class="xref">Trading Pawns When Ahead</span>.</p>
+        <p><b>Make sure all your pieces are active</b> – it’s as if you are on a hockey “power play.”</p>
+        <p><b>Don’t worry about the little things</b> – isolating a pawn doesn’t matter if you can trade queens when ahead a piece.</p>
+        <p><b>Don’t get into unnecessary time trouble</b> – play <i>slightly</i> faster than normal since you have a large <span class="xref">Margin for Error</span>. Time trouble can cause large errors and should be avoided if at all possible.</p>
+      `,
+      lines: []
+    },
+    // Step 9
+    {
+      title: "Winning time",
+      short: "Winning time",
+      fen: "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      caption: "Starting position",
+      orient: "white",
+      body: `
+        <p><b>9.</b> <span class="xref">It’s Not Really Winning a Tempo</span><b>.</b></p>
+        <p>In chess there are two types of “winning a tempo” – the first occurs in the endgame when a player can purposely “reverse whose move it is” to his advantage by taking one move more or less to reach the same position with the other player to move. That’s the real win of a tempo.</p>
+        <p>But there’s another common type of winning a tempo. In the Center Counter Game after <b>1.e4 d5 2.exd5 Qxd5</b></p>
+        <p><b>White to Play</b></p>
+      `,
+      lines: [
+        {"label": "1.e4 d5 2.exd5 Qxd5", "moves": ["e4", "d5", "exd5", "Qxd5"]}
+      ]
+    },
+    // Step 10
+    {
+      title: "What the knight gains",
+      short: "What the knight gains",
+      fen: "rnb1kbnr/ppp1pppp/8/3q4/8/8/PPPP1PPP/RNBQKBNR w KQkq - 0 3",
+      caption: "White to play · Move 3",
+      orient: "white",
+      body: `
+        <p>we say that White could play <b>3.Nc3</b> to chase the queen and “win a tempo.” But that’s not the same – this second case has to do with threats – see <span class="xref">The Three Types of Reasonable Threats</span>. In general, <i>if you make a threat that forces your opponent to make a move and, in doing so, your use of the tempo does equal or more than your opponent’s, then the threat is worth considering</i>. If your use of the tempo is even more effective and allows you to make a fully positive move (one you would like to make anyway), while your opponent makes a neutral or negative move (such as the queen reply in the Center Counter example), then we call that “winning a tempo,” but it’s not really.</p>
+      `,
+      lines: [
+        {"label": "3.Nc3", "moves": ["Nc3"]}
+      ]
+    },
+    // Step 11
+    {
+      title: "Evaluation, fun and symmetry",
+      short: "Evaluation, fun and symmetry",
+      fen: null,
+      caption: "",
+      orient: "white",
+      body: `
+        <p><b>8. Adding Positives and Subtracting Negatives</b></p>
+        <p>This idea states that in order to improve there are only two possibilities: add more knowledge (patterns, principles) or subtract errors and misconceptions. If you do only one, you will get diminishing returns on your improvement. See <span class="xref">The Theory of Chess Improvement</span> for more.</p>
+        <p><b>7. The Role of Fun in Chess Improvement</b></p>
+        <p>This idea is not just for chess, but its effect on chess should not be underemphasized. For almost all of us, chess is a hobby and, if doing an aspect of that hobby is not fun, it probably won’t be effective and in the long run you won’t continue doing it. So never do chess homework or practice that’s not fun. Secondly, always be aware of your reason for engaging in a chess activity: fun, improvement, and/or ratings/titles/ money. If you are playing for fun, you can pretty much do anything you want (within reason!), while if you are playing for one of the other two reasons, then your motivations and activities become somewhat more complex. Finally, it’s one of <span class="xref">The Traits of Good Chess Player</span> that his/her chess “work” is fun.</p>
+        <p><b>6.</b> <span class="xref">The Principle of Symmetry</span></p>
+        <p>This, and the Two Move Triggers (see #5), are the two on the list that I never fully grasped <i>until I wrote the columns</i>, and thus ones from which other masters and experts could also likely learn. Roughly stated</p>
+        <p><i>When you are winning it is better to have everything your opponent has and more, than it is to have more of one thing while he has more of another. Conversely, when you are losing it is better to have something to “hang your hat on,” than it is for your opponent to have all the trumps.</i></p>
+        <p>For example, if you believe that being up the exchange (a rook for a bishop or a knight) is worth about two pawns (on the average, it is worth slightly less), it is still almost always better to be ahead two pawns than be ahead the exchange. Or when winning easily, you almost always want to avoid “pawn race” endgames unless you are absolutely sure you are winning the race. There are many corollaries and practical applications to this principle – see the article for more. In my experience the principle of symmetry is a strong and practical idea that even many very good players don’t fully utilize.</p>
+      `,
+      lines: []
+    },
+    // Step 12
+    {
+      title: "Two reasons to move",
+      short: "Two reasons to move",
+      fen: null,
+      caption: "",
+      orient: "white",
+      body: `
+        <p><b>5.</b> <span class="xref">The Two Move Triggers</span></p>
+        <p>This is the single most advanced concept addressed in <i>Novice Nook</i> – it took me a few days to develop it once I began thinking about the meaning of “Never make a bad move fast.” Yet the concept can be stated relatively simply.</p>
+        <p>There are only two reasons a good player would stop thinking and make a move:</p>
+        <p><b>Trigger 1</b> There can’t be a better move than your current best candidate. One test is that you would be willing to stand up in front of a room full of grandmasters and argue that it would not be possible to find a better move. If you are willing to do this (and you have a rational case, of course!), then your work is done and you can make your move, as any further thought is just a waste of time.</p>
+        <p><b>Trigger 2</b> Based on the situation (position on the board, time control, time remaining, and – if it is not sudden death – move number) there is a time “t” that is a reasonable length to think for that move.</p>
+        <p>This concept is quite powerful and enormously practical. It forms the basis for much of the concept of time management. More in <span class="xref">The Room Full of Grandmasters</span>.</p>
+      `,
+      lines: []
+    },
+    // Step 13
+    {
+      title: "Managing time and looking for threats",
+      short: "Managing time and looking for threats",
+      fen: null,
+      caption: "",
+      orient: "white",
+      body: `
+        <p><b>4. Macro and Micro Time Management</b></p>
+        <p>Speak of the devil. The two basic time management concepts are</p>
+        <p><b>Macro</b> – Pacing yourself to take almost all your time in every game, no matter what the time limit. Of course, if the game ends prematurely with someone blundering and resigning you may have quite a bit of time remaining.</p>
+        <p><b>Micro</b> – Giving each move the proper time it deserves. This takes into account the current clock situation (time control, time remaining, move number) along with the criticality and complexity of the current position. In general, non-critical moves are given less than the average amount of time and critical moves more.</p>
+        <p><b>3. Checks, Captures, and Threats – Mostly for your Opponent</b></p>
+        <p>The three types of forcing moves, in descending order of force, are checks, captures, and threats. This concept pre-dates <i>Novice Nook</i> (e.g. <i>Everyone’s Second Chess Book</i>) else it might have been rated even higher than #3, but I think many of the <i>Novice Nook</i> raise the consciousness of this most basic aspect of safety. Most importantly, one should not make a move without seeing whether it was safe. This requires asking, “If I make this move, does the opponent have any check, capture, or threat that can easily defeat my move?” If so, the move has to be discarded.</p>
+        <p>One of the most important ideas involving safety is that <i>basic tactic skills should be used to prevent an opponent’s tactics, not to find winning tactics for oneself!</i> The reason is that unless you are playing a beginner, your opponent should already be filtering out his unsafe moves, and he only allows easy combinations to win material or mate when his filter fails. So seasoned opponents only allow you easy tactics once in a while. However, the potential exists for you to play unsafe moves on <i>almost every move</i>, so your use of “Is it Safe?” with regard to filtering out moves that can be defeated by easy tactics is the primary use of your basic tactical ability! (See <span class="xref">Is It Safe?</span> and <span class="xref">Initial and Final Candidate Moves</span>.)</p>
+        <p>Note that threats of mate are actually more forcing than captures, so the real list is “Checks, threats of mate, captures, and other threats” but that is not as catchy as “checks, captures, and threats.”</p>
+      `,
+      lines: []
+    },
+    // Step 14
+    {
+      title: "Flip Coin, Hope and Real Chess",
+      short: "Flip Coin, Hope and Real Chess",
+      fen: null,
+      caption: "",
+      orient: "white",
+      body: `
+        <p><b>2. Flip Coin, Hope, and Real Chess</b></p>
+        <p>One way to differentiate levels of thought process is how each deals with threats:</p>
+        <p><b>Flip-Coin Chess</b> is played by young beginners – they pay no attention to their opponent’s moves and thus miss easy threats, such as an attack on their queen – or even checks!</p>
+        <p><b>Hope Chess</b> is played by the overwhelming majority of players who don’t play Flip-Coin chess. They do consider the opponent’s threats from the <i>previous</i> move, but don’t consistently look at the opponent’s possible <i>replies</i> to their candidate moves. Therefore, they make a move and when the opponent makes a threat (or capture or check) they say “Hmm! How can I best meet that one?” The problem is that it is very easy to generate threats that cannot be met, so asking that question at that point can be too late! Players who play Hope Chess basically have a ceiling on how good they can become (about 1650 USCF/FIDE).</p>
+        <p><b>Real Chess</b> players consistently ask themselves whether their move is safe – that is, if the opponent does make a check, capture, or threat, then they know before their move is made that such a reply can be met safely. Real Chess players may complete the process with varying degrees of success, but they do it consistently.</p>
+        <p>You can read more about the different types of chess thinking in my articles <span class="xref">The Secrets of Real Chess</span> and <span class="xref">Real Chess, Time Management, and Care: Putting It All Together</span>. The specific idea that you have to ask yourself whether your candidate move is safe was addressed in #3.</p>
+        <p>And – envelope please – the top <i>Novice Nook</i> idea is …</p>
+      `,
+      lines: []
+    },
+    // Step 15
+    {
+      title: "Counting",
+      short: "Counting",
+      fen: "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      caption: "Starting position",
+      orient: "white",
+      body: `
+        <p><b>1. Counting</b></p>
+        <p>Counting is the ability to determine if any set of exchanges on any square might win or lose material. Counting often involves numerous squares since there can be possible exchanges on multiple squares on any given move. Moreover, captures on multiple squares often affect each other. Therefore, Counting issues can be extremely difficult and the solution to difficult Counting problems often requires a computer! Counting is a wide-ranging tactical concept that embraces everything from <i>en prise</i> to <i>desperado</i>. Amazingly, <b>hundreds of years of chess literature have scarcely categorized nor systematically addressed the primary concepts of Counting</b>. This is the prime reason I selected it as the most novel and important <i>Novice Nook</i> concept. This concept was also explained in greater detail in my book <span class="xref">Back to Basics: Tactics</span>.</p>
+        <p>The first example has the type of simple one square Counting that is addressed in literature. After <b>1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.O-O Nf6 5. Nc3 O-O 6.Ng5 h6</b></p>
+      `,
+      lines: [
+        {"label": "1.e4 1…e5 … 6…h6", "moves": ["e4", "e5", "Nf3", "Nc6", "Bc4", "Bc5", "O-O", "Nf6", "Nc3", "O-O", "Ng5", "h6"]}
+      ]
+    },
+    // Step 16
+    {
+      title: "Can White take on f7?",
+      short: "Can White take on f7?",
+      fen: "r1bq1rk1/pppp1pp1/2n2n1p/2b1p1N1/2B1P3/2N5/PPPP1PPP/R1BQ1RK1 w - - 0 7",
+      caption: "White to play · Move 7",
+      orient: "white",
+      body: `
+        <p><b>White to Play: Can White safely capture on f7?</b></p>
+        <p>No. After 7.Nxf7? Rxf7 8.Bxf7+ Kxf7 a rook and a pawn is usually worth less than a bishop and a knight (deep endgames, when pawns grow in value, contain the primary exceptions). In addition, Black would win the bishop-pair, worth about half a pawn on the average. So best is the prudent retreat 7.Nf3, admitting that 6.Ng5 was a mistake. <i>Better to admit a small mistake than to make a big one trying to justify it.</i> Many players think that the issue in the position above is the only type of Counting concern – knowing the average value of the pieces – but Counting encompasses much more than that; at its most complex it involves finding correct capturing sequences, and the permutations of those can be dramatically large.</p>
+      `,
+      lines: [
+        {"label": "7.Nxf7 Rxf7 8.Bxf7+ Kxf7", "moves": ["Nxf7", "Rxf7", "Bxf7+", "Kxf7"]},
+        {"label": "7.Nf3", "moves": ["Nf3"]}
+      ]
+    },
+    // Step 17
+    {
+      title: "Two desperado bishops",
+      short: "Two desperado bishops",
+      fen: "r2q1rk1/pppb1ppp/2n5/1B1p4/3b4/2N5/PPP2PPP/R1BQ1RK1 w - - 0 1",
+      caption: "White to play · Move 1",
+      orient: "white",
+      body: `
+        <p>The following is a fairly simple combination involving both multi-square Counting and <span class="xref">The Underrated Removal of the Guard</span>:</p>
+        <p><b>White to Play: Can White win material?</b></p>
+        <p>White can win a piece by <b>1.Bxc6</b> Removal of the guard on d4. <b>1…Bxc3</b> The bishop on d4 is a desperado (this well-known idea is also an aspect of Counting) and can sell itself for a piece of similar value. 1…bxc6 allows 2.Qxd4, winning a piece without a fight. <b>2.Bxd7</b> White’s c6-bishop has become a desperado as well, and also sells itself to the highest bidder. But now if Black saves his bishop on c3, then White saves his bishop on d7 and remains a piece ahead. But 2…Qxd7 3.bxc3 still leaves White with an extra piece. Comparatively best is <b>2…Bxb2 3.Bxb2 Qxd7</b> White is comfortably ahead – a piece for two pawns – and should win easily.</p>
+      `,
+      lines: [
+        {"label": "1.Bxc6 … 2…Bxb2 … 3…Qxd7", "moves": ["Bxc6", "Bxc3", "Bxd7", "Bxb2", "Bxb2", "Qxd7"]},
+        {"label": "1.Bxc6 bxc6 2.Qxd4", "moves": ["Bxc6", "bxc6", "Qxd4"]},
+        {"label": "1.Bxc6 Bxc3 2.Bxd7 Qxd7 3.bxc3", "moves": ["Bxc6", "Bxc3", "Bxd7", "Qxd7", "bxc3"]}
+      ]
+    },
+    // Step 18
+    {
+      title: "Choosing a counterattack",
+      short: "Choosing a counterattack",
+      fen: "rn3rk1/pb2bppp/1p2N3/8/1PB5/P3P3/1B1n1PPP/R2N1RK1 b - - 0 1",
+      caption: "Black to play · Move 1",
+      orient: "black",
+      body: `
+        <p>Here is a complicated, but typical, multi-square Counting problem from a recent student game.</p>
+        <p><b>Black to Play after 1.Nxe6: Identify Black’s best move</b></p>
+        <p>According to Rybka, the best move is <b>1…Rc8!</b> saving the rook and counterattacking the bishop. I first chose 1…Nxf1, with the idea of 2. Nxf8 Nd2. Because White’s knight is trapped, Black will wind up a piece ahead for at most two pawns. 1…Nxf1 is reasonable, but Rybka thinks it is only Black’s sixth(!) best move. Still think Counting is easy?</p>
+      `,
+      lines: [
+        {"label": "1…Rc8", "moves": ["Rc8"]},
+        {"label": "1…Nxf1 2.Nxf8 Nd2", "moves": ["Nxf1", "Nxf8", "Nd2"]}
+      ]
+    },
+    // Step 19
+    {
+      title: "More ideas for practice",
+      short: "More ideas for practice",
+      fen: null,
+      caption: "",
+      orient: "white",
+      body: `
+        <p>More about Counting in <span class="xref">Back to Basics: Tactics</span> and <span class="xref">A Counting Primer</span>, <span class="xref">The Most Important Tactic</span>, <span class="xref">Is It Safe?</span>, and <span class="xref">The Two Types of Counting Problems</span>.</p>
+        <p>Here’s to another 100 …</p>
+        <p><b>Bonus: Most original, helpful tips and best original puzzle</b></p>
+        <ul>
+          <li>Whenever it is your opponent’s move, ask yourself “Am I playing too fast or am I playing too slow?” and adjust accordingly. The goal is to use almost all your time, as you would during an essay test.</li>
+          <li>If you are going to <i>follow</i> a principle, you can usually do it relatively quickly (if it is safe); if you are going to <i>break</i> a principle, then you should do it carefully and slowly. For example, <i>when in time trouble always follow general principles in non-analytical positions</i> because you probably don’t have time to determine the exceptions. This meta-principle makes sense only when one principle is applicable. If multiple principles apply and analysis does not reveal the best move, follow the more applicable and/or important principle.</li>
+          <li>If you want to become a good player, then practice against humans.</li>
+        </ul>
+        <p>Playing computers is less efficient because computers programmed at less than optimum strength play much differently than humans of the same rating, and learning how to deal with human opponents is part of becoming a good player.</p>
+      `,
+      lines: []
+    },
+    // Step 20
+    {
+      title: "A final endgame study",
+      short: "A final endgame study",
+      fen: "Nk6/p7/1pp1p3/4P3/7K/1P6/8/8 w - - 0 1",
+      caption: "White to play · Move 1",
+      orient: "white",
+      body: `
+        <p><b>White to Play and win</b></p>
+        <p>Solution: <b>1.Kg5 c5 2.Kf6 b5 3.Kxe6 c4 4.Kd7 c3 5.Nc7! c2 6.Na6+ Ka8 7.Kc8!! c1Q+ 8.Nc7+ Qxc7 9.Kxc7 a5 10.e6</b> wins. For a full explanation see <span class="xref">Examples of Chess Logic</span>.</p>
+        <div class="author-box"><p>Dan welcomes readers’ questions; he is a full-time instructor on the ICC as <i>Phillytutor</i>.</p></div>
+        <p>Yes, I have a question for Dan!</p>
+      `,
+      lines: [
+        {"label": "1.Kg5 1…c5 … 10.e6", "moves": ["Kg5", "c5", "Kf6", "b5", "Kxe6", "c4", "Kd7", "c3", "Nc7", "c2", "Na6+", "Ka8", "Kc8", "c1=Q+", "Nc7+", "Qxc7+", "Kxc7", "a5", "e6"]}
+      ]
+    }
+  ]
+};
+</script>
+
+<script>
+(function () {
+"use strict";
+
+// ==========================================================================
+// Chess engine — board representation, SAN parsing, legality.
+// Ported from template.html so the lesson pages behave like the review pages.
+// Board: array of 64 squares, index 0 = a1 … 63 = h8.
+// Pieces: "PNBRQK" white, "pnbrqk" black, null = empty.
+// ==========================================================================
+
+const FILES = "abcdefgh";
+
+function sqIndex(name) { return (name.charCodeAt(1) - 49) * 8 + (name.charCodeAt(0) - 97); }
+function sqName(i) { return FILES[i % 8] + (((i / 8) | 0) + 1); }
+function isWhitePiece(p) { return p === p.toUpperCase(); }
+
+function boardFromFenPlacement(placement) {
+  const b = new Array(64).fill(null);
+  const rows = placement.split("/");
+  for (let r = 0; r < 8 && r < rows.length; r++) {
+    const boardRank = 7 - r;
+    let f = 0;
+    for (const ch of rows[r]) {
+      if (ch >= "1" && ch <= "8") f += ch.charCodeAt(0) - 48;
+      else { if (f < 8) b[boardRank * 8 + f] = ch; f++; }
+    }
+  }
+  return b;
+}
+
+// A full FEN → { board, whiteToMove, ep, moveNum }.
+function stateFromFen(fen) {
+  const parts = fen.trim().split(/\s+/);
+  return {
+    board: boardFromFenPlacement(parts[0]),
+    whiteToMove: parts[1] !== "b",
+    ep: (parts[3] && parts[3] !== "-") ? sqIndex(parts[3]) : null,
+    moveNum: parseInt(parts[5] || "1", 10)
+  };
+}
+
+function startBoard() {
+  const b = new Array(64).fill(null);
+  const back = ["R", "N", "B", "Q", "K", "B", "N", "R"];
+  for (let f = 0; f < 8; f++) {
+    b[f] = back[f];
+    b[8 + f] = "P";
+    b[48 + f] = "p";
+    b[56 + f] = back[f].toLowerCase();
+  }
+  return b;
+}
+
+function pieceAttacks(board, from, to) {
+  const p = board[from];
+  const pt = p.toUpperCase();
+  const ff = from % 8, fr = (from / 8) | 0;
+  const tf = to % 8, tr = (to / 8) | 0;
+  const df = tf - ff, dr = tr - fr;
+  if (df === 0 && dr === 0) return false;
+  switch (pt) {
+    case "N": return (Math.abs(df) === 1 && Math.abs(dr) === 2) || (Math.abs(df) === 2 && Math.abs(dr) === 1);
+    case "K": return Math.max(Math.abs(df), Math.abs(dr)) === 1;
+    case "P": { const dir = isWhitePiece(p) ? 1 : -1; return dr === dir && Math.abs(df) === 1; }
+    case "B": if (Math.abs(df) !== Math.abs(dr)) return false; break;
+    case "R": if (df !== 0 && dr !== 0) return false; break;
+    case "Q": if (df !== 0 && dr !== 0 && Math.abs(df) !== Math.abs(dr)) return false; break;
+    default: return false;
+  }
+  const sf = Math.sign(df), sr = Math.sign(dr);
+  let f = ff + sf, r = fr + sr;
+  while (f !== tf || r !== tr) {
+    if (board[r * 8 + f]) return false;
+    f += sf; r += sr;
+  }
+  return true;
+}
+
+function squareAttackedBy(board, sq, byWhite) {
+  for (let i = 0; i < 64; i++) {
+    const p = board[i];
+    if (p && isWhitePiece(p) === byWhite && pieceAttacks(board, i, sq)) return true;
+  }
+  return false;
+}
+
+function findKing(board, white) { return board.indexOf(white ? "K" : "k"); }
+function kingInCheck(board, white) {
+  const k = findKing(board, white);
+  return k >= 0 && squareAttackedBy(board, k, !white);
+}
+
+function canMove(state, from, to) {
+  const board = state.board;
+  const p = board[from];
+  const white = isWhitePiece(p);
+  const target = board[to];
+  if (target && isWhitePiece(target) === white) return false;
+  if (p.toUpperCase() === "P") {
+    const dir = white ? 1 : -1;
+    const ff = from % 8, fr = (from / 8) | 0;
+    const tf = to % 8, tr = (to / 8) | 0;
+    if (tf === ff) {
+      if (target) return false;
+      if (tr - fr === dir) return true;
+      return tr - fr === 2 * dir && fr === (white ? 1 : 6) && !board[(fr + dir) * 8 + ff];
+    }
+    if (Math.abs(tf - ff) === 1 && tr - fr === dir) return !!target || state.ep === to;
+    return false;
+  }
+  return pieceAttacks(board, from, to);
+}
+
+function doMove(state, from, to, promo) {
+  const board = state.board;
+  const p = board[from];
+  const white = isWhitePiece(p);
+  let newEp = null;
+  if (p.toUpperCase() === "P") {
+    if (to === state.ep && !board[to]) board[to + (white ? -8 : 8)] = null;
+    if (Math.abs(to - from) === 16) newEp = (from + to) / 2;
+  }
+  board[to] = promo ? (white ? promo : promo.toLowerCase()) : p;
+  board[from] = null;
+  state.ep = newEp;
+  state.whiteToMove = !state.whiteToMove;
+}
+
+function cloneState(state) {
+  return { board: state.board.slice(), ep: state.ep, whiteToMove: state.whiteToMove };
+}
+
+const SAN_RE = /^([NBRQK])?([a-h])?([1-8])?x?([a-h][1-8])(?:=?([NBRQ]))?$/;
+
+function applySan(state, san) {
+  const clean = san.replace(/[?!]+/g, "").replace(/[+#]+$/, "").replace(/0/g, "O");
+  const white = state.whiteToMove;
+
+  if (clean === "O-O" || clean === "O-O-O") {
+    const rank = white ? 0 : 7;
+    const long = clean === "O-O-O";
+    const kFrom = rank * 8 + 4, kTo = rank * 8 + (long ? 2 : 6);
+    const rFrom = rank * 8 + (long ? 0 : 7), rTo = rank * 8 + (long ? 3 : 5);
+    if (state.board[kFrom] !== (white ? "K" : "k") || state.board[rFrom] !== (white ? "R" : "r")) {
+      throw new Error("castling pieces not in place");
+    }
+    const board = state.board;
+    board[kTo] = board[kFrom]; board[kFrom] = null;
+    board[rTo] = board[rFrom]; board[rFrom] = null;
+    state.ep = null;
+    state.whiteToMove = !state.whiteToMove;
+    return { from: kFrom, to: kTo };
+  }
+
+  const m = clean.match(SAN_RE);
+  if (!m) throw new Error("cannot parse SAN");
+  const pt = m[1] || "P";
+  const disFile = m[2], disRank = m[3];
+  const to = sqIndex(m[4]);
+  const promo = m[5] || null;
+
+  const candidates = [];
+  for (let i = 0; i < 64; i++) {
+    const p = state.board[i];
+    if (!p || isWhitePiece(p) !== white || p.toUpperCase() !== pt) continue;
+    if (disFile && FILES[i % 8] !== disFile) continue;
+    if (disRank && String(((i / 8) | 0) + 1) !== disRank) continue;
+    if (!canMove(state, i, to)) continue;
+    const probe = cloneState(state);
+    doMove(probe, i, to, promo);
+    if (!kingInCheck(probe.board, white)) candidates.push(i);
+  }
+  if (candidates.length === 0) throw new Error("no legal piece can make this move");
+  if (candidates.length > 1) throw new Error("ambiguous move (needs disambiguation)");
+  doMove(state, candidates[0], to, promo);
+  return { from: candidates[0], to: to };
+}
+
+// positions[k] = { board, last } after k plies of the line.
+function buildLinePositions(fen, movesSan) {
+  const st = fen
+    ? stateFromFen(fen)
+    : { board: startBoard(), whiteToMove: true, ep: null, moveNum: 1 };
+  const state = { board: st.board.slice(), ep: st.ep, whiteToMove: st.whiteToMove };
+  const positions = [{ board: state.board.slice(), last: null }];
+  for (let i = 0; i < movesSan.length; i++) {
+    const mv = applySan(state, movesSan[i]);
+    positions.push({ board: state.board.slice(), last: mv });
+  }
+  return { positions: positions, startHalf: (st.moveNum - 1) * 2 + (st.whiteToMove ? 0 : 1) };
+}
+
+// ==========================================================================
+// Board renderer (SVG)
+// ==========================================================================
+
+const SQ = 45, ORIGIN = 15, BOARD_PX = 390;
+const LIGHT = "#eae6d9", DARK = "#748a66";
+const PIECE_ID = {
+  P: "white-pawn", N: "white-knight", B: "white-bishop", R: "white-rook", Q: "white-queen", K: "white-king",
+  p: "black-pawn", n: "black-knight", b: "black-bishop", r: "black-rook", q: "black-queen", k: "black-king"
+};
+const PIECE_DEFS = '<g id="white-pawn" class="white pawn"><path d="M22.5 9c-2.21 0-4 1.79-4 4 0 .89.29 1.71.78 2.38C17.33 16.5 16 18.59 16 21c0 2.03.94 3.84 2.41 5.03-3 1.06-7.41 5.55-7.41 13.47h23c0-7.92-4.41-12.41-7.41-13.47 1.47-1.19 2.41-3 2.41-5.03 0-2.41-1.33-4.5-3.28-5.62.49-.67.78-1.49.78-2.38 0-2.21-1.79-4-4-4z" fill="#fff" stroke="#000" stroke-width="1.5" stroke-linecap="round" /></g><g id="white-knight" class="white knight" fill="none" fill-rule="evenodd" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M 22,10 C 32.5,11 38.5,18 38,39 L 15,39 C 15,30 25,32.5 23,18" style="fill:#ffffff; stroke:#000000;" /><path d="M 24,18 C 24.38,20.91 18.45,25.37 16,27 C 13,29 13.18,31.34 11,31 C 9.958,30.06 12.41,27.96 11,28 C 10,28 11.19,29.23 10,30 C 9,30 5.997,31 6,26 C 6,24 12,14 12,14 C 12,14 13.89,12.1 14,10.5 C 13.27,9.506 13.5,8.5 13.5,7.5 C 14.5,6.5 16.5,10 16.5,10 L 18.5,10 C 18.5,10 19.28,8.008 21,7 C 22,7 22,10 22,10" style="fill:#ffffff; stroke:#000000;" /><path d="M 9.5 25.5 A 0.5 0.5 0 1 1 8.5,25.5 A 0.5 0.5 0 1 1 9.5 25.5 z" style="fill:#000000; stroke:#000000;" /><path d="M 15 15.5 A 0.5 1.5 0 1 1 14,15.5 A 0.5 1.5 0 1 1 15 15.5 z" transform="matrix(0.866,0.5,-0.5,0.866,9.693,-5.173)" style="fill:#000000; stroke:#000000;" /></g><g id="white-bishop" class="white bishop" fill="none" fill-rule="evenodd" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><g fill="#fff" stroke-linecap="butt"><path d="M9 36c3.39-.97 10.11.43 13.5-2 3.39 2.43 10.11 1.03 13.5 2 0 0 1.65.54 3 2-.68.97-1.65.99-3 .5-3.39-.97-10.11.46-13.5-1-3.39 1.46-10.11.03-13.5 1-1.354.49-2.323.47-3-.5 1.354-1.94 3-2 3-2zM15 32c2.5 2.5 12.5 2.5 15 0 .5-1.5 0-2 0-2 0-2.5-2.5-4-2.5-4 5.5-1.5 6-11.5-5-15.5-11 4-10.5 14-5 15.5 0 0-2.5 1.5-2.5 4 0 0-.5.5 0 2zM25 8a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0z" /></g><path d="M17.5 26h10M15 30h15m-7.5-14.5v5M20 18h5" stroke-linejoin="miter" /></g><g id="white-rook" class="white rook" fill="#fff" fill-rule="evenodd" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 39h27v-3H9v3zM12 36v-4h21v4H12zM11 14V9h4v2h5V9h5v2h5V9h4v5" stroke-linecap="butt" /><path d="M34 14l-3 3H14l-3-3" /><path d="M31 17v12.5H14V17" stroke-linecap="butt" stroke-linejoin="miter" /><path d="M31 29.5l1.5 2.5h-20l1.5-2.5" /><path d="M11 14h23" fill="none" stroke-linejoin="miter" /></g><g id="white-queen" class="white queen" fill="#fff" fill-rule="evenodd" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0zM24.5 7.5a2 2 0 1 1-4 0 2 2 0 1 1 4 0zM41 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0zM16 8.5a2 2 0 1 1-4 0 2 2 0 1 1 4 0zM33 9a2 2 0 1 1-4 0 2 2 0 1 1 4 0z" /><path d="M9 26c8.5-1.5 21-1.5 27 0l2-12-7 11V11l-5.5 13.5-3-15-3 15-5.5-14V25L7 14l2 12zM9 26c0 2 1.5 2 2.5 4 1 1.5 1 1 .5 3.5-1.5 1-1.5 2.5-1.5 2.5-1.5 1.5.5 2.5.5 2.5 6.5 1 16.5 1 23 0 0 0 1.5-1 0-2.5 0 0 .5-1.5-1-2.5-.5-2.5-.5-2 .5-3.5 1-2 2.5-2 2.5-4-8.5-1.5-18.5-1.5-27 0z" stroke-linecap="butt" /><path d="M11.5 30c3.5-1 18.5-1 22 0M12 33.5c6-1 15-1 21 0" fill="none" /></g><g id="white-king" class="white king" fill="none" fill-rule="evenodd" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22.5 11.63V6M20 8h5" stroke-linejoin="miter" /><path d="M22.5 25s4.5-7.5 3-10.5c0 0-1-2.5-3-2.5s-3 2.5-3 2.5c-1.5 3 3 10.5 3 10.5" fill="#fff" stroke-linecap="butt" stroke-linejoin="miter" /><path d="M11.5 37c5.5 3.5 15.5 3.5 21 0v-7s9-4.5 6-10.5c-4-6.5-13.5-3.5-16 4V27v-3.5c-3.5-7.5-13-10.5-16-4-3 6 5 10 5 10V37z" fill="#fff" /><path d="M11.5 30c5.5-3 15.5-3 21 0m-21 3.5c5.5-3 15.5-3 21 0m-21 3.5c5.5-3 15.5-3 21 0" /></g><g id="black-pawn" class="black pawn"><path d="M22.5 9c-2.21 0-4 1.79-4 4 0 .89.29 1.71.78 2.38C17.33 16.5 16 18.59 16 21c0 2.03.94 3.84 2.41 5.03-3 1.06-7.41 5.55-7.41 13.47h23c0-7.92-4.41-12.41-7.41-13.47 1.47-1.19 2.41-3 2.41-5.03 0-2.41-1.33-4.5-3.28-5.62.49-.67.78-1.49.78-2.38 0-2.21-1.79-4-4-4z" fill="#000" stroke="#000" stroke-width="1.5" stroke-linecap="round" /></g><g id="black-knight" class="black knight" fill="none" fill-rule="evenodd" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M 22,10 C 32.5,11 38.5,18 38,39 L 15,39 C 15,30 25,32.5 23,18" style="fill:#000000; stroke:#000000;" /><path d="M 24,18 C 24.38,20.91 18.45,25.37 16,27 C 13,29 13.18,31.34 11,31 C 9.958,30.06 12.41,27.96 11,28 C 10,28 11.19,29.23 10,30 C 9,30 5.997,31 6,26 C 6,24 12,14 12,14 C 12,14 13.89,12.1 14,10.5 C 13.27,9.506 13.5,8.5 13.5,7.5 C 14.5,6.5 16.5,10 16.5,10 L 18.5,10 C 18.5,10 19.28,8.008 21,7 C 22,7 22,10 22,10" style="fill:#000000; stroke:#000000;" /><path d="M 9.5 25.5 A 0.5 0.5 0 1 1 8.5,25.5 A 0.5 0.5 0 1 1 9.5 25.5 z" style="fill:#ececec; stroke:#ececec;" /><path d="M 15 15.5 A 0.5 1.5 0 1 1 14,15.5 A 0.5 1.5 0 1 1 15 15.5 z" transform="matrix(0.866,0.5,-0.5,0.866,9.693,-5.173)" style="fill:#ececec; stroke:#ececec;" /><path d="M 24.55,10.4 L 24.1,11.85 L 24.6,12 C 27.75,13 30.25,14.49 32.5,18.75 C 34.75,23.01 35.75,29.06 35.25,39 L 35.2,39.5 L 37.45,39.5 L 37.5,39 C 38,28.94 36.62,22.15 34.25,17.66 C 31.88,13.17 28.46,11.02 25.06,10.5 L 24.55,10.4 z " style="fill:#ececec; stroke:none;" /></g><g id="black-bishop" class="black bishop" fill="none" fill-rule="evenodd" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 36c3.39-.97 10.11.43 13.5-2 3.39 2.43 10.11 1.03 13.5 2 0 0 1.65.54 3 2-.68.97-1.65.99-3 .5-3.39-.97-10.11.46-13.5-1-3.39 1.46-10.11.03-13.5 1-1.354.49-2.323.47-3-.5 1.354-1.94 3-2 3-2zm6-4c2.5 2.5 12.5 2.5 15 0 .5-1.5 0-2 0-2 0-2.5-2.5-4-2.5-4 5.5-1.5 6-11.5-5-15.5-11 4-10.5 14-5 15.5 0 0-2.5 1.5-2.5 4 0 0-.5.5 0 2zM25 8a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0z" fill="#000" stroke-linecap="butt" /><path d="M17.5 26h10M15 30h15m-7.5-14.5v5M20 18h5" stroke="#fff" stroke-linejoin="miter" /></g><g id="black-rook" class="black rook" fill="#000" fill-rule="evenodd" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 39h27v-3H9v3zM12.5 32l1.5-2.5h17l1.5 2.5h-20zM12 36v-4h21v4H12z" stroke-linecap="butt" /><path d="M14 29.5v-13h17v13H14z" stroke-linecap="butt" stroke-linejoin="miter" /><path d="M14 16.5L11 14h23l-3 2.5H14zM11 14V9h4v2h5V9h5v2h5V9h4v5H11z" stroke-linecap="butt" /><path d="M12 35.5h21M13 31.5h19M14 29.5h17M14 16.5h17M11 14h23" fill="none" stroke="#fff" stroke-width="1" stroke-linejoin="miter" /></g><g id="black-queen" class="black queen" fill="#000" fill-rule="evenodd" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><g fill="#000" stroke="none"><circle cx="6" cy="12" r="2.75" /><circle cx="14" cy="9" r="2.75" /><circle cx="22.5" cy="8" r="2.75" /><circle cx="31" cy="9" r="2.75" /><circle cx="39" cy="12" r="2.75" /></g><path d="M9 26c8.5-1.5 21-1.5 27 0l2.5-12.5L31 25l-.3-14.1-5.2 13.6-3-14.5-3 14.5-5.2-13.6L14 25 6.5 13.5 9 26zM9 26c0 2 1.5 2 2.5 4 1 1.5 1 1 .5 3.5-1.5 1-1.5 2.5-1.5 2.5-1.5 1.5.5 2.5.5 2.5 6.5 1 16.5 1 23 0 0 0 1.5-1 0-2.5 0 0 .5-1.5-1-2.5-.5-2.5-.5-2 .5-3.5 1-2 2.5-2 2.5-4-8.5-1.5-18.5-1.5-27 0z" stroke-linecap="butt" /><path d="M11 38.5a35 35 1 0 0 23 0" fill="none" stroke-linecap="butt" /><path d="M11 29a35 35 1 0 1 23 0M12.5 31.5h20M11.5 34.5a35 35 1 0 0 22 0M10.5 37.5a35 35 1 0 0 24 0" fill="none" stroke="#fff" /></g><g id="black-king" class="black king" fill="none" fill-rule="evenodd" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22.5 11.63V6" stroke-linejoin="miter" /><path d="M22.5 25s4.5-7.5 3-10.5c0 0-1-2.5-3-2.5s-3 2.5-3 2.5c-1.5 3 3 10.5 3 10.5" fill="#000" stroke-linecap="butt" stroke-linejoin="miter" /><path d="M11.5 37c5.5 3.5 15.5 3.5 21 0v-7s9-4.5 6-10.5c-4-6.5-13.5-3.5-16 4V27v-3.5c-3.5-7.5-13-10.5-16-4-3 6 5 10 5 10V37z" fill="#000" /><path d="M20 8h5" stroke-linejoin="miter" /><path d="M32 29.5s8.5-4 6.03-9.65C34.15 14 25 18 22.5 24.5l.01 2.1-.01-2.1C20 18 9.906 14 6.997 19.85c-2.497 5.65 4.853 9 4.853 9M11.5 30c5.5-3 15.5-3 21 0m-21 3.5c5.5-3 15.5-3 21 0m-21 3.5c5.5-3 15.5-3 21 0" stroke="#fff" /></g>';
+
+const SVG_NS = "http://www.w3.org/2000/svg";
+function svgEl(tag, attrs) {
+  const el = document.createElementNS(SVG_NS, tag);
+  for (const k in attrs) el.setAttribute(k, attrs[k]);
+  return el;
+}
+
+let flipped = false;
+
+function sqXY(i) {
+  const f = i % 8, r = (i / 8) | 0;
+  return [ORIGIN + (flipped ? 7 - f : f) * SQ, ORIGIN + (flipped ? r : 7 - r) * SQ];
+}
+
+function buildBoardSvg(board, last) {
+  const svg = svgEl("svg", { viewBox: "0 0 " + BOARD_PX + " " + BOARD_PX, class: "board-svg" });
+  const defs = document.createElementNS(SVG_NS, "defs");
+  defs.innerHTML = PIECE_DEFS;
+  svg.appendChild(defs);
+  svg.appendChild(svgEl("rect", { x: 7.5, y: 7.5, width: 375, height: 375, fill: "none", stroke: "#14181f", "stroke-width": 15 }));
+
+  const squares = svgEl("g", {});
+  for (let i = 0; i < 64; i++) {
+    const f = i % 8, r = (i / 8) | 0;
+    const [x, y] = sqXY(i);
+    squares.appendChild(svgEl("rect", { x: x, y: y, width: SQ, height: SQ, fill: ((f + r) % 2 === 0) ? DARK : LIGHT }));
+  }
+  svg.appendChild(squares);
+
+  // Printed diagram annotations belong only to the initial position.
+  if (!last && step().marks) {
+    for (const [square, mark] of Object.entries(step().marks)) {
+      const [x, y] = sqXY(sqIndex(square));
+      const text = svgEl("text", {x: x + SQ / 2, y: y + 31, "text-anchor": "middle", "font-size": 26, fill: "#332e22"});
+      text.textContent = mark === "*" ? "★" : "×";
+      svg.appendChild(text);
+    }
+  }
+
+  // last-move highlight
+  if (last) {
+    const hl = svgEl("g", {});
+    for (const i of [last.from, last.to]) {
+      const [x, y] = sqXY(i);
+      hl.appendChild(svgEl("rect", { x: x, y: y, width: SQ, height: SQ, fill: "#c9a24b", "fill-opacity": 0.38 }));
+    }
+    svg.appendChild(hl);
+  }
+
+  // check indicator
+  for (const white of [true, false]) {
+    if (kingInCheck(board, white)) {
+      const k = findKing(board, white);
+      const [x, y] = sqXY(k);
+      svg.appendChild(svgEl("circle", {
+        cx: x + SQ / 2, cy: y + SQ / 2, r: SQ * 0.46,
+        fill: "none", stroke: "#c1502f", "stroke-width": 3.5, "stroke-opacity": 0.9
+      }));
+    }
+  }
+
+  // coordinates
+  const coords = svgEl("g", { "font-family": "'IBM Plex Mono', monospace", "font-size": "9", "font-weight": "600" });
+  for (let f = 0; f < 8; f++) {
+    const [x, y] = sqXY(f + (flipped ? 56 : 0));
+    const dark = ((f + (flipped ? 7 : 0)) % 2 === 0);
+    const t = svgEl("text", { x: x + SQ - 4, y: y + SQ - 4, "text-anchor": "end", fill: dark ? LIGHT : DARK });
+    t.textContent = FILES[f];
+    coords.appendChild(t);
+  }
+  for (let r = 0; r < 8; r++) {
+    const [x, y] = sqXY(r * 8 + (flipped ? 7 : 0));
+    const dark = (((flipped ? 7 : 0) + r) % 2 === 0);
+    const t = svgEl("text", { x: x + 3, y: y + 11, fill: dark ? LIGHT : DARK });
+    t.textContent = String(r + 1);
+    coords.appendChild(t);
+  }
+  svg.appendChild(coords);
+
+  // pieces
+  const pieces = svgEl("g", {});
+  for (let i = 0; i < 64; i++) {
+    const p = board[i];
+    if (!p) continue;
+    const [x, y] = sqXY(i);
+    pieces.appendChild(svgEl("use", { href: "#" + PIECE_ID[p], x: x, y: y, width: SQ, height: SQ }));
+  }
+  svg.appendChild(pieces);
+  return svg;
+}
+
+// ==========================================================================
+// Lesson state
+// ==========================================================================
+
+const $ = (id) => document.getElementById(id);
+const STEPS = LESSON.steps;
+
+let stepIdx = 0;      // current step
+let lineIdx = -1;     // index into step.lines, -1 = the diagram itself
+let plyIdx = 0;       // how many moves of the current line are played
+let cur = null;       // { positions, startHalf } for the active line
+
+function step() { return STEPS[stepIdx]; }
+function line() { return lineIdx >= 0 ? step().lines[lineIdx] : null; }
+function lineMoves() { const l = line(); return l ? l.moves : []; }
+
+function fail(msg) {
+  const el = $("error-banner");
+  el.style.display = "block";
+  el.textContent = "Lesson data error: " + msg;
+}
+
+function loadLine(idx) {
+  lineIdx = idx;
+  plyIdx = 0;
+  try {
+    cur = buildLinePositions(step().fen, lineMoves());
+  } catch (e) {
+    cur = buildLinePositions(step().fen, []);
+    fail("step " + stepIdx + ", line " + idx + ": " + e.message);
+  }
+  renderBoard();
+  renderLineStrip();
+  renderLineButtons();
+}
+
+function goStep(i, keepHash) {
+  stepIdx = Math.max(0, Math.min(STEPS.length - 1, i));
+  flipped = step().orient === "black";
+  loadLine(-1);
+  $("lines-box").scrollTop = 0;
+  renderText();
+  renderRail();
+  renderStepNav();
+  if (!keepHash) history.replaceState(null, "", "#step-" + stepIdx);
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function goPly(k) {
+  plyIdx = Math.max(0, Math.min(lineMoves().length, k));
+  renderBoard();
+  renderLineStrip();
+}
+
+// ---------- rendering ----------
+
+function renderBoard() {
+  if (!step().fen) return;
+  const wrap = $("board-wrap");
+  wrap.innerHTML = "";
+  const pos = cur.positions[plyIdx];
+  const svg = buildBoardSvg(pos.board, pos.last);
+  svg.setAttribute("role", "img");
+  svg.setAttribute("aria-labelledby", "board-caption");
+  wrap.appendChild(svg);
+  const half = cur.startHalf + plyIdx;
+  const caption = plyIdx
+    ? (half % 2 ? "Black" : "White") + " to play · Move " + (Math.floor(half / 2) + 1)
+    : step().caption;
+  $("board-caption").textContent = plyIdx && lineMoves()[plyIdx - 1].endsWith("#")
+    ? "Checkmate" : caption;
+
+  const n = lineMoves().length;
+  $("mv-first").disabled = plyIdx === 0;
+  $("mv-prev").disabled = plyIdx === 0;
+  $("mv-next").disabled = plyIdx >= n;
+  $("mv-last").disabled = plyIdx >= n;
+}
+
+// "10." for a white move, "10…" for a black one, based on the diagram's FEN.
+function moveLabel(k) {
+  const half = cur.startHalf + k;
+  const num = Math.floor(half / 2) + 1;
+  return half % 2 === 0 ? num + "." : num + "…";
+}
+
+function renderLineStrip() {
+  const moves = lineMoves();
+  const l = line();
+  $("ls-head").textContent = l ? l.label : "Diagram position";
+  const box = $("ls-moves");
+  box.innerHTML = "";
+
+  if (!moves.length) {
+    const p = document.createElement("div");
+    p.className = "ls-empty";
+    p.textContent = step().fen
+      ? (l ? "No moves to play in this line — the diagram is the position." :
+             (step().lines.length ? "Pick one of the lines below to play it out on the board."
+                                  : "Study the position, then continue with the lesson."))
+      : "";
+    box.appendChild(p);
+    return;
+  }
+
+  for (let k = 0; k < moves.length; k++) {
+    const half = cur.startHalf + k;
+    if (half % 2 === 0 || k === 0) {
+      const num = document.createElement("span");
+      num.className = "num";
+      num.textContent = moveLabel(k) + " ";
+      box.appendChild(num);
+    }
+    const sp = document.createElement("span");
+    sp.className = "mv " + (k + 1 === plyIdx ? "active" : (k + 1 < plyIdx ? "done" : "todo"));
+    sp.textContent = moves[k];
+    sp.addEventListener("click", () => goPly(k + 1));
+    box.appendChild(sp);
+    box.appendChild(document.createTextNode(" "));
+  }
+}
+
+function renderLineButtons() {
+  const box = $("lines-box");
+  const scroll = box.scrollTop;
+  box.innerHTML = "";
+  const lines = step().lines;
+  if (!lines.length) return;
+
+  const t = document.createElement("div");
+  t.className = "lines-title";
+  t.textContent = lines.length === 1 ? "Playable line" : "Playable lines · " + lines.length;
+  box.appendChild(t);
+
+  lines.forEach((l, i) => {
+    const b = document.createElement("button");
+    b.className = "line-btn" + (i === lineIdx ? " active" : "");
+    b.setAttribute("aria-pressed", i === lineIdx);
+    const san = document.createElement("span");
+    san.className = "lb-san";
+    san.textContent = l.label;
+    b.appendChild(san);
+    if (l.note) {
+      const nt = document.createElement("span");
+      nt.className = "lb-note";
+      nt.textContent = l.note;
+      b.appendChild(nt);
+    }
+    b.addEventListener("click", () => {
+      if (i === lineIdx) { loadLine(-1); return; }
+      loadLine(i);
+      if (l.moves.length) goPly(1);
+    });
+    box.appendChild(b);
+  });
+
+  const reset = document.createElement("button");
+  reset.className = "ctl small";
+  reset.textContent = "↺ back to the diagram";
+  reset.addEventListener("click", () => loadLine(-1));
+  box.appendChild(reset);
+  box.scrollTop = scroll;
+}
+
+// Turns the cross-references the registry knows about into real links, and
+// leaves the rest exactly as authored: still blue, still dotted, not
+// clickable. Never rewrites the text itself — only the element around it.
+function linkXrefs(root) {
+  const map = LESSON.xrefs || {};
+  root.querySelectorAll("span.xref").forEach((span) => {
+    const label = span.textContent.trim();
+    const href = map[label];
+    if (!href) {
+      span.title = "“" + label + "” is another column in this series — no lesson page for it yet.";
+      return;
+    }
+    const a = document.createElement("a");
+    a.className = "xref";
+    a.href = href;
+    a.textContent = span.textContent;
+    a.title = "Lesson: " + label;
+    span.replaceWith(a);
+  });
+}
+
+function renderContents() {
+  const reading = !step().fen;
+  document.querySelector(".lesson").classList.toggle("reading", reading);
+  if (!reading) return;
+  const box = $("contents");
+  box.innerHTML = '<div class="contents-title">In this lesson</div>';
+  STEPS.forEach((s, i) => {
+    const b = document.createElement("button");
+    const number = document.createElement("span");
+    number.textContent = i;
+    b.append(number, s.title);
+    if (i === stepIdx) b.setAttribute("aria-current", "step");
+    b.addEventListener("click", () => goStep(i));
+    box.appendChild(b);
+    if (i === stepIdx) box.scrollTop = Math.max(0, b.offsetTop - box.clientHeight / 2);
+  });
+}
+
+
+function renderText() {
+  renderContents();
+  const s = step();
+  $("step-num").textContent = "Step " + stepIdx;
+  $("step-title").textContent = s.title;
+  const body = $("step-body");
+  body.innerHTML = s.body;
+  linkXrefs(body);
+  body.querySelectorAll("button[data-step]").forEach(b => {
+    b.addEventListener("click", () => goStep(Number(b.dataset.step)));
+  });
+}
+
+function renderRail() {
+  const rail = $("step-rail");
+  rail.innerHTML = "";
+  const lab = document.createElement("span");
+  lab.className = "rail-label";
+  lab.textContent = "Steps";
+  rail.appendChild(lab);
+  STEPS.forEach((s, i) => {
+    const b = document.createElement("button");
+    b.className = "rail-pill" + (i === stepIdx ? " current" : "");
+    b.textContent = i;
+    b.title = i + " — " + s.title;
+    b.setAttribute("aria-label", "Step " + i + ": " + s.title);
+    b.addEventListener("click", () => goStep(i));
+    if (i === stepIdx) b.setAttribute("aria-current", "step");
+    rail.appendChild(b);
+  });
+}
+
+function renderStepNav() {
+  const prev = STEPS[stepIdx - 1], next = STEPS[stepIdx + 1];
+  $("step-prev").disabled = !prev;
+  $("step-next").disabled = !next;
+  $("step-prev-name").textContent = prev ? (stepIdx - 1) + " · " + prev.short : "—";
+  $("step-next-name").textContent = next ? (stepIdx + 1) + " · " + next.short : "—";
+}
+
+// ---------- wiring ----------
+
+$("mv-first").addEventListener("click", () => goPly(0));
+$("mv-prev").addEventListener("click", () => goPly(plyIdx - 1));
+$("mv-next").addEventListener("click", () => goPly(plyIdx + 1));
+$("mv-last").addEventListener("click", () => goPly(lineMoves().length));
+$("btn-flip").addEventListener("click", () => { flipped = !flipped; renderBoard(); });
+$("step-prev").addEventListener("click", () => goStep(stepIdx - 1));
+$("step-next").addEventListener("click", () => goStep(stepIdx + 1));
+
+document.addEventListener("keydown", (e) => {
+  if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+  if (e.key === "ArrowRight") { lineMoves().length ? goPly(plyIdx + 1) : goStep(stepIdx + 1); e.preventDefault(); }
+  else if (e.key === "ArrowLeft") { lineMoves().length ? goPly(plyIdx - 1) : goStep(stepIdx - 1); e.preventDefault(); }
+  else if (e.key === "ArrowDown" || e.key === "PageDown") { goStep(stepIdx + 1); e.preventDefault(); }
+  else if (e.key === "ArrowUp" || e.key === "PageUp") { goStep(stepIdx - 1); e.preventDefault(); }
+});
+
+window.addEventListener("hashchange", () => {
+  const m = /^#step-(\d+)$/.exec(location.hash);
+  if (m) goStep(parseInt(m[1], 10), true);
+});
+
+const m0 = /^#step-(\d+)$/.exec(location.hash);
+goStep(m0 ? parseInt(m0[1], 10) : 0, true);
+
+// Test hooks, mirroring window.__review on the game-review pages.
+window.__lesson = {
+  data: () => STEPS,
+  xrefs: () => LESSON.xrefs || {},
+  // [{ label, linked, href }] for the cross-references on the current step.
+  xrefsOnStep: () => Array.from(document.querySelectorAll("#step-body .xref")).map((el) => ({
+    label: el.textContent.trim(),
+    linked: el.tagName === "A",
+    href: el.getAttribute("href")
+  })),
+  steps: () => STEPS.length,
+  step: () => stepIdx,
+  lineIndex: () => lineIdx,
+  ply: () => plyIdx,
+  goStep: (i) => goStep(i),
+  loadLine: (i) => loadLine(i),
+  goPly: (k) => goPly(k),
+  placement: () => {
+    const b = cur.positions[plyIdx].board;
+    let out = [];
+    for (let r = 7; r >= 0; r--) {
+      let row = "", empty = 0;
+      for (let f = 0; f < 8; f++) {
+        const p = b[r * 8 + f];
+        if (p) { if (empty) { row += empty; empty = 0; } row += p; }
+        else empty++;
+      }
+      if (empty) row += empty;
+      out.push(row);
+    }
+    return out.join("/");
+  },
+  error: null
+};
+
+// Validate every line up front so a bad SAN shows as a banner, not a silent
+// wrong position: the same "never ship a page with the banner" rule the
+// review pages follow.
+(function validateAll() {
+  for (let i = 0; i < STEPS.length; i++) {
+    const s = STEPS[i];
+    for (let j = 0; j < s.lines.length; j++) {
+      try {
+        buildLinePositions(s.fen, s.lines[j].moves);
+      } catch (e) {
+        window.__lesson.error = "step " + i + " line " + j + ": " + e.message;
+        fail("step " + i + ", line " + j + " (" + s.lines[j].label + "): " + e.message);
+        return;
+      }
+    }
+  }
+})();
+
+})();
+</script>
+</body>
+</html>

@@ -511,20 +511,14 @@ const LESSON = {
   column: "Novice Nook",
   author: "Dan Heisman",
 
-  // Cross-reference registry: article title → the lesson page in this folder
-  // that covers it. Every <span class="xref"> in the step bodies is looked up
-  // here by its exact text; a hit becomes a real link to that page, a miss
-  // stays blue-and-dotted but inert, so the reader can see a link belongs
-  // there and simply is not built yet. Add an entry whenever the matching
-  // column is turned into a lesson — the keys below are the seven this
-  // article cross-references:
-  //
-  //   "The Principle of Tactical Dominance", "A Room Full of Grandmasters",
-  //   "Chess, Learning, and Fun", "Initial and Final Candidate Moves",
-  //   "Acquiescing", "Hope Chess", "Counting"
-  //
-  // Values are hrefs relative to this file, e.g. "heisman-hope-chess.html".
+  // Local links by exact title. Unresolved references retain dotted underlines.
+  //   "Chess, Learning, and Fun", "Hope Chess"
   xrefs: {
+    "The Principle of Tactical Dominance": "heisman57.html",
+    "A Room Full of Grandmasters": "heisman93.html",
+    "Initial and Final Candidate Moves": "heisman59.html",
+    "Acquiescing": "heisman85.html",
+    "Counting": "heisman15.html"
   },
 
   steps: [
